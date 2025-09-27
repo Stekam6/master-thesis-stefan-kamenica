@@ -47,9 +47,19 @@ Note:
 
 ## Initial References
 
-- **Configuration Smells in Continuous Delivery Pipelines: A Linter and a Six-Month Study on GitLab** (also with their tool) [1]
+About version pinning:
+- **Configuration Smells in Continuous Delivery Pipelines: A Linter and a Six-Month Study on GitLab** [1]
 - **DepOwl: Detecting Dependency Bugs to Prevent Compatibility Failures** (also with their tool) [2]
 - **Meta-Maintanance for Dockerfiles: Are We There Yet?** [3]
+
+About CI/CD tools:
+- **Configuration Smells in Continuous Delivery Pipelines: A Linter and a Six-Month Study on GitLab** [1]
+- **BuildSonic: Detecting and Repairing Performance-Related Configuration Smells for Continuous Integration Builds** [4]
+- **Use and Misuse of Continuous Integration Features: An Empirical Study of Projects That (Mis)Use Travis CI** [5]
+- **Accelerating Continuous Integration by Caching Environments and Inferring Dependencies** [6]
+
+Others:
+- **Build Optimization: A Systematic Literature Review** [7]: useful to gather more interesting papers
 
 
 ## Important Notes
