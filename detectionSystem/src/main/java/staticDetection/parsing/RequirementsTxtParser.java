@@ -1,14 +1,8 @@
 package staticDetection.parsing;
-
 import staticDetection.loader.FileLoader;
 import staticDetection.mapping.RequirementsTxtToMetaModelMapper;
-import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
-import staticDetection.model.Language;
-import staticDetection.model.VersionType;
-
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 public class RequirementsTxtParser implements BuildFileParser {
