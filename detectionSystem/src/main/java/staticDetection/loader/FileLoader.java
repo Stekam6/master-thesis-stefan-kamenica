@@ -14,8 +14,8 @@ public class FileLoader {
                 .collect(Collectors.toList());
     }
 
-    public static String readFile(Path path) throws IOException {
-        return Files.readString(path);
+    public static List<String> readAllLines(Path path) throws IOException {
+        return Files.readAllLines(path);
     }
 
 }
