@@ -1,11 +1,14 @@
 package staticDetection.parsing;
 
+import staticDetection.model.Dependency;
+
 import java.nio.file.Path;
+import java.util.List;
 
 public interface BuildFileParser {
 
     boolean supports(Path file);
 
-    void parse(Path file) throws Exception;
+    List<Dependency> parse(Path file) throws Exception;
 
 }
