@@ -4,6 +4,6 @@ public enum Language {
     JAVA,
     PYTHON,
     JAVASCRIPT,
-    Csharp,
+    CSHARP,
     YML
 }

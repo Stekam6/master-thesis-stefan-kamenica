@@ -4,7 +4,7 @@ public class Dependency {
     private final Language language;
     private final BuildFileType buildFileType;
     private final String name;
-    private final String version;
+    private String version;
     private final VersionType versionType;
 
     public Dependency(Language language, BuildFileType buildFileType, String name, String version, VersionType versionType) {
@@ -23,5 +23,13 @@ public class Dependency {
                 ", version='" + version + '\'' +
                 ", versionType=" + versionType +
                 '}';
+    }
+
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
     }
 }

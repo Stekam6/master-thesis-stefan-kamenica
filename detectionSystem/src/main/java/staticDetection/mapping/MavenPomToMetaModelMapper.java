@@ -4,13 +4,18 @@ import com.fasterxml.jackson.databind.JsonNode;
 import staticDetection.model.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MavenPomToMetaModelMapper {
 
     public List<Dependency> map(JsonNode root) {
-
+        Map<String,String> properties = new HashMap<>();
         List<Dependency> result = new ArrayList<>();
+
+        mapProperties(root, properties);
+        resolvePlaceholdersInProperties(properties);
         // dependencies
         mapArtifactArray(
                 root.path("dependencies").path("dependency"),
@@ -23,7 +28,45 @@ public class MavenPomToMetaModelMapper {
                         .path("plugin"),
                 result
         );
+        resolvePlaceholders(result, properties);
         return result;
+    }
+
+    private void resolvePlaceholdersInProperties(Map<String, String> properties) {
+        for (var entry : properties.entrySet()) {
+            String value = entry.getValue();
+            if (value == null || !isPlaceholder(value)) {
+                continue;
+            }
+            String key = extractPlaceholderKey(value);
+            entry.setValue(properties.getOrDefault(key, value));
+        }
+    }
+
+    private boolean isPlaceholder(String value) {
+        return value.startsWith("${") && value.endsWith("}");
+    }
+
+    private String extractPlaceholderKey(String placeholder) {
+        return placeholder.substring(2, placeholder.length() - 1);
+    }
+
+    private void resolvePlaceholders(List<Dependency> dependencies, Map<String, String> properties) {
+        for (Dependency dependency : dependencies) {
+            String version = dependency.getVersion();
+            if (version == null || !isPlaceholder(version)) {
+                continue;
+            }
+            String key = extractPlaceholderKey(version);
+            dependency.setVersion(properties.getOrDefault(key, version));
+        }
+    }
+
+    private void mapProperties(JsonNode root, Map<String,String> properties) {
+        JsonNode propertiesNode = root.path("properties");
+        if (propertiesNode.isObject()) {
+            propertiesNode.fields().forEachRemaining(entry -> properties.put(entry.getKey(), entry.getValue().asText()));
+        }
     }
 
     private void mapArtifactArray(JsonNode nodes, List<Dependency> result) {
