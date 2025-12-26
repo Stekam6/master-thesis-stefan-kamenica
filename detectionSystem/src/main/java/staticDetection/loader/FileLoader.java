@@ -8,14 +8,24 @@ import java.util.stream.Collectors;
 
 public class FileLoader {
 
-    public static List<Path> loadFiles(String projectPath) throws IOException {
-        return Files.walk(Path.of(projectPath))
+    public static List<Path> loadFiles(String rootFolder) throws IOException {
+        return Files.walk(Path.of(rootFolder))
                 .filter(Files::isRegularFile)
+                .filter(FileLoader::isSupportedBuildFile)
                 .collect(Collectors.toList());
     }
+
 
     public static List<String> readAllLines(Path path) throws IOException {
         return Files.readAllLines(path);
     }
 
+    private static boolean isSupportedBuildFile(Path path) {
+        String name = path.getFileName().toString().toLowerCase();
+
+        return name.equals("pom.xml")
+                || name.equals("build.gradle")
+                || name.equals("requirements.txt")
+                || name.equals("package.json");
+    }
 }

@@ -11,7 +11,7 @@ import java.util.List;
 public class Main {
 
     public static void main(String[] args) throws Exception {
-        String folderPath = "filesToBeLoaded";
+        String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);
         System.out.println("Files loaded from " + folderPath);
 
