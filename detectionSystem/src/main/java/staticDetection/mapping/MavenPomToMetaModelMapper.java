@@ -16,9 +16,17 @@ public class MavenPomToMetaModelMapper {
 
         mapProperties(root, properties);
         resolvePlaceholdersInProperties(properties);
+
         // dependencies
         mapArtifactArray(
                 root.path("dependencies").path("dependency"),
+                result
+        );
+        // dependencyManagement
+        mapArtifactArray(
+                root.path("dependencyManagement")
+                        .path("dependencies")
+                        .path("dependency"),
                 result
         );
         // plugins
@@ -70,29 +78,44 @@ public class MavenPomToMetaModelMapper {
     }
 
     private void mapArtifactArray(JsonNode nodes, List<Dependency> result) {
-        if (!nodes.isArray()) {
+
+        if (nodes == null || nodes.isMissingNode()) {
             return;
         }
-        for (JsonNode node : nodes) {
-            String groupId = node.has("groupId")
-                    ? node.get("groupId").asText()
-                    : "org.apache.maven.plugins"; // default for plugins
-            String artifactId = node.path("artifactId").asText(null);
-            String version = node.has("version")
-                    ? node.get("version").asText()
-                    : null;
-
-            if (artifactId == null) {
-                continue;
+        //Multiple entries -> Jackson created an array
+        if (nodes.isArray()) {
+            for (JsonNode node : nodes) {
+                mapSingleArtifact(node, result);
             }
-
-            result.add(new Dependency(
-                    Language.JAVA,
-                    BuildFileType.POM_XML,
-                    groupId + ":" + artifactId,
-                    version,
-                    VersionType.UNKNOWN
-            ));
+            return;
         }
+        //Single entry -> Jackson created an object
+        if (nodes.isObject()) {
+            mapSingleArtifact(nodes, result);
+        }
+    }
+
+    private void mapSingleArtifact(JsonNode node, List<Dependency> result) {
+
+        String groupId = node.has("groupId")
+                ? node.get("groupId").asText()
+                : "org.apache.maven.plugins"; // default for plugins
+
+        String artifactId = node.path("artifactId").asText(null);
+        String version = node.has("version")
+                ? node.get("version").asText()
+                : null;
+
+        if (artifactId == null) {
+            return;
+        }
+
+        result.add(new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                groupId + ":" + artifactId,
+                version,
+                VersionType.UNKNOWN
+        ));
     }
 }
