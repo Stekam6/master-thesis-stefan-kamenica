@@ -1,9 +1,8 @@
 package staticDetection;
 
 import staticDetection.loader.FileLoader;
-import staticDetection.model.Dependency;import staticDetection.parsing.BuildFileParser;
-import staticDetection.parsing.BuildGradleParser;import staticDetection.parsing.MavenPomParser;
-import staticDetection.parsing.RequirementsTxtParser;
+import staticDetection.model.Dependency;
+import staticDetection.parsing.*;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -18,7 +17,8 @@ public class Main {
         List<BuildFileParser> parsers = List.of(
                 new MavenPomParser(),
                 new RequirementsTxtParser(),
-                new BuildGradleParser()
+                new BuildGradleParser(),
+                new PackageJsonParser()
         );
 
         for (Path file : files) {

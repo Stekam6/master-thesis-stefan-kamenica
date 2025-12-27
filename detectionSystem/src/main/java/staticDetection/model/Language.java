@@ -3,7 +3,7 @@ package staticDetection.model;
 public enum Language {
     JAVA,
     PYTHON,
-    JAVASCRIPT,
+    NODE_JS,
     CSHARP,
     YML
 }
