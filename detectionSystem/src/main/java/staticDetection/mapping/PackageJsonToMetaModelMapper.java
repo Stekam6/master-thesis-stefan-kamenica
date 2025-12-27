@@ -33,7 +33,7 @@ public class PackageJsonToMetaModelMapper {
             String version = entry.getValue().asText();
 
             result.add(new Dependency(
-                    Language.JAVASCRIPT,
+                    Language.NODE_JS,
                     BuildFileType.PACKAGE_JSON,
                     name,
                     version,
