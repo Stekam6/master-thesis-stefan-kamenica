@@ -18,7 +18,8 @@ public class Main {
                 new MavenPomParser(),
                 new RequirementsTxtParser(),
                 new BuildGradleParser(),
-                new PackageJsonParser()
+                new PackageJsonParser(),
+                new CsprojParser()
         );
 
         for (Path file : files) {

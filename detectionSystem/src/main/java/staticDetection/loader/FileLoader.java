@@ -26,6 +26,7 @@ public class FileLoader {
         return name.equals("pom.xml")
                 || name.equals("build.gradle")
                 || name.equals("requirements.txt")
-                || name.equals("package.json");
+                || name.equals("package.json")
+                || name.endsWith(".csproj");
     }
 }
