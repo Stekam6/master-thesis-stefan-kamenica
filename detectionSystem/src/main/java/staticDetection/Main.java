@@ -1,8 +1,8 @@
 package staticDetection;
 
-import staticDetection.loader.FileLoader;
+import staticDetection.detection.DetectorGateway;import staticDetection.loader.FileLoader;
 import staticDetection.model.Dependency;
-import staticDetection.parsing.*;
+import staticDetection.model.VersionType;import staticDetection.parsing.*;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -22,6 +22,8 @@ public class Main {
                 new CsprojParser()
         );
 
+        DetectorGateway gateway = new DetectorGateway();
+
         for (Path file : files) {
             System.out.println("Processing file: " + file.getFileName());
             for (BuildFileParser parser : parsers) {
@@ -30,6 +32,8 @@ public class Main {
                     System.out.println("Mapped dependencies:");
                     for (Dependency d : dependencies) {
                         System.out.println(d);
+                        VersionType type = gateway.detect(d);
+                        System.out.println(d.getName() + " @ " + d.getVersion() + " -> " + type);
                     }
                 } else {
                     System.out.println("File not supported by parser.");

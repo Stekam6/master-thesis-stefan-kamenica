@@ -5,6 +5,6 @@ public enum VersionType {
     UNPINNED,
     RANGE,
     LATEST,
-    VARIABLE,
+    FUZZY,
     UNKNOWN
 }

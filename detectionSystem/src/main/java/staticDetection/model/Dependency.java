@@ -32,4 +32,8 @@ public class Dependency {
     public void setVersion(String version) {
         this.version = version;
     }
+
+    public Language getLanguage() { return language;}
+
+    public String getName() { return name;}
 }
