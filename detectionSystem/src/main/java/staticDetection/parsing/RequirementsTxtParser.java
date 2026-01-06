@@ -1,5 +1,5 @@
 package staticDetection.parsing;
-import staticDetection.loader.FileLoader;
+import staticDetection.loading.FileLoader;
 import staticDetection.mapping.RequirementsTxtToMetaModelMapper;
 import staticDetection.model.Dependency;
 import java.nio.file.Path;

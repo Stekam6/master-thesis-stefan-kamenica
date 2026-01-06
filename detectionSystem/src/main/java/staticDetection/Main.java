@@ -1,6 +1,6 @@
 package staticDetection;
 
-import staticDetection.detection.DetectorGateway;import staticDetection.loader.FileLoader;
+import staticDetection.detection.DetectorGateway;import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;import staticDetection.parsing.*;
 

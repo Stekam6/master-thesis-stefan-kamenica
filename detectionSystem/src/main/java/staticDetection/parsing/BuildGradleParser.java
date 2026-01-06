@@ -1,7 +1,7 @@
 package staticDetection.parsing;
 
 
-import staticDetection.loader.FileLoader;
+import staticDetection.loading.FileLoader;
 import staticDetection.mapping.BuildGradleToMetaModelMapper;
 import staticDetection.model.Dependency;
 
