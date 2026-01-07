@@ -36,4 +36,6 @@ public class Dependency {
     public Language getLanguage() { return language;}
 
     public String getName() { return name;}
+
+    public BuildFileType getBuildFileType() { return buildFileType;}
 }

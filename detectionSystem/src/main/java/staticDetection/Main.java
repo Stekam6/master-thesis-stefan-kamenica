@@ -35,7 +35,7 @@ public class Main {
                         if (d.getLanguage() == Language.JAVA) {
                         //System.out.println(d);
                         VersionType type = gateway.detect(d);
-                        System.out.println(d.getName() + " @ " + d.getVersion() + " -> " + type);
+                        System.out.println(d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
                         }
                     }
                 } else {
