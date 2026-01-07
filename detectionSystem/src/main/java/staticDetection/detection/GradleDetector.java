@@ -1,14 +1,8 @@
 package staticDetection.detection;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
 
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.util.HashSet;
 import java.util.Set;
 
 public class GradleDetector extends AbstractMavenGradleDetector{
