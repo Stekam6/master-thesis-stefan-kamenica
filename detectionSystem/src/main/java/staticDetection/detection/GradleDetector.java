@@ -19,10 +19,9 @@ public class GradleDetector extends AbstractMavenGradleDetector{
         return queryGradlePlugin(groupId);
     }
 
-    private Set<String> queryGradlePlugin(String pluginId) throws Exception {
-        // Convert plugin ID to Maven coordinates
-        String groupId = pluginId;
-        String artifactId = pluginId + ".gradle.plugin";
+    private Set<String> queryGradlePlugin(String groupId) throws Exception {
+        // Creating matching artifactId from groupId to have complete Maven coordinates
+        String artifactId = groupId + ".gradle.plugin";
 
         // Query the Gradle Plugin Portal's Maven repository
         return queryMavenCentral(groupId, artifactId);
