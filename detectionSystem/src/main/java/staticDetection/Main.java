@@ -2,6 +2,7 @@ package staticDetection;
 
 import staticDetection.detection.DetectorGateway;import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
+import staticDetection.model.Language;
 import staticDetection.model.VersionType;import staticDetection.parsing.*;
 
 import java.nio.file.Path;
@@ -29,11 +30,13 @@ public class Main {
             for (BuildFileParser parser : parsers) {
                 if (parser.supports(file)) {
                     List<Dependency> dependencies = parser.parse(file);
-                    System.out.println("Mapped dependencies:");
+                    //System.out.println("Mapped dependencies:");
                     for (Dependency d : dependencies) {
-                        System.out.println(d);
+                        if (d.getLanguage() == Language.JAVA) {
+                        //System.out.println(d);
                         VersionType type = gateway.detect(d);
                         System.out.println(d.getName() + " @ " + d.getVersion() + " -> " + type);
+                        }
                     }
                 } else {
                     System.out.println("File not supported by parser.");
