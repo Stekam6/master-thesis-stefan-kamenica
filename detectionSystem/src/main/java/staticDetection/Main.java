@@ -1,9 +1,11 @@
 package staticDetection;
 
-import staticDetection.detection.DetectorGateway;import staticDetection.loading.FileLoader;
+import staticDetection.detection.DetectorGateway;
+import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
-import staticDetection.model.VersionType;import staticDetection.parsing.*;
+import staticDetection.model.VersionType;
+import staticDetection.parsing.*;
 
 import java.nio.file.Path;
 import java.util.List;
