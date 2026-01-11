@@ -20,9 +20,10 @@ public class Main {
                 new RequirementsTxtParser(),
                 new BuildGradleParser(),
                 new PackageJsonParser(),
-                new CsprojParser()
+                new CsprojParser(),
+                new GitlabParser()
         );
-
+        /*
         DetectorGateway gateway = new DetectorGateway();
 
         for (Path file : files) {
@@ -42,6 +43,24 @@ public class Main {
                     System.out.println("File not supported by parser.");
                 }
             }
+        }*/
+
+        System.out.println("\n================ PARSER TEST MODE ================\n");
+        for (Path file : files) {
+            for (BuildFileParser parser : parsers) {
+                if (parser.supports(file)) {
+                    System.out.println("Parsed by " + parser.getClass().getSimpleName() + ": " + file.getFileName());
+
+                    List<Dependency> deps = parser.parse(file);
+
+                    for (Dependency d : deps) {
+                        if (d.getLanguage() == Language.YAML) {
+                            System.out.println("  " + d);
+                        }
+                    }
+                }
+            }
         }
+
     }
 }

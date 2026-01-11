@@ -5,5 +5,5 @@ public enum Language {
     PYTHON,
     NODE_JS,
     CSHARP,
-    YML
+    YAML
 }

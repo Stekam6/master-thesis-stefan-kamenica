@@ -5,5 +5,6 @@ public enum BuildFileType {
     REQUIREMENTS_TXT,
     BUILD_GRADLE,
     PACKAGE_JSON,
-    CSPROJ
+    CSPROJ,
+    GITLAB_CI_YML
 }

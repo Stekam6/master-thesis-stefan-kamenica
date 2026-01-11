@@ -27,6 +27,8 @@ public class FileLoader {
                 || name.equals("build.gradle")
                 || name.equals("requirements.txt")
                 || name.equals("package.json")
-                || name.endsWith(".csproj");
+                || name.endsWith(".csproj")
+                || name.endsWith(".yml")
+                || name.endsWith(".yaml");
     }
 }
