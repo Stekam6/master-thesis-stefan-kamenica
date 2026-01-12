@@ -6,5 +6,6 @@ public enum BuildFileType {
     BUILD_GRADLE,
     PACKAGE_JSON,
     CSPROJ,
-    GITLAB_CI_YML
+    GITLAB_CI_YML,
+    GITHUB_ACTIONS_YML
 }

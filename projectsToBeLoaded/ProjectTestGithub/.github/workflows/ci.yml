@@ -1,0 +1,65 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # GitHub action with version
+      - uses: actions/checkout@v4
+
+      # GitHub action without version (fuzzy)
+      - uses: actions/setup-node
+
+      # Python setup
+      - uses: actions/setup-python@v5
+
+      # Install python deps
+      - run: pip install flask==2.3.2 requests>=2.31 numpy
+
+      # Node deps
+      - run: npm install express@4.18.2 lodash axios@^1.6.0
+
+      # Maven dependency download
+      - run: mvn dependency:get -Dartifact=org.slf4j:slf4j-api:2.0.9
+      - run: mvn dependency:get -Dartifact=com.google.guava:guava
+
+      # .NET dependency
+      - run: dotnet add package Newtonsoft.Json --version 13.0.3
+
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Action without pinned version
+      - uses: actions/cache
+
+      # Node test deps
+      - run: npm install jest@29 ts-node@latest
+
+      # Python test deps
+      - run: pip install pytest==7.4.4 pytest-cov
+
+      # Edge: multiple packages
+      - run: pip install pandas~=2.1 boto3
+
+
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # GitHub Action with pinned version
+      - uses: docker/login-action@v3
+
+      # Edge: GitHub action with owner/repo@version
+      - uses: aws-actions/configure-aws-credentials@v4
+
+      # NPM global tool
+      - run: npm install -g serverless@3.38.0

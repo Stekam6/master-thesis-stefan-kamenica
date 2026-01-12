@@ -23,7 +23,8 @@ public class Main {
                 new BuildGradleParser(),
                 new PackageJsonParser(),
                 new CsprojParser(),
-                new GitlabParser()
+                new GitlabParser(),
+                new GithubParser()
         );
         /*
         DetectorGateway gateway = new DetectorGateway();
