@@ -26,7 +26,7 @@ public class Main {
                 new GitlabParser(),
                 new GithubParser()
         );
-        /*
+
         DetectorGateway gateway = new DetectorGateway();
 
         for (Path file : files) {
@@ -36,18 +36,18 @@ public class Main {
                     List<Dependency> dependencies = parser.parse(file);
                     //System.out.println("Mapped dependencies:");
                     for (Dependency d : dependencies) {
-                        if (d.getLanguage() == Language.JAVA) {
+                        //if (d.getLanguage() == Language.JAVA) {
                         //System.out.println(d);
                         VersionType type = gateway.detect(d);
-                        System.out.println(d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
+                        System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
                         }
                     }
-                } else {
-                    System.out.println("File not supported by parser.");
+                } //else {
+                  //  System.out.println("File not supported by parser.");
                 }
             }
-        }*/
-
+        }
+        /*
         System.out.println("\n================ PARSER TEST MODE ================\n");
         for (Path file : files) {
             for (BuildFileParser parser : parsers) {
@@ -57,7 +57,7 @@ public class Main {
                     List<Dependency> deps = parser.parse(file);
 
                     for (Dependency d : deps) {
-                        if (d.getLanguage() == Language.YAML) {
+                        if (d.getLanguage() == Language.JAVA) {
                             System.out.println("  " + d);
                         }
                     }
@@ -66,4 +66,4 @@ public class Main {
         }
 
     }
-}
+}*/
