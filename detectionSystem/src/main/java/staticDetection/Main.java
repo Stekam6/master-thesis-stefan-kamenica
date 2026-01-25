@@ -1,5 +1,6 @@
 package staticDetection;
 
+import staticDetection.detection.AbstractMavenGradleDetector;
 import staticDetection.detection.DetectorGateway;
 import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
@@ -13,6 +14,8 @@ import java.util.List;
 public class Main {
 
     public static void main(String[] args) throws Exception {
+        AbstractMavenGradleDetector.setDebugEnabled(false);
+
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);
         System.out.println("Files loaded from " + folderPath);
@@ -47,6 +50,7 @@ public class Main {
                 }
             }
         }
+
         /*
         System.out.println("\n================ PARSER TEST MODE ================\n");
         for (Path file : files) {
@@ -57,9 +61,9 @@ public class Main {
                     List<Dependency> deps = parser.parse(file);
 
                     for (Dependency d : deps) {
-                        if (d.getLanguage() == Language.JAVA) {
+                        //if (d.getLanguage() == Language.JAVA) {
                             System.out.println("  " + d);
-                        }
+                        //}
                     }
                 }
             }

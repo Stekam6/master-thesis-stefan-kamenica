@@ -11,16 +11,23 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.util.HashSet;
-import java.util.Set;
 
 public abstract class AbstractMavenGradleDetector implements PlatformDetector {
 
     private static final String MAVEN_SEARCH_URL = "https://search.maven.org/solrsearch/select";
-    private static final int MAX_VERSIONS = 200; // Take the last 200 rows from API into account --> performance-safety-tradeoff
+    
+    private static boolean debugEnabled = false;
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ObjectMapper objectMapper = new ObjectMapper();
+    
+    public static void setDebugEnabled(boolean enabled) {
+        debugEnabled = enabled;
+    }
+    
+    public static boolean isDebugEnabled() {
+        return debugEnabled;
+    }
 
     @Override
     public VersionType detect(Dependency dependency) throws Exception {
@@ -52,25 +59,41 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             return VersionType.RANGE;
         }
 
-        Set<String> loadedVersions = queryLoadedVersions(groupId, artifactId);
-        if (loadedVersions.isEmpty()){
-            return VersionType.UNKNOWN;
-        }
-
-        return classifyVersion(declaredVersion, loadedVersions);
-
+        // Case 3: Query API to check if exact version exists
+        return classifyVersionViaApi(groupId, artifactId, declaredVersion);
     }
 
-    protected abstract Set<String> queryLoadedVersions(String groupId, String artifactId) throws Exception;
+    protected abstract VersionType classifyVersionViaApi(String groupId, String artifactId, String declaredVersion) throws Exception;
 
-    protected Set<String> queryMavenCentral(String groupId, String artifactId) throws Exception {
-        String query = "g:\"" + groupId + "\" AND a:\"" + artifactId + "\"";
+    protected VersionType queryMavenCentralForVersion(String groupId, String artifactId, String declaredVersion) throws Exception {
+        // Query 1: Check if exact version exists
+        int exactMatchCount = queryMavenCentral(groupId, artifactId, declaredVersion);
+
+        // If the exact version is found at least once, it is considered pinned.
+        // Multiple search results can occur due to classifiers (e.g., sources, javadoc)
+        // or republished artifacts, but they still represent the same version.
+        if (exactMatchCount >= 1) {
+            return VersionType.PINNED;
+        }
+        
+        // Query 2: Check if any sub-versions exist (e.g., "4.1.*" for declared "4.1")
+        int wildcardMatchCount = queryMavenCentral(groupId, artifactId, declaredVersion + ".*");
+        
+        if (wildcardMatchCount >= 1) {
+            return VersionType.FUZZY;
+        }
+        // If no sub-versions are found for this prefix, then return UNKNOWN
+        return VersionType.UNKNOWN;
+    }
+
+    protected int queryMavenCentral(String groupId, String artifactId, String version) throws Exception {
+        String query = "g:\"" + groupId + "\" AND a:\"" + artifactId + "\" AND v:" + version;
         String encodedQuery = URLEncoder.encode(query, StandardCharsets.UTF_8);
 
         String url = MAVEN_SEARCH_URL
                 + "?q=" + encodedQuery
-                + "&core=gav" // core=gav --> contains GroupId + ArtifactId + Version (each individual version)
-                + "&rows=" + MAX_VERSIONS
+                + "&core=gav"
+                + "&rows=1"
                 + "&wt=json";
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -81,36 +104,14 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
         HttpResponse<String> response =
                 httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
+        if (debugEnabled) {
+            System.out.println("[DEBUG] Maven Central API Request: " + url);
+            System.out.println("[DEBUG] Maven Central API Response: " + response.body());
+        }
+
         JsonNode root = objectMapper.readTree(response.body());
-        JsonNode docs = root.path("response").path("docs");
-
-        Set<String> versions = new HashSet<>();
-        for (JsonNode doc : docs) {
-            versions.add(doc.path("v").asText());
-        }
-        return versions;
+        return root.path("response").path("numFound").asInt(0);
     }
-
-    private VersionType classifyVersion(String declaredVersion, Set<String> loadedVersions) {
-        int matches = 0;
-
-        for(String version : loadedVersions) {
-            if (version.equals(declaredVersion) || version.startsWith(declaredVersion + ".")) {
-                matches++;
-            }
-        }
-
-        if(matches == 0){
-            return VersionType.UNKNOWN;
-        }
-
-        if(matches == 1){
-            return VersionType.PINNED;
-        }
-
-        return VersionType.FUZZY;
-    }
-
 
     private boolean isLatestKeyword(String version) {
         String versionToLowerCase = version.toLowerCase();
