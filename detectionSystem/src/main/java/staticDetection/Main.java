@@ -15,6 +15,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         AbstractMavenGradleDetector.setDebugEnabled(false);
+        AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
 
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);

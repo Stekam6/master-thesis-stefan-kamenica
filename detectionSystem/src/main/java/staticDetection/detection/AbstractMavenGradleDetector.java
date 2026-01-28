@@ -17,6 +17,7 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
     private static final String MAVEN_SEARCH_URL = "https://search.maven.org/solrsearch/select";
     
     private static boolean debugEnabled = false;
+    private static boolean unknownLoggingEnabled = false;
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -27,6 +28,14 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
     
     public static boolean isDebugEnabled() {
         return debugEnabled;
+    }
+    
+    public static void setUnknownLoggingEnabled(boolean enabled) {
+        unknownLoggingEnabled = enabled;
+    }
+    
+    public static boolean isUnknownLoggingEnabled() {
+        return unknownLoggingEnabled;
     }
 
     @Override
@@ -42,6 +51,9 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             groupId = position[0];
             artifactId = null;
         } else {
+            if (unknownLoggingEnabled) {
+                System.out.println("[UNKNOWN] Dependency: " + dependency.getName() + " | Version: " + declaredVersion + " | Reason: invalid format - too many colons");
+            }
             return VersionType.UNKNOWN;
         }
 
@@ -50,7 +62,15 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             return VersionType.UNPINNED;
         }
 
-        // Case 2: Obvious fuzzy syntax
+        // Case 2: Version contains colon (malformed - likely parsing error from dependency string)
+        if(declaredVersion.contains(":")) {
+            if (unknownLoggingEnabled) {
+                System.out.println("[UNKNOWN] Dependency: " + dependency.getName() + " | Version: " + declaredVersion + " | Reason: invalid version format - contains colon");
+            }
+            return VersionType.UNKNOWN;
+        }
+
+        // Case 3: Obvious fuzzy syntax
         if(isLatestKeyword(declaredVersion)){
             return VersionType.LATEST;
         }
@@ -59,7 +79,7 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             return VersionType.RANGE;
         }
 
-        // Case 3: Query API to check if exact version exists
+        // Case 4: Query API to check if exact version exists
         return classifyVersionViaApi(groupId, artifactId, declaredVersion);
     }
 
@@ -83,6 +103,9 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             return VersionType.FUZZY;
         }
         // If no sub-versions are found for this prefix, then return UNKNOWN
+        if (unknownLoggingEnabled) {
+            System.out.println("[UNKNOWN] Dependency: " + groupId + ":" + artifactId + " | Version: " + declaredVersion + " | Reason: not found in Maven Central");
+        }
         return VersionType.UNKNOWN;
     }
 
@@ -107,6 +130,14 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
         if (debugEnabled) {
             System.out.println("[DEBUG] Maven Central API Request: " + url);
             System.out.println("[DEBUG] Maven Central API Response: " + response.body());
+        }
+
+        // Handle non-200 HTTP responses gracefully
+        if (response.statusCode() != 200) {
+            if (debugEnabled) {
+                System.out.println("[HTTP ERROR] Maven Central API returned non-200 status: " + response.statusCode() + " | Dependency: " + groupId + ":" + artifactId + " | Version: " + version);
+            }
+            return 0;
         }
 
         JsonNode root = objectMapper.readTree(response.body());
