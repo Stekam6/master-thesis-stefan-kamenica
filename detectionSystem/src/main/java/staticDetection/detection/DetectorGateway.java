@@ -7,7 +7,7 @@ import staticDetection.model.VersionType;
 public class DetectorGateway {
 
     private final PlatformDetector mavenDetector = new MavenDetector();
-    private final GradleDetector gradleDetector = new GradleDetector();
+    private final PlatformDetector gradleDetector = new GradleDetector();
 
     public VersionType detect(Dependency dependency) throws Exception {
         BuildFileType buildFileType = dependency.getBuildFileType();
