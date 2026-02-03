@@ -2,7 +2,7 @@ package staticDetection;
 
 import staticDetection.detection.AbstractMavenGradleDetector;
 import staticDetection.detection.DetectorGateway;
-import staticDetection.loading.FileLoader;
+import staticDetection.detection.PyPiDetector;import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
 import staticDetection.model.VersionType;
@@ -16,6 +16,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
         AbstractMavenGradleDetector.setDebugEnabled(false);
         AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
+        PyPiDetector.setDebugEnabled(false);
+        PyPiDetector.setUnknownLoggingEnabled(true);
 
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);
@@ -38,19 +40,20 @@ public class Main {
             for (BuildFileParser parser : parsers) {
                 if (parser.supports(file)) {
                     List<Dependency> dependencies = parser.parse(file);
-                    //System.out.println("Mapped dependencies:");
-                    for (Dependency d : dependencies) {
-                        //if (d.getLanguage() == Language.JAVA) {
-                        //System.out.println(d);
-                        VersionType type = gateway.detect(d);
-                        System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
+                    //if (file.getFileName().toString().endsWith("requirements.txt")) {
+                        for (Dependency d : dependencies) {
+                            //if (d.getLanguage() == Language.JAVA) {
+                            //System.out.println(d);
+                            VersionType type = gateway.detect(d);
+                            System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
                         }
                     }
                 } //else {
-                  //  System.out.println("File not supported by parser.");
-                }
+                //  System.out.println("File not supported by parser.");
             }
         }
+    }
+
 
         /*
         System.out.println("\n================ PARSER TEST MODE ================\n");

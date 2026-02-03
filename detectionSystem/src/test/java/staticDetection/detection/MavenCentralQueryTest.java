@@ -63,4 +63,124 @@ class MavenCentralQueryTest {
 
         assertEquals(VersionType.UNKNOWN, result, "Non-existent version 99.99.99 should be detected as UNKNOWN");
     }
+
+    @Test
+    void detectUnpinnedVersion() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                null,
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.UNPINNED, result, "No version should be detected as UNPINNED");
+    }
+
+    @Test
+    void detectLatestVersion() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                "LATEST",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.LATEST, result, "LATEST keyword should be detected as LATEST");
+    }
+
+    @Test
+    void detectLatestVersionWithWildcard() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                "*",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.LATEST, result, "Wildcard * should be detected as LATEST");
+    }
+
+    @Test
+    void detectLatestVersionWithRelease() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                "RELEASE",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.LATEST, result, "RELEASE keyword should be detected as LATEST");
+    }
+
+    @Test
+    void detectRangeVersionWithBrackets() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                "[1.0,2.0)",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.RANGE, result, "Maven range syntax [1.0,2.0) should be detected as RANGE");
+    }
+
+    @Test
+    void detectRangeVersionWithGreaterEquals() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                ">=2.0.0",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.RANGE, result, "Range syntax >=2.0.0 should be detected as RANGE");
+    }
+
+    @Test
+    void detectRangeVersionWithCaret() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                "^2.0.0",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.RANGE, result, "Caret syntax ^2.0.0 should be detected as RANGE");
+    }
+
+    @Test
+    void detectRangeVersionWithTilde() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.slf4j:slf4j-api",
+                "~2.0.0",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.RANGE, result, "Tilde syntax ~2.0.0 should be detected as RANGE");
+    }
 }

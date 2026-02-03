@@ -23,7 +23,6 @@ public class MavenPomParser implements BuildFileParser {
     public List<Dependency> parse(Path file) throws Exception {
         // Parse the XML POM into a generic Jackson tree.
         JsonNode root = xmlMapper.readTree(file.toFile());
-        // Map the raw XML tree to the meta-model
         return mapper.map(root);
     }
 
