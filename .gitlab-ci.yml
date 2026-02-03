@@ -28,3 +28,11 @@ test:maven-gradle-detector:
     - mvn test -Dtest=MavenCentralQueryTest
   dependencies:
     - build
+test:python-detector:
+   stage: test
+   image: maven:3.9-eclipse-temurin-21
+   script:
+    - cd detectionSystem
+    - mvn test -Dtest=*Python*
+   dependencies:
+    - build
