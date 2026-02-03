@@ -33,6 +33,6 @@ test:python-detector:
    image: maven:3.9-eclipse-temurin-21
    script:
     - cd detectionSystem
-    - mvn test -Dtest=PythonQueryTest
+    - mvn test -Dtest=PyPiQueryTest
    dependencies:
     - build
