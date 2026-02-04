@@ -112,7 +112,6 @@ public class PyPiDetector implements PlatformDetector {
             }
         }
 
-        // No matches found
         if (unknownLoggingEnabled) {
             System.out.println("[UNKNOWN] Dependency: " + packageName + " | Version: " + declaredVersion + " | Reason: version not found in PyPI");
         }

@@ -90,8 +90,6 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
         int exactMatchCount = queryMavenCentral(groupId, artifactId, declaredVersion);
 
         // If the exact version is found at least once, it is considered pinned.
-        // Multiple search results can occur due to classifiers (e.g., sources, javadoc)
-        // or republished artifacts, but they still represent the same version.
         if (exactMatchCount >= 1) {
             return VersionType.PINNED;
         }
@@ -102,7 +100,7 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
         if (wildcardMatchCount >= 1) {
             return VersionType.FUZZY;
         }
-        // If no sub-versions are found for this prefix, then return UNKNOWN
+
         if (unknownLoggingEnabled) {
             System.out.println("[UNKNOWN] Dependency: " + groupId + ":" + artifactId + " | Version: " + declaredVersion + " | Reason: not found in Maven Central");
         }
@@ -132,7 +130,6 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             System.out.println("[DEBUG] Maven Central API Response: " + response.body());
         }
 
-        // Handle non-200 HTTP responses gracefully
         if (response.statusCode() != 200) {
             if (debugEnabled) {
                 System.out.println("[HTTP ERROR] Maven Central API returned non-200 status: " + response.statusCode() + " | Dependency: " + groupId + ":" + artifactId + " | Version: " + version);

@@ -2,6 +2,7 @@ package staticDetection;
 
 import staticDetection.detection.AbstractMavenGradleDetector;
 import staticDetection.detection.DetectorGateway;
+import staticDetection.detection.NpmDetector;
 import staticDetection.detection.PyPiDetector;import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
@@ -18,6 +19,8 @@ public class Main {
         AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
         PyPiDetector.setDebugEnabled(false);
         PyPiDetector.setUnknownLoggingEnabled(true);
+        NpmDetector.setDebugEnabled(false);
+        NpmDetector.setUnknownLoggingEnabled(true);
 
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);
