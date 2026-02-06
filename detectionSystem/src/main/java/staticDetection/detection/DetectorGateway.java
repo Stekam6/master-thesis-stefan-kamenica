@@ -10,6 +10,7 @@ public class DetectorGateway {
     private final PlatformDetector gradleDetector = new GradleDetector();
     private final PlatformDetector pyPiDetector = new PyPiDetector();
     private final PlatformDetector npmDetector = new NpmDetector();
+    private final PlatformDetector nuGetDetector = new NuGetDetector();
 
     public VersionType detect(Dependency dependency) throws Exception {
         BuildFileType buildFileType = dependency.getBuildFileType();
@@ -19,6 +20,7 @@ public class DetectorGateway {
             case BUILD_GRADLE -> gradleDetector.detect(dependency);
             case REQUIREMENTS_TXT -> pyPiDetector.detect(dependency);
             case PACKAGE_JSON -> npmDetector.detect(dependency);
+            case CSPROJ -> nuGetDetector.detect(dependency);
             default -> VersionType.UNKNOWN;
         };
     }

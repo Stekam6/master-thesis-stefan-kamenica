@@ -1,9 +1,7 @@
 package staticDetection;
 
-import staticDetection.detection.AbstractMavenGradleDetector;
-import staticDetection.detection.DetectorGateway;
-import staticDetection.detection.NpmDetector;
-import staticDetection.detection.PyPiDetector;import staticDetection.loading.FileLoader;
+import staticDetection.detection.*;
+import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
 import staticDetection.model.VersionType;
@@ -21,6 +19,8 @@ public class Main {
         PyPiDetector.setUnknownLoggingEnabled(true);
         NpmDetector.setDebugEnabled(false);
         NpmDetector.setUnknownLoggingEnabled(true);
+        NuGetDetector.setDebugEnabled(false);
+        NuGetDetector.setUnknownLoggingEnabled(true);
 
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);
@@ -43,7 +43,7 @@ public class Main {
             for (BuildFileParser parser : parsers) {
                 if (parser.supports(file)) {
                     List<Dependency> dependencies = parser.parse(file);
-                    //if (file.getFileName().toString().endsWith("requirements.txt")) {
+                    //if (file.getFileName().toString().endsWith(".csproj")) {
                         for (Dependency d : dependencies) {
                             //if (d.getLanguage() == Language.JAVA) {
                             //System.out.println(d);
