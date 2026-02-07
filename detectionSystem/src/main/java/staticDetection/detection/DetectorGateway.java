@@ -2,6 +2,7 @@ package staticDetection.detection;
 
 import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
+import staticDetection.model.Language;
 import staticDetection.model.VersionType;
 
 public class DetectorGateway {
@@ -21,6 +22,19 @@ public class DetectorGateway {
             case REQUIREMENTS_TXT -> pyPiDetector.detect(dependency);
             case PACKAGE_JSON -> npmDetector.detect(dependency);
             case CSPROJ -> nuGetDetector.detect(dependency);
+            case GITLAB_CI_YML, GITHUB_ACTIONS_YML -> detectCiCdDependency(dependency);
+            default -> VersionType.UNKNOWN;
+        };
+    }
+
+    private VersionType detectCiCdDependency(Dependency dependency) throws Exception {
+        Language language = dependency.getLanguage();
+
+        return switch(language) {
+            case PYTHON -> pyPiDetector.detect(dependency);
+            case NODE_JS -> npmDetector.detect(dependency);
+            case CSHARP -> nuGetDetector.detect(dependency);
+            case JAVA -> mavenDetector.detect(dependency);
             default -> VersionType.UNKNOWN;
         };
     }

@@ -47,7 +47,7 @@ public class CommandDependencyParser {
                 version = p[1];
             }
 
-            result.add(new Dependency(Language.YAML, buildFileType, name, version, VersionType.UNKNOWN));
+            result.add(new Dependency(Language.PYTHON, buildFileType, name, version, VersionType.UNKNOWN));
         }
     }
 
@@ -69,7 +69,7 @@ public class CommandDependencyParser {
                 version = pkg.substring(lastAt + 1);
             }
 
-            result.add(new Dependency(Language.YAML, buildFileType, name, version, VersionType.UNKNOWN));
+            result.add(new Dependency(Language.NODE_JS, buildFileType, name, version, VersionType.UNKNOWN));
         }
     }
 
@@ -84,7 +84,7 @@ public class CommandDependencyParser {
             version = tokens[5];
         }
 
-        result.add(new Dependency(Language.YAML, buildFileType, name, version, VersionType.UNKNOWN));
+        result.add(new Dependency(Language.CSHARP, buildFileType, name, version, VersionType.UNKNOWN));
     }
 
     private void parseMavenDependencyGet(String line, List<Dependency> result) {
@@ -99,6 +99,6 @@ public class CommandDependencyParser {
         String name = parts[0] + ":" + parts[1];
         String version = parts.length >= 3 ? parts[2] : null;
 
-        result.add(new Dependency(Language.YAML, buildFileType, name, version, VersionType.UNKNOWN));
+        result.add(new Dependency(Language.JAVA, buildFileType, name, version, VersionType.UNKNOWN));
     }
 }

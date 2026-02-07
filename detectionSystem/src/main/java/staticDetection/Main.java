@@ -2,6 +2,7 @@ package staticDetection;
 
 import staticDetection.detection.*;
 import staticDetection.loading.FileLoader;
+import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
 import staticDetection.model.VersionType;
@@ -44,8 +45,8 @@ public class Main {
                 if (parser.supports(file)) {
                     List<Dependency> dependencies = parser.parse(file);
                     //if (file.getFileName().toString().endsWith(".csproj")) {
-                        for (Dependency d : dependencies) {
-                            //if (d.getLanguage() == Language.JAVA) {
+                    for (Dependency d : dependencies) {
+                        //if (d.getBuildFileType() == BuildFileType.GITHUB_ACTIONS_YML) {
                             //System.out.println(d);
                             VersionType type = gateway.detect(d);
                             System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
