@@ -39,7 +39,7 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
     }
 
     @Override
-    public VersionType detect(Dependency dependency) throws Exception {
+    public final VersionType detect(Dependency dependency) throws Exception {
         String declaredVersion = dependency.getVersion();
         String[] position = dependency.getName().split(":");
         String groupId;

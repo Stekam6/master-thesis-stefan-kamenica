@@ -16,12 +16,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
         AbstractMavenGradleDetector.setDebugEnabled(false);
         AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
-        PyPiDetector.setDebugEnabled(false);
-        PyPiDetector.setUnknownLoggingEnabled(true);
-        NpmDetector.setDebugEnabled(false);
-        NpmDetector.setUnknownLoggingEnabled(true);
-        NuGetDetector.setDebugEnabled(false);
-        NuGetDetector.setUnknownLoggingEnabled(true);
+        AbstractPlatformDetector.setDebugEnabled(false);
+        AbstractPlatformDetector.setUnknownLoggingEnabled(true);
 
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);

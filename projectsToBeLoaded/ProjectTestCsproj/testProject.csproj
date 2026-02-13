@@ -14,7 +14,7 @@
     <PackageReference Include="Serilog.AspNetCore" Version="7.0.0" />
 
     <!-- JSON -->
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0" />
 
     <!-- Ranges -->
     <PackageReference Include="Dapper" Version=">=2.0.123" />

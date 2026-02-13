@@ -1,67 +1,19 @@
 package staticDetection.detection;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
-
 import java.net.URI;
-import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Iterator;
 
-public class PyPiDetector implements PlatformDetector {
+
+public class PyPiDetector extends AbstractPlatformDetector {
 
     private static final String PYPI_BASE_URL = "https://pypi.org/pypi";
 
-    private static boolean debugEnabled = false;
-    private static boolean unknownLoggingEnabled = false;
-
-    private final HttpClient httpClient = HttpClient.newHttpClient();
-    private final ObjectMapper objectMapper = new ObjectMapper();
-
-    public static void setDebugEnabled(boolean enabled) {
-        debugEnabled = enabled;
-    }
-
-    public static boolean isDebugEnabled() {
-        return debugEnabled;
-    }
-
-    public static void setUnknownLoggingEnabled(boolean enabled) {
-        unknownLoggingEnabled = enabled;
-    }
-
-    public static boolean isUnknownLoggingEnabled() {
-        return unknownLoggingEnabled;
-    }
-
     @Override
-    public VersionType detect(Dependency dependency) throws Exception {
-        String packageName = dependency.getName();
-        String declaredVersion = dependency.getVersion();
-
-        // Case 1: No version at all
-        if (declaredVersion == null || declaredVersion.isBlank()) {
-            return VersionType.UNPINNED;
-        }
-
-        // Case 2: Obvious fuzzy syntax - latest keywords
-        if (isLatestKeyword(declaredVersion)) {
-            return VersionType.LATEST;
-        }
-
-        // Case 3: Range syntax
-        if (isRangeSyntax(declaredVersion)) {
-            return VersionType.RANGE;
-        }
-
-        // Case 4: Query API to check if exact version exists
-        return classifyVersionViaApi(packageName, declaredVersion);
-    }
-
-    private VersionType classifyVersionViaApi(String packageName, String declaredVersion) throws Exception {
+    protected VersionType classifyVersionViaApi(String packageName, String declaredVersion) throws Exception {
         String url = PYPI_BASE_URL + "/" + packageName + "/json";
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -118,12 +70,14 @@ public class PyPiDetector implements PlatformDetector {
         return VersionType.UNKNOWN;
     }
 
-    private boolean isLatestKeyword(String version) {
+    @Override
+    protected boolean isLatestKeyword(String version) {
         String versionToLowerCase = version.toLowerCase();
         return versionToLowerCase.equals("latest") || versionToLowerCase.equals("*");
     }
 
-    private boolean isRangeSyntax(String version) {
+    @Override
+    protected boolean isRangeSyntax(String version) {
         return version.startsWith(">=")
                 || version.startsWith("<=")
                 || version.startsWith(">")

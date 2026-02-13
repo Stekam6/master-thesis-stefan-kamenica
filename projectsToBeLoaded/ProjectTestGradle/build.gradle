@@ -18,7 +18,7 @@ java {
  */
 ext {
     slf4jVersion = '9.0.9'
-    junitVersion = '5.10.1'
+    junitVersion = '5.10'
     jacksonVersion = '2.15.3'
 }
 
