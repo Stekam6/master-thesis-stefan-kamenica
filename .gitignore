@@ -15,3 +15,4 @@ textFile
 /detectionSystem/target/
 decisions
 /.junie
+/exportResults/*

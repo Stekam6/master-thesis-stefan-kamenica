@@ -1,14 +1,15 @@
 package staticDetection;
 
 import staticDetection.detection.*;
+import staticDetection.reporting.ExcelExporter;
 import staticDetection.loading.FileLoader;
-import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
-import staticDetection.model.Language;
+import staticDetection.model.DetectionResult;
 import staticDetection.model.VersionType;
 import staticDetection.parsing.*;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
@@ -34,6 +35,7 @@ public class Main {
         );
 
         DetectorGateway gateway = new DetectorGateway();
+        List<DetectionResult> results = new ArrayList<>();
 
         for (Path file : files) {
             System.out.println("Processing file: " + file.getFileName());
@@ -43,17 +45,23 @@ public class Main {
                     //if (file.getFileName().toString().endsWith(".csproj")) {
                     for (Dependency d : dependencies) {
                         //if (d.getBuildFileType() == BuildFileType.GITHUB_ACTIONS_YML) {
-                            //System.out.println(d);
-                            VersionType type = gateway.detect(d);
-                            System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
-                        }
+                        //System.out.println(d);
+                        VersionType type = gateway.detect(d);
+                        System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
+                        results.add(new DetectionResult(d, type, file.getFileName().toString()));
                     }
-                } //else {
-                //  System.out.println("File not supported by parser.");
-            }
+                }
+            } //else {
+            //  System.out.println("File not supported by parser.");
         }
-    }
 
+
+        String outputPath = "exportResults/detection-results.xlsx";
+        ExcelExporter exporter = new ExcelExporter();
+        exporter.export(results, outputPath);
+        System.out.println("Results exported to " + outputPath);
+    }
+}
 
         /*
         System.out.println("\n================ PARSER TEST MODE ================\n");
