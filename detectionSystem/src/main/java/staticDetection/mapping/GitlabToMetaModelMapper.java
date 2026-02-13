@@ -19,13 +19,13 @@ public class GitlabToMetaModelMapper {
 
         List<GitlabJob> jobs = extractJobs(root);
 
+        parseLines(globalBefore, result);
         for (GitlabJob job : jobs) {
-            parseLines(globalBefore, result);
             parseLines(job.getBeforeScript(), result);
             parseLines(job.getScript(), result);
             parseLines(job.getAfterScript(), result);
-            parseLines(globalAfter, result);
         }
+        parseLines(globalAfter, result);
 
         return result;
     }
