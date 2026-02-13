@@ -1,7 +1,7 @@
 package staticDetection;
 
 import staticDetection.detection.*;
-import staticDetection.export.ExcelExporter;
+import staticDetection.reporting.ExcelExporter;
 import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.DetectionResult;
@@ -48,7 +48,7 @@ public class Main {
                         //System.out.println(d);
                         VersionType type = gateway.detect(d);
                         System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
-                        results.add(new DetectionResult(d, type));
+                        results.add(new DetectionResult(d, type, file.getFileName().toString()));
                     }
                 }
             } //else {
@@ -56,13 +56,12 @@ public class Main {
         }
 
 
+        String outputPath = "exportResults/detection-results.xlsx";
         ExcelExporter exporter = new ExcelExporter();
-        exporter.export(results, "detection_results.xlsx");
-        System.out.println("Results exported to detection_results.xlsx");
+        exporter.export(results, outputPath);
+        System.out.println("Results exported to " + outputPath);
     }
 }
-
-
 
         /*
         System.out.println("\n================ PARSER TEST MODE ================\n");

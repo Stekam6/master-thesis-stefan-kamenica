@@ -1,4 +1,4 @@
-package staticDetection.export;
+package staticDetection.reporting;
 
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ExcelExporter {
 
-    private static final String[] HEADERS = {"Language", "Build File Type", "Name", "Version", "Version Type"};
+    private static final String[] HEADERS = {"Source File", "Language", "Build File Type", "Name", "Version", "Version Type"};
 
     public void export(List<DetectionResult> results, String filePath) throws IOException {
         try (Workbook workbook = new XSSFWorkbook();
@@ -38,10 +38,11 @@ public class ExcelExporter {
     private void createDataRow(Sheet sheet, int rowIndex, DetectionResult result) {
         Dependency d = result.dependency();
         Row row = sheet.createRow(rowIndex);
-        row.createCell(0).setCellValue(String.valueOf(d.getLanguage()));
-        row.createCell(1).setCellValue(String.valueOf(d.getBuildFileType()));
-        row.createCell(2).setCellValue(d.getName());
-        row.createCell(3).setCellValue(d.getVersion());
-        row.createCell(4).setCellValue(String.valueOf(result.versionType()));
+        row.createCell(0).setCellValue(result.sourceFile());
+        row.createCell(1).setCellValue(String.valueOf(d.getLanguage()));
+        row.createCell(2).setCellValue(String.valueOf(d.getBuildFileType()));
+        row.createCell(3).setCellValue(d.getName());
+        row.createCell(4).setCellValue(d.getVersion());
+        row.createCell(5).setCellValue(String.valueOf(result.versionType()));
     }
 }

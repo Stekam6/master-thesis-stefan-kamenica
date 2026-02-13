@@ -5,6 +5,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import staticDetection.model.*;
+import staticDetection.reporting.ExcelExporter;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -21,7 +22,7 @@ class ExcelExporterTest {
         Path outputFile = tempDir.resolve("test_results.xlsx");
 
         Dependency dep = new Dependency(Language.JAVA, BuildFileType.POM_XML, "org.example:lib", "1.2.3", VersionType.UNKNOWN);
-        DetectionResult result = new DetectionResult(dep, VersionType.PINNED);
+        DetectionResult result = new DetectionResult(dep, VersionType.PINNED, "test source file");
 
         ExcelExporter exporter = new ExcelExporter();
         exporter.export(List.of(result), outputFile.toString());
@@ -54,8 +55,8 @@ class ExcelExporterTest {
         Path outputFile = tempDir.resolve("test_multi.xlsx");
 
         List<DetectionResult> results = List.of(
-                new DetectionResult(new Dependency(Language.JAVA, BuildFileType.POM_XML, "lib-a", "1.0", VersionType.UNKNOWN), VersionType.PINNED),
-                new DetectionResult(new Dependency(Language.PYTHON, BuildFileType.REQUIREMENTS_TXT, "lib-b", ">=2.0", VersionType.UNKNOWN), VersionType.UNPINNED)
+                new DetectionResult(new Dependency(Language.JAVA, BuildFileType.POM_XML, "lib-a", "1.0", VersionType.UNKNOWN), VersionType.PINNED, "TestsourceFile"),
+                new DetectionResult(new Dependency(Language.PYTHON, BuildFileType.REQUIREMENTS_TXT, "lib-b", ">=2.0", VersionType.UNKNOWN), VersionType.UNPINNED, "TestsourceFile")
         );
 
         ExcelExporter exporter = new ExcelExporter();
