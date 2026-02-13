@@ -34,19 +34,21 @@ class ExcelExporterTest {
 
             // Header row
             Row header = sheet.getRow(0);
-            assertEquals("Language", header.getCell(0).getStringCellValue());
-            assertEquals("Build File Type", header.getCell(1).getStringCellValue());
-            assertEquals("Name", header.getCell(2).getStringCellValue());
-            assertEquals("Version", header.getCell(3).getStringCellValue());
-            assertEquals("Version Type", header.getCell(4).getStringCellValue());
+            assertEquals("Source File", header.getCell(0).getStringCellValue());
+            assertEquals("Language", header.getCell(1).getStringCellValue());
+            assertEquals("Build File Type", header.getCell(2).getStringCellValue());
+            assertEquals("Name", header.getCell(3).getStringCellValue());
+            assertEquals("Version", header.getCell(4).getStringCellValue());
+            assertEquals("Version Type", header.getCell(5).getStringCellValue());
 
             // Data row
             Row dataRow = sheet.getRow(1);
-            assertEquals("JAVA", dataRow.getCell(0).getStringCellValue());
-            assertEquals("POM_XML", dataRow.getCell(1).getStringCellValue());
-            assertEquals("org.example:lib", dataRow.getCell(2).getStringCellValue());
-            assertEquals("1.2.3", dataRow.getCell(3).getStringCellValue());
-            assertEquals("PINNED", dataRow.getCell(4).getStringCellValue());
+            assertEquals("test source file", dataRow.getCell(0).getStringCellValue());
+            assertEquals("JAVA", dataRow.getCell(1).getStringCellValue());
+            assertEquals("POM_XML", dataRow.getCell(2).getStringCellValue());
+            assertEquals("org.example:lib", dataRow.getCell(3).getStringCellValue());
+            assertEquals("1.2.3", dataRow.getCell(4).getStringCellValue());
+            assertEquals("PINNED", dataRow.getCell(5).getStringCellValue());
         }
     }
 
@@ -65,8 +67,8 @@ class ExcelExporterTest {
         try (Workbook workbook = new XSSFWorkbook(outputFile.toFile())) {
             Sheet sheet = workbook.getSheetAt(0);
             assertEquals(2, sheet.getLastRowNum()); // header + 2 data rows = rows 0,1,2
-            assertEquals("lib-b", sheet.getRow(2).getCell(2).getStringCellValue());
-            assertEquals("UNPINNED", sheet.getRow(2).getCell(4).getStringCellValue());
+            assertEquals("lib-b", sheet.getRow(2).getCell(3).getStringCellValue());
+            assertEquals("UNPINNED", sheet.getRow(2).getCell(5).getStringCellValue());
         }
     }
 }
