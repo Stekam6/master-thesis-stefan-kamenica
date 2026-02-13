@@ -51,12 +51,13 @@ public class Main {
                         results.add(new DetectionResult(d, type, file.getFileName().toString()));
                     }
                 }
-            } //else {
-            //  System.out.println("File not supported by parser.");
-        }
+            }
+        } //else {
+        //  System.out.println("File not supported by parser.");
+    //}
 
 
-        String outputPath = "exportResults/detection-results.xlsx";
+        String outputPath = "detection-results.xlsx";
         ExcelExporter exporter = new ExcelExporter();
         exporter.export(results, outputPath);
         System.out.println("Results exported to " + outputPath);

@@ -15,4 +15,4 @@ textFile
 /detectionSystem/target/
 decisions
 /.junie
-/exportResults/*
+detection-results.xlsx
