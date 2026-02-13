@@ -84,7 +84,6 @@ public class PyPiDetector extends AbstractPlatformDetector {
                 || version.startsWith("<")
                 || version.startsWith("~=")
                 || version.startsWith("!=")
-                || version.startsWith("===")
                 || version.contains(",");
     }
 }

@@ -54,6 +54,10 @@ public class RequirementsTxtToMetaModelMapper {
             String[] parts = line.split("<", 2);
             name = parts[0];
             version = "<" + parts[1];
+        } else if (line.contains("!=")) {
+            String[] parts = line.split("!=", 2);
+            name = parts[0];
+            version = "!=" + parts[1];
         } else {
             name = line; // unpinned
         }
