@@ -39,10 +39,10 @@ public class GithubToMetaModelMapper {
         if (step.has("run")) {
             parseRunCommand(step.get("run").asText(), result);
         }
-
+        /*
         if (step.has("uses")) {
             parseUses(step.get("uses").asText(), result);
-        }
+        }*/
     }
 
     private void parseRunCommand(String script, List<Dependency> result) {
@@ -52,6 +52,7 @@ public class GithubToMetaModelMapper {
         }
     }
 
+    /* Commented out due to architectural decision.
     private void parseUses(String uses, List<Dependency> result) {
         // e.g. actions/checkout@v4
         String name = uses;
@@ -64,5 +65,5 @@ public class GithubToMetaModelMapper {
         }
 
         result.add(new Dependency(Language.YAML, BuildFileType.GITHUB_ACTIONS_YML, name, version, VersionType.UNKNOWN));
-    }
+    }*/
 }
