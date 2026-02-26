@@ -44,25 +44,27 @@ public class Main {
                     List<Dependency> dependencies = parser.parse(file);
                     //if (file.getFileName().toString().endsWith(".csproj")) {
                     for (Dependency d : dependencies) {
-                        //if (d.getBuildFileType() == BuildFileType.GITHUB_ACTIONS_YML) {
-                        //System.out.println(d);
-                        VersionType type = gateway.detect(d);
-                        System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
-                        results.add(new DetectionResult(d, type, file.getFileName().toString()));
+                        //if (d.getBuildFileType() == BuildFileType.GITHUB_ACTIONS_YML || d.getBuildFileType() == BuildFileType.REQUIREMENTS_TXT) {
+                            //System.out.println(d);
+                            VersionType type = gateway.detect(d);
+                            System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
+                            String sourceProject = Path.of(folderPath).relativize(file).getName(0).toString();
+                            results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject));
+                        }
                     }
                 }
-            }
-        } //else {
-        //  System.out.println("File not supported by parser.");
-    //}
+            } //else {
+            //  System.out.println("File not supported by parser.");
+            //}
 
 
-        String outputPath = "detection-results.xlsx";
-        ExcelExporter exporter = new ExcelExporter();
-        exporter.export(results, outputPath);
-        System.out.println("Results exported to " + outputPath);
+            String outputPath = "detection-results.xlsx";
+            ExcelExporter exporter = new ExcelExporter();
+            exporter.export(results, outputPath);
+            System.out.println("Results exported to " + outputPath);
+        }
     }
-}
+//}
 
         /*
         System.out.println("\n================ PARSER TEST MODE ================\n");
