@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ExcelExporter {
 
-    private static final String[] HEADERS = {"Source File", "Language", "Build File Type", "Name", "Version", "Version Type"};
+    private static final String[] HEADERS = {"Source File", "Source Project", "Language", "Build File Type", "Name", "Version", "Version Type"};
 
     public void export(List<DetectionResult> results, String filePath) throws IOException {
         try (Workbook workbook = new XSSFWorkbook();
@@ -39,10 +39,11 @@ public class ExcelExporter {
         Dependency d = result.dependency();
         Row row = sheet.createRow(rowIndex);
         row.createCell(0).setCellValue(result.sourceFile());
-        row.createCell(1).setCellValue(String.valueOf(d.getLanguage()));
-        row.createCell(2).setCellValue(String.valueOf(d.getBuildFileType()));
-        row.createCell(3).setCellValue(d.getName());
-        row.createCell(4).setCellValue(d.getVersion());
-        row.createCell(5).setCellValue(String.valueOf(result.versionType()));
+        row.createCell(1).setCellValue(result.sourceProject());
+        row.createCell(2).setCellValue(String.valueOf(d.getLanguage()));
+        row.createCell(3).setCellValue(String.valueOf(d.getBuildFileType()));
+        row.createCell(4).setCellValue(d.getName());
+        row.createCell(5).setCellValue(d.getVersion());
+        row.createCell(6).setCellValue(String.valueOf(result.versionType()));
     }
 }
