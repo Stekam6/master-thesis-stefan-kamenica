@@ -44,18 +44,22 @@ public class Main {
                     List<Dependency> dependencies = parser.parse(file);
                     //if (file.getFileName().toString().endsWith(".csproj")) {
                     for (Dependency d : dependencies) {
-                        //if (d.getBuildFileType() == BuildFileType.GITHUB_ACTIONS_YML || d.getBuildFileType() == BuildFileType.REQUIREMENTS_TXT) {
+                        //if (d.getBuildFileType() == BuildFileType.REQUIREMENTS_TXT || d.getBuildFileType() == BuildFileType.POM_XML) {
                             //System.out.println(d);
                             VersionType type = gateway.detect(d);
                             System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
-                            String sourceProject = Path.of(folderPath).relativize(file).getName(0).toString();
-                            results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject));
+                            Path relativePath = Path.of(folderPath).relativize(file);
+                            String sourceProject = relativePath.getName(0).toString();
+                            String projectFolder = relativePath.getNameCount() > 2
+                                    ? relativePath.getParent().getFileName().toString()
+                                    : sourceProject;
+                            results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject, projectFolder));
                         }
                     }
-                }
+                //}
             } //else {
             //  System.out.println("File not supported by parser.");
-            //}
+            }
 
 
             String outputPath = "detection-results.xlsx";

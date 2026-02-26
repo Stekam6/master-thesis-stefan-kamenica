@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ExcelExporter {
 
-    private static final String[] HEADERS = {"Source File", "Source Project", "Language", "Build File Type", "Name", "Version", "Version Type", "Classification"};
+    private static final String[] HEADERS = {"Source File", "Source Project", "Project Folder", "Language", "Build File Type", "Name", "Version", "Version Type", "Classification"};
 
     public void export(List<DetectionResult> results, String filePath) throws IOException {
         try (Workbook workbook = new XSSFWorkbook();
@@ -41,12 +41,14 @@ public class ExcelExporter {
         Row row = sheet.createRow(rowIndex);
         row.createCell(0).setCellValue(result.sourceFile());
         row.createCell(1).setCellValue(result.sourceProject());
-        row.createCell(2).setCellValue(String.valueOf(d.getLanguage()));
-        row.createCell(3).setCellValue(String.valueOf(d.getBuildFileType()));
-        row.createCell(4).setCellValue(d.getName());
-        row.createCell(5).setCellValue(d.getVersion());
-        row.createCell(6).setCellValue(String.valueOf(result.versionType()));
-        row.createCell(7).setCellValue(classify(result.versionType()));
+        row.createCell(2).setCellValue(result.projectFolder());
+        row.createCell(3).setCellValue(String.valueOf(d.getLanguage()));
+        row.createCell(4).setCellValue(String.valueOf(d.getBuildFileType()));
+        row.createCell(5).setCellValue(d.getName());
+        row.createCell(6).setCellValue(d.getVersion());
+        row.createCell(7).setCellValue(String.valueOf(result.versionType()));
+        row.createCell(8).setCellValue(classify(result.versionType()));
+
     }
 
     private String classify(VersionType type) {
