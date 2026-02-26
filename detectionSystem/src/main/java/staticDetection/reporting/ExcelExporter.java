@@ -4,6 +4,7 @@ import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import staticDetection.model.Dependency;
 import staticDetection.model.DetectionResult;
+import staticDetection.model.VersionType;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -11,7 +12,7 @@ import java.util.List;
 
 public class ExcelExporter {
 
-    private static final String[] HEADERS = {"Source File", "Source Project", "Language", "Build File Type", "Name", "Version", "Version Type"};
+    private static final String[] HEADERS = {"Source File", "Source Project", "Language", "Build File Type", "Name", "Version", "Version Type", "Classification"};
 
     public void export(List<DetectionResult> results, String filePath) throws IOException {
         try (Workbook workbook = new XSSFWorkbook();
@@ -45,5 +46,14 @@ public class ExcelExporter {
         row.createCell(4).setCellValue(d.getName());
         row.createCell(5).setCellValue(d.getVersion());
         row.createCell(6).setCellValue(String.valueOf(result.versionType()));
+        row.createCell(7).setCellValue(classify(result.versionType()));
+    }
+
+    private String classify(VersionType type) {
+        return switch (type) {
+            case PINNED -> "PINNED";
+            case UNKNOWN -> "UNKNOWN";
+            case UNPINNED, RANGE, LATEST, FUZZY -> "FUZZY";
+        };
     }
 }

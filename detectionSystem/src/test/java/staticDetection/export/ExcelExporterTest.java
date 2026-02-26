@@ -41,6 +41,7 @@ class ExcelExporterTest {
             assertEquals("Name", header.getCell(4).getStringCellValue());
             assertEquals("Version", header.getCell(5).getStringCellValue());
             assertEquals("Version Type", header.getCell(6).getStringCellValue());
+            assertEquals("Classification", header.getCell(7).getStringCellValue());
 
             // Data row
             Row dataRow = sheet.getRow(1);
@@ -51,6 +52,7 @@ class ExcelExporterTest {
             assertEquals("org.example:lib", dataRow.getCell(4).getStringCellValue());
             assertEquals("1.2.3", dataRow.getCell(5).getStringCellValue());
             assertEquals("PINNED", dataRow.getCell(6).getStringCellValue());
+            assertEquals("PINNED", dataRow.getCell(7).getStringCellValue());
         }
     }
 
@@ -71,6 +73,7 @@ class ExcelExporterTest {
             assertEquals(2, sheet.getLastRowNum()); // header + 2 data rows = rows 0,1,2
             assertEquals("lib-b", sheet.getRow(2).getCell(4).getStringCellValue());
             assertEquals("UNPINNED", sheet.getRow(2).getCell(6).getStringCellValue());
+            assertEquals("FUZZY", sheet.getRow(2).getCell(7).getStringCellValue());
             assertEquals("ProjectB", sheet.getRow(2).getCell(1).getStringCellValue());
         }
     }
