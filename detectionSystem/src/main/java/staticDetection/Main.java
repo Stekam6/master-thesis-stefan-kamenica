@@ -15,7 +15,7 @@ import java.util.List;
 public class Main {
 
     public static void main(String[] args) throws Exception {
-        AbstractMavenGradleDetector.setDebugEnabled(false);
+        AbstractMavenGradleDetector.setDebugEnabled(true);
         AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
         AbstractPlatformDetector.setDebugEnabled(false);
         AbstractPlatformDetector.setUnknownLoggingEnabled(true);
