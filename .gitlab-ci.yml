@@ -26,7 +26,7 @@ test:maven-gradle-detector:
   script:
     - cd detectionSystem
     - mvn test -Dtest=MavenCentralQueryTest
-    - mvn test -Dtest=GradleCentralQueryTest
+    - mvn test -Dtest=GradlePluginQueryTest
   dependencies:
     - build
 test:python-detector:
