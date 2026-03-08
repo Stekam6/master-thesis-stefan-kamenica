@@ -80,7 +80,7 @@ public class BuildGradleToMetaModelMapper {
     private void extractDependencies(List<String> lines, List<Dependency> result, Map<String, String> properties) {
         boolean inDependenciesBlock = false;
         // This pattern matches various dependency configurations and captures the full string inside quotes
-        Pattern depPattern = Pattern.compile("(?:implementation|testImplementation|testRuntimeOnly|api|runtimeOnly|compileOnly)\\s+(?:platform\\()?\\s*['\"]([^'\"]+)['\"]\\s*\\)?");
+        Pattern depPattern = Pattern.compile("(?:implementation|androidTestImplementation|coreLibraryDesugaring|testImplementation|testRuntimeOnly|api|runtimeOnly|compileOnly)\\s+(?:platform\\()?\\s*['\"]([^'\"]+)['\"]\\s*\\)?");
 
         for (String line : lines) {
             String trimmed = line.trim();
