@@ -21,7 +21,7 @@ public class GradleDetector extends AbstractMavenGradleDetector {
     @Override
     protected VersionType classifyVersionViaApi(String groupId, String artifactId, String declaredVersion) throws Exception {
         if (artifactId != null) {
-            return queryMavenCentralForVersion(groupId, artifactId, declaredVersion);
+            return queryAllRepositoriesForVersion(groupId, artifactId, declaredVersion);
         }
         return queryGradlePluginVersion(groupId, declaredVersion);
     }

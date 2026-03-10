@@ -2,6 +2,7 @@ package staticDetection.detection;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
 
@@ -15,12 +16,17 @@ import java.nio.charset.StandardCharsets;
 public abstract class AbstractMavenGradleDetector implements PlatformDetector {
 
     private static final String MAVEN_SEARCH_URL = "https://search.maven.org/solrsearch/select";
+    private static final String GOOGLE_MAVEN_URL = "https://dl.google.com/dl/android/maven2";
+    private static final String JITPACK_URL = "https://jitpack.io";
     
     private static boolean debugEnabled = false;
     private static boolean unknownLoggingEnabled = false;
 
-    private final HttpClient httpClient = HttpClient.newHttpClient();
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
     private final ObjectMapper objectMapper = new ObjectMapper();
+    private final XmlMapper xmlMapper = new XmlMapper();
     
     public static void setDebugEnabled(boolean enabled) {
         debugEnabled = enabled;
@@ -95,15 +101,12 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
         }
         
         // Query 2: Check if any sub-versions exist (e.g., "4.1.*" for declared "4.1")
-        int wildcardMatchCount = queryMavenCentral(groupId, artifactId, declaredVersion + ".*");
+        int wildcardMatchCount = queryMavenCentral(groupId, artifactId, declaredVersion + "*");
         
         if (wildcardMatchCount >= 1) {
             return VersionType.FUZZY;
         }
 
-        if (unknownLoggingEnabled) {
-            System.out.println("[UNKNOWN] Dependency: " + groupId + ":" + artifactId + " | Version: " + declaredVersion + " | Reason: not found in Maven Central");
-        }
         return VersionType.UNKNOWN;
     }
 
@@ -139,6 +142,133 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
 
         JsonNode root = objectMapper.readTree(response.body());
         return root.path("response").path("numFound").asInt(0);
+    }
+
+    protected VersionType queryAllRepositoriesForVersion(String groupId, String artifactId, String declaredVersion) throws Exception {
+        VersionType result = queryMavenCentralForVersion(groupId, artifactId, declaredVersion);
+        if (result != VersionType.UNKNOWN) {
+            return result;
+        }
+
+        result = queryGoogleMavenForVersion(groupId, artifactId, declaredVersion);
+        if (result != VersionType.UNKNOWN) {
+            return result;
+        }
+
+        result = queryJitPackForVersion(groupId, artifactId, declaredVersion);
+        if (result != VersionType.UNKNOWN) {
+            return result;
+        }
+
+        if (unknownLoggingEnabled) {
+            System.out.println("[UNKNOWN] Dependency: " + groupId + ":" + artifactId + " | Version: " + declaredVersion + " | Reason: not found in Maven Central, Google Maven, JitPack");
+        }
+        return VersionType.UNKNOWN;
+    }
+
+    protected VersionType queryGoogleMavenForVersion(String groupId, String artifactId, String declaredVersion) throws Exception {
+        if (existsOnRepository(GOOGLE_MAVEN_URL, groupId, artifactId, declaredVersion)) {
+            return VersionType.PINNED;
+        }
+
+        if (hasFuzzyMatchOnRepository(GOOGLE_MAVEN_URL, groupId, artifactId, declaredVersion)) {
+            return VersionType.FUZZY;
+        }
+
+        return VersionType.UNKNOWN;
+    }
+
+    protected VersionType queryJitPackForVersion(String groupId, String artifactId, String declaredVersion) throws Exception {
+        if (existsOnRepository(JITPACK_URL, groupId, artifactId, declaredVersion)) {
+            return VersionType.PINNED;
+        }
+
+        if (hasFuzzyMatchOnRepository(JITPACK_URL, groupId, artifactId, declaredVersion)) {
+            return VersionType.FUZZY;
+        }
+
+        return VersionType.UNKNOWN;
+    }
+
+    private boolean existsOnRepository(String repoUrl, String groupId, String artifactId, String version) {
+        try {
+            String groupPath = groupId.replace('.', '/');
+            String url = repoUrl
+                    + "/" + groupPath
+                    + "/" + artifactId
+                    + "/" + version
+                    + "/" + artifactId + "-" + version + ".pom";
+
+            if (debugEnabled) {
+                System.out.println("[DEBUG] Repository artifact check: " + url);
+            }
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .GET()
+                    .build();
+
+            HttpResponse<Void> response = httpClient.send(request, HttpResponse.BodyHandlers.discarding());
+
+            if (debugEnabled) {
+                System.out.println("[DEBUG] Repository artifact check status: " + response.statusCode());
+            }
+
+            return response.statusCode() == 200;
+        } catch (Exception e) {
+            if (debugEnabled) {
+                System.out.println("[DEBUG] Repository artifact check failed: " + e.getMessage());
+            }
+            return false;
+        }
+    }
+
+    private boolean hasFuzzyMatchOnRepository(String repoUrl, String groupId, String artifactId, String declaredVersion) {
+        try {
+            String groupPath = groupId.replace('.', '/');
+            String url = repoUrl
+                    + "/" + groupPath
+                    + "/" + artifactId
+                    + "/maven-metadata.xml";
+
+            if (debugEnabled) {
+                System.out.println("[DEBUG] Repository metadata check: " + url);
+            }
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() != 200) {
+                return false;
+            }
+
+            JsonNode root = xmlMapper.readTree(response.body());
+            JsonNode versions = root.path("versioning").path("versions").path("version");
+
+            String prefix = declaredVersion + ".";
+            if (versions.isArray()) {
+                for (JsonNode v : versions) {
+                    if (v.asText().startsWith(prefix)) {
+                        return true;
+                    }
+                }
+            } else if (versions.isTextual()) {
+                if (versions.asText().startsWith(prefix)) {
+                    return true;
+                }
+            }
+
+            return false;
+        } catch (Exception e) {
+            if (debugEnabled) {
+                System.out.println("[DEBUG] Repository metadata check failed: " + e.getMessage());
+            }
+            return false;
+        }
     }
 
     private boolean isLatestKeyword(String version) {

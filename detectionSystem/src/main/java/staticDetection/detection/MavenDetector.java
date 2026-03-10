@@ -6,6 +6,6 @@ public class MavenDetector extends AbstractMavenGradleDetector {
 
     @Override
     protected VersionType classifyVersionViaApi(String groupId, String artifactId, String declaredVersion) throws Exception {
-        return queryMavenCentralForVersion(groupId, artifactId, declaredVersion);
+        return queryAllRepositoriesForVersion(groupId, artifactId, declaredVersion);
     }
 }
