@@ -1,5 +1,3 @@
-// ABOUTME: Tests for JitPack repository lookup as fallback when Maven Central and Google Maven return UNKNOWN.
-// ABOUTME: Verifies that GitHub-hosted dependencies are correctly detected as PINNED.
 package staticDetection.detection;
 
 import org.junit.jupiter.api.BeforeAll;

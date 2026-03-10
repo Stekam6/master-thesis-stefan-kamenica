@@ -1,5 +1,3 @@
-// ABOUTME: Tests for Google Maven repository lookup as fallback when Maven Central returns UNKNOWN.
-// ABOUTME: Verifies that AndroidX and Google dependencies are correctly detected as PINNED or FUZZY.
 package staticDetection.detection;
 
 import org.junit.jupiter.api.BeforeAll;
