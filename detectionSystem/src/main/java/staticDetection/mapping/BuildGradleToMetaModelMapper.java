@@ -37,6 +37,7 @@ public class BuildGradleToMetaModelMapper {
             }
 
             if (inExtBlock) {
+                if (trimmed.startsWith("//")) continue;
                 Matcher matcher = propertyPattern.matcher(trimmed);
                 if (matcher.find()) {
                     properties.put(matcher.group(1), matcher.group(2));
@@ -61,6 +62,7 @@ public class BuildGradleToMetaModelMapper {
             }
 
             if (inPluginsBlock) {
+                if (trimmed.startsWith("//")) continue;
                 Matcher matcher = pluginPattern.matcher(trimmed);
                 if (matcher.find()) {
                     String id = matcher.group(1);
@@ -94,6 +96,7 @@ public class BuildGradleToMetaModelMapper {
             }
 
             if (inDependenciesBlock) {
+                if (trimmed.startsWith("//")) continue;
                 Matcher matcher = depPattern.matcher(trimmed);
                 if (matcher.find()) {
                     String depString = matcher.group(1);
