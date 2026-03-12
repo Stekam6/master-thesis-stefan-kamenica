@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 public abstract class AbstractMavenGradleDetector implements PlatformDetector {
 
     private static final String MAVEN_SEARCH_URL = "https://search.maven.org/solrsearch/select";
+    private static final String MAVEN_CENTRAL_REPO_URL = "https://repo1.maven.org/maven2";
     private static final String GOOGLE_MAVEN_URL = "https://dl.google.com/dl/android/maven2";
     private static final String JITPACK_URL = "https://jitpack.io";
     
@@ -150,6 +151,11 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             return result;
         }
 
+        result = queryMavenCentralRepoForVersion(groupId, artifactId, declaredVersion);
+        if (result != VersionType.UNKNOWN) {
+            return result;
+        }
+
         result = queryGoogleMavenForVersion(groupId, artifactId, declaredVersion);
         if (result != VersionType.UNKNOWN) {
             return result;
@@ -161,8 +167,20 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
         }
 
         if (unknownLoggingEnabled) {
-            System.out.println("[UNKNOWN] Dependency: " + groupId + ":" + artifactId + " | Version: " + declaredVersion + " | Reason: not found in Maven Central, Google Maven, JitPack");
+            System.out.println("[UNKNOWN] Dependency: " + groupId + ":" + artifactId + " | Version: " + declaredVersion + " | Reason: not found in Maven Central (Solr + repo1), Google Maven, JitPack");
         }
+        return VersionType.UNKNOWN;
+    }
+
+    protected VersionType queryMavenCentralRepoForVersion(String groupId, String artifactId, String declaredVersion) throws Exception {
+        if (existsOnRepository(MAVEN_CENTRAL_REPO_URL, groupId, artifactId, declaredVersion)) {
+            return VersionType.PINNED;
+        }
+
+        if (hasFuzzyMatchOnRepository(MAVEN_CENTRAL_REPO_URL, groupId, artifactId, declaredVersion)) {
+            return VersionType.FUZZY;
+        }
+
         return VersionType.UNKNOWN;
     }
 

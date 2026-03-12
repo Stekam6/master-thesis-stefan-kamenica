@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class MavenPomToMetaModelMapper {
 
@@ -17,27 +18,52 @@ public class MavenPomToMetaModelMapper {
         mapProperties(root, properties);
         resolvePlaceholdersInProperties(properties);
 
-        // dependencies
+        collectAllDependencies(root, result);
+        collectAllPlugins(root, result);
+
+        // profiles
+        forEachNode(root.path("profiles").path("profile"), profile -> {
+            collectAllDependencies(profile, result);
+            collectAllPlugins(profile, result);
+        });
+
+        resolvePlaceholders(result, properties);
+        return result;
+    }
+
+    private void collectAllDependencies(JsonNode node, List<Dependency> result) {
         mapArtifactArray(
-                root.path("dependencies").path("dependency"),
+                node.path("dependencies").path("dependency"),
                 result
         );
-        // dependencyManagement
         mapArtifactArray(
-                root.path("dependencyManagement")
+                node.path("dependencyManagement")
                         .path("dependencies")
                         .path("dependency"),
                 result
         );
-        // plugins
-        mapArtifactArray(
-                root.path("build")
-                        .path("plugins")
-                        .path("plugin"),
-                result
-        );
-        resolvePlaceholders(result, properties);
-        return result;
+    }
+
+    private void collectAllPlugins(JsonNode node, List<Dependency> result) {
+        JsonNode build = node.path("build");
+        mapArtifactArray(build.path("plugins").path("plugin"), result);
+        mapArtifactArray(build.path("pluginManagement").path("plugins").path("plugin"), result);
+        mapArtifactArray(node.path("reporting").path("plugins").path("plugin"), result);
+    }
+
+    private void forEachNode(JsonNode nodes, Consumer<JsonNode> action) {
+        if (nodes == null || nodes.isMissingNode()) {
+            return;
+        }
+        if (nodes.isArray()) {
+            for (JsonNode node : nodes) {
+                action.accept(node);
+            }
+            return;
+        }
+        if (nodes.isObject()) {
+            action.accept(nodes);
+        }
     }
 
     private void resolvePlaceholdersInProperties(Map<String, String> properties) {

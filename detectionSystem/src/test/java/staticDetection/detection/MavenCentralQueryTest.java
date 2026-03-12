@@ -170,6 +170,22 @@ class MavenCentralQueryTest {
     }
 
     @Test
+    void detectPinnedVersionNotInSolrButOnRepo1() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.JAVA,
+                BuildFileType.POM_XML,
+                "org.junit.jupiter:junit-jupiter-engine",
+                "6.0.1",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.PINNED, result,
+                "Version 6.0.1 exists on repo1.maven.org but not in Solr index - should be detected as PINNED");
+    }
+
+    @Test
     void detectRangeVersionWithTilde() throws Exception {
         Dependency dependency = new Dependency(
                 Language.JAVA,
