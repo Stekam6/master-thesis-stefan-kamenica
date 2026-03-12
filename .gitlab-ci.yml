@@ -71,3 +71,12 @@ test:exporter:
     - mvn test -Dtest=ExcelExporterTest
   dependencies:
     - build
+test:maven-gradle-mapper:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=BuildGradleToModelMapperTest
+    - mvn test -Dtest=MavenPomToMetaModelMapperTest
+  dependencies:
+    - build
