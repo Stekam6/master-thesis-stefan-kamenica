@@ -106,6 +106,16 @@ public class NpmDetector extends AbstractPlatformDetector {
     }
 
     @Override
+    protected boolean isNonRegistryVersion(String version) {
+        return version.startsWith("workspace:")
+                || version.startsWith("file:")
+                || version.startsWith("link:")
+                || version.startsWith("portal:")
+                || version.startsWith("git+")
+                || version.startsWith("github:");
+    }
+
+    @Override
     protected boolean isLatestKeyword(String version) {
         String versionLower = version.toLowerCase();
         return versionLower.equals("latest")

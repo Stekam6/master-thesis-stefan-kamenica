@@ -215,6 +215,66 @@ class NpmQueryTest {
     }
 
     @Test
+    void detectWorkspaceProtocolAsUnknown() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.NODE_JS,
+                BuildFileType.PACKAGE_JSON,
+                "@eternaltwin/core",
+                "workspace:^",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.UNKNOWN, result, "Workspace protocol workspace:^ should be detected as UNKNOWN");
+    }
+
+    @Test
+    void detectFileProtocolAsUnknown() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.NODE_JS,
+                BuildFileType.PACKAGE_JSON,
+                "my-local-lib",
+                "file:../lib",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.UNKNOWN, result, "File protocol file:../lib should be detected as UNKNOWN");
+    }
+
+    @Test
+    void detectLinkProtocolAsUnknown() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.NODE_JS,
+                BuildFileType.PACKAGE_JSON,
+                "my-linked-lib",
+                "link:../lib",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.UNKNOWN, result, "Link protocol link:../lib should be detected as UNKNOWN");
+    }
+
+    @Test
+    void detectGitProtocolAsUnknown() throws Exception {
+        Dependency dependency = new Dependency(
+                Language.NODE_JS,
+                BuildFileType.PACKAGE_JSON,
+                "my-git-lib",
+                "git+https://github.com/user/repo.git",
+                VersionType.UNKNOWN
+        );
+
+        VersionType result = detector.detect(dependency);
+
+        assertEquals(VersionType.UNKNOWN, result, "Git protocol should be detected as UNKNOWN");
+    }
+
+    @Test
     void detectScopedPackagePinned() throws Exception {
         Dependency dependency = new Dependency(
                 Language.NODE_JS,

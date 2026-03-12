@@ -50,13 +50,22 @@ public abstract class AbstractPlatformDetector implements PlatformDetector {
             return VersionType.RANGE;
         }
 
-        // Case 4: Query API to check if exact version exists
+        // Case 4: Non-registry version protocols
+        if (isNonRegistryVersion(declaredVersion)) {
+            return VersionType.UNKNOWN;
+        }
+
+        // Case 5: Query API to check if exact version exists
         return classifyVersionViaApi(packageName, declaredVersion);
     }
 
     protected abstract boolean isLatestKeyword(String version);
 
     protected abstract boolean isRangeSyntax(String version);
+
+    protected boolean isNonRegistryVersion(String version) {
+        return false;
+    }
 
     protected abstract VersionType classifyVersionViaApi(String packageName, String declaredVersion) throws Exception;
 }
