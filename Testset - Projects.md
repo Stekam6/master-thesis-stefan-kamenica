@@ -6,8 +6,10 @@ Changes applied to the pipeline:
 * Removed `only: tags` from the `.gradle-job` definition so that the `gradle` and `gradle-7.3` jobs are executed in every pipeline run.
 
 After these modifications, all jobs (`php-pdftk`, `spotless`, `test`, `gradle`, `gradle-7.3`) ran successfully.
+
 These jobs build the project using Gradle and execute the commands:
 Installs dependencies defined in `build.gradle` and perform the main build process of the project.
+
 The jobs `php-pdftk` and `test` build the project using Apache Ant and Ivy (`build.xml`, `ivy.xml`).
 Since the focus is on Gradle dependency installations, these jobs were not considered in the dependency installation analysis.
 The remaining jobs (`nativeimage`, `release`) are used for packaging and deployment.
@@ -27,18 +29,20 @@ installs:
 _Relevant job: web:build_
 ### **Project ID:4**
 https://gitlab.com/Isleward/isleward
-Turned on instance runners for this project to get the pipeline going
+Turned on instance runners for this project to get the pipeline going.
 The repository contains multiple `package.json` files. However, the CI pipeline only installs dependencies in the following directories:
 - `src/client`
 - `src/server`
+
 This is done through the commands: npm install
 Other `package.json` files (e.g., in `src/rust-modules` and the project root) are not used in the CI pipeline and therefore were not considered for dependency installation analysis.
 
 _relevant jobs: lint-client, lint-server_
 ### **Project ID:5**
 https://gitlab.com/eneiluj/phonetrack-android
-Deleted "only: refs:" from .yml file to get all jobs running in one branch
-changed image: openjdk:17-jdk-buster to eclipse-temurin:17
+* Deleted "only: refs:" from .yml file to get all jobs running in one branch
+* changed image: openjdk:17-jdk-buster to eclipse-temurin:17
+
 Successful jobs:
 - lintDebug
 - assembleDevDebug
@@ -53,6 +57,7 @@ _relevant jobs: lintDebug, assembleDevDebug, debugTests_
 ### **Project ID:6**
 https://gitlab.com/eternaltwin/eternaltwin
 Pipeline runs successfully without any changes.
+
 Relevant dependency files
 The CI pipeline installs JavaScript dependencies using Yarn workspaces.
 
@@ -64,9 +69,9 @@ Additionally, the release job does not affect dependency installation because al
 - sdk/node/*
 
 Relevant package.json locations:
-/package.json
-/packages/*/package.json
-/sdk/node/*/package.json
+* /package.json
+* /packages/*/package.json
+* /sdk/node/*/package.json
 
 _relevant jobs: lint, test-rust, test-node, build_
 ### **Project ID:7**
@@ -82,6 +87,7 @@ _relevant job: build_
 ### **Project ID:8**
 https://github.com/Cysharp/UniTask
 build-debug job runs without changes.
+
 The relevant workflow for dependency installation is: .github/workflows/Build-Debug.yml
 
 The workflow defines two jobs:
@@ -108,6 +114,7 @@ https://github.com/binary-husky/gpt_academic
 Succesfully ran without any changes
 
 relevant workflow file: .github/workflows/conda-pack-windows.yml
+
 Only this workflow installs dependencies using:
 pip install -r requirements.txt
 
