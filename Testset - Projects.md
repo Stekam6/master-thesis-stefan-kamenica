@@ -35,6 +35,7 @@ The repository contains multiple `package.json` files. However, the CI pipeline 
 - `src/server`
 
 This is done through the commands: npm install
+
 Other `package.json` files (e.g., in `src/rust-modules` and the project root) are not used in the CI pipeline and therefore were not considered for dependency installation analysis.
 
 _relevant jobs: lint-client, lint-server_
@@ -50,6 +51,7 @@ Successful jobs:
 
 These jobs execute Gradle tasks which resolve and download project dependencies defined in the Gradle build files.
 - 'fmd-server/.gitlab-ci.yml'
+
 Two additional jobs (`assembleNormalRelease`, `assemblePlayRelease`) failed due to missing signing credentials required for release builds. 
 These jobs do not introduce additional dependency installation and were therefore not considered relevant for dependency installation analysis.
 
@@ -100,11 +102,12 @@ The workflow defines two jobs:
 _relevant job: build-debug_
 ### **Project ID:9**
 https://github.com/LuckyPennySoftware/AutoMapper
-The project was successfully built and tested using GitHub Actions.
+The project was successfully built.
 
 The relevant job is the `build` job in the CI workflow.
 This job executes the script:
 ./Build.ps1
+
 Inside this script the command `dotnet restore` is executed automatically, which installs all NuGet dependencies for the .NET projects.
 The `build-windows` job fails during the Azure authentication step (`azure/login@v2`).  
 
@@ -126,6 +129,7 @@ https://github.com/xuxueli/xxl-job
 Pipeline was successful without any changes
 
 relevant workflow file: .github/workflows/java-ci.yml
+
 The workflow installs dependencies using Maven:
 mvn -B package --file pom.xml
 
