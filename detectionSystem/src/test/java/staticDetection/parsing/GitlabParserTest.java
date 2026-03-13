@@ -1,10 +1,11 @@
 package staticDetection.parsing;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import staticDetection.model.Dependency;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -15,11 +16,36 @@ class GitlabParserTest {
     private final GitlabParser parser = new GitlabParser();
 
     @Test
-    void globalScriptsAreNotDuplicatedAcrossJobs() throws Exception {
-        Path testFile = Paths.get("../projectsToBeLoaded/ProjectTestGitLab/.gitlab-ci.yml");
+    void globalScriptsAreNotDuplicatedAcrossJobs(@TempDir Path tempDir) throws Exception {
+        String yaml = """
+                stages:
+                  - build
+                  - test
+
+                image: python:3.11
+
+                before_script:
+                  - pip install flask==2.3.2
+
+                after_script:
+                  - pip install pandas~=2.1
+
+                build:
+                  stage: build
+                  script:
+                    - echo "building"
+
+                test:
+                  stage: test
+                  script:
+                    - echo "testing"
+                """;
+
+        Path testFile = tempDir.resolve(".gitlab-ci.yml");
+        Files.writeString(testFile, yaml);
+
         List<Dependency> dependencies = parser.parse(testFile);
 
-        // flask==2.3.2 is in global before_script — should appear exactly once
         List<Dependency> flaskDeps = dependencies.stream()
                 .filter(d -> "flask".equals(d.getName()))
                 .collect(Collectors.toList());
@@ -27,7 +53,6 @@ class GitlabParserTest {
         assertEquals(1, flaskDeps.size(),
                 "Global before_script dependency 'flask' should appear exactly once, but appeared " + flaskDeps.size() + " times");
 
-        // pandas~=2.1 is in global after_script — should appear exactly once
         List<Dependency> pandasDeps = dependencies.stream()
                 .filter(d -> "pandas".equals(d.getName()))
                 .collect(Collectors.toList());
