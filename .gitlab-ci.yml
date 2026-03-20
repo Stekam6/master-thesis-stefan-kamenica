@@ -80,3 +80,9 @@ test:maven-gradle-mapper:
     - mvn test -Dtest=MavenPomToMetaModelMapperTest
   dependencies:
     - build
+test:maven-parser:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=MavenPomParserTest

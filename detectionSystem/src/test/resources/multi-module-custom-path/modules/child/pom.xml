@@ -1,0 +1,17 @@
+<project>
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.example</groupId>
+		<artifactId>custom-parent</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../../parent/pom.xml</relativePath>
+	</parent>
+	<artifactId>custom-child</artifactId>
+
+	<dependencies>
+		<dependency>
+			<groupId>io.netty</groupId>
+			<artifactId>netty-codec-http</artifactId>
+		</dependency>
+	</dependencies>
+</project>
