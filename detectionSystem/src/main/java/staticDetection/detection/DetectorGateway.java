@@ -14,6 +14,10 @@ public class DetectorGateway {
     private final PlatformDetector nuGetDetector = new NuGetDetector();
 
     public VersionType detect(Dependency dependency) throws Exception {
+        if (DependencyIgnoreList.shouldIgnore(dependency)) {
+            return null;
+        }
+
         BuildFileType buildFileType = dependency.getBuildFileType();
 
         return switch(buildFileType) {

@@ -1,6 +1,7 @@
 package staticDetection;
 
 import staticDetection.detection.*;
+import staticDetection.model.BuildFileType;
 import staticDetection.reporting.ExcelExporter;
 import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
@@ -17,7 +18,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         AbstractMavenGradleDetector.setDebugEnabled(true);
         AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
-        AbstractPlatformDetector.setDebugEnabled(false);
+        AbstractPlatformDetector.setDebugEnabled(true);
         AbstractPlatformDetector.setUnknownLoggingEnabled(true);
 
         String folderPath = "projectsToBeLoaded";
@@ -44,17 +45,19 @@ public class Main {
                     List<Dependency> dependencies = parser.parse(file);
                     //if (file.getFileName().toString().endsWith(".csproj")) {
                     for (Dependency d : dependencies) {
-                        //if (d.getBuildFileType() == BuildFileType.REQUIREMENTS_TXT || d.getBuildFileType() == BuildFileType.POM_XML) {
-                            //System.out.println(d);
-                            VersionType type = gateway.detect(d);
-                            System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
-                            Path relativePath = Path.of(folderPath).relativize(file);
-                            String sourceProject = relativePath.getName(0).toString();
-                            String projectFolder = relativePath.getNameCount() > 2
-                                    ? relativePath.getParent().getFileName().toString()
-                                    : sourceProject;
-                            results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject, projectFolder));
+                        VersionType type = gateway.detect(d);
+                        if (type == null) {
+                            System.out.println("IGNORED (self-configuring framework): " + d.getName());
+                            continue;
                         }
+                        System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
+                        Path relativePath = Path.of(folderPath).relativize(file);
+                        String sourceProject = relativePath.getName(0).toString();
+                        String projectFolder = relativePath.getNameCount() > 2
+                                ? relativePath.getParent().getFileName().toString()
+                                : sourceProject;
+                        results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject, projectFolder));
+                    }
                     }
                 //}
             } //else {
