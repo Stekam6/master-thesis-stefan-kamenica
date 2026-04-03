@@ -96,3 +96,11 @@ test:Dependency-IgnoreList:
     - mvn test -Dtest=DependencyIgnoreListTest
   dependencies:
     - build
+test:dynamicDetection-SbomRunner:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=SbomRunnerTest
+  dependencies:
+    - build
