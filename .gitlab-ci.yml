@@ -113,3 +113,19 @@ test:dynamicDetection-SbomParser:
     - mvn test -Dtest=SbomParserTest
   dependencies:
     - build
+test:dynamicDetection-DynamicDetector:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=DynamicDetectorTest
+  dependencies:
+    - build
+test:dynamicDetection-DependencyIgnoreList:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=DependencyIgnoreListTest
+  dependencies:
+    - build
