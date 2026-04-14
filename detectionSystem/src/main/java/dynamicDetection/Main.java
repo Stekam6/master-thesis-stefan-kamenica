@@ -1,12 +1,12 @@
 package dynamicDetection;
 
+import dynamicDetection.detection.BuildFileScanner;
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.detection.DynamicDetector;
 import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
 import staticDetection.detection.DependencyIgnoreList;
-import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
 import staticDetection.parsing.*;
@@ -39,7 +39,10 @@ public class Main {
                     .collect(Collectors.toMap(Dependency::getName, Dependency::getVersion, (v1, v2) -> v1));
 
             // Step 3: Load and parse declared dependencies (static parsing)
-            List<Path> buildFiles = FileLoader.loadFiles(projectPath);
+            // Using BuildFileScanner which excludes installed/generated directories
+            // (e.g., node_modules, target) to ensure only declared build files are analyzed.
+            BuildFileScanner scanner = new BuildFileScanner();
+            List<Path> buildFiles = scanner.scan(projectPath);
             System.out.println("Found " + buildFiles.size() + " build files.");
 
             List<BuildFileParser> parsers = List.of(
