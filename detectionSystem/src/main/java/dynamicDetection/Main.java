@@ -2,6 +2,7 @@ package dynamicDetection;
 
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.detection.DynamicDetector;
+import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
 import staticDetection.detection.DependencyIgnoreList;
@@ -10,6 +11,7 @@ import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
 import staticDetection.parsing.*;
 
+import java.io.FileWriter;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -48,41 +50,41 @@ public class Main {
                     new CsprojParser()
             );
 
-            List<Dependency> declaredDependencies = new ArrayList<>();
+            Map<Dependency, Path> dependencyToFile = new LinkedHashMap<>();
             for (Path file : buildFiles) {
                 for (BuildFileParser parser : parsers) {
                     if (parser.supports(file)) {
                         List<Dependency> parsed = parser.parse(file);
                         for (Dependency dep : parsed) {
-                            if (!DependencyIgnoreList.shouldIgnore(dep)) {
-                                declaredDependencies.add(dep);
+                            if (!DependencyIgnoreList.shouldIgnore(dep)
+                                    && !dep.getName().endsWith("-plugin")
+                                    && !dep.getName().contains("-maven-plugin")) {
+                                dependencyToFile.put(dep, file);
                             }
                         }
                     }
                 }
             }
-            System.out.println("Parsed " + declaredDependencies.size() + " declared dependencies from build files.");
-
-            // Filter out plugins
-            declaredDependencies.removeIf(dep ->
-                    dep.getName().endsWith("-plugin") ||
-                    dep.getName().contains("-maven-plugin")
-            );
+            System.out.println("Parsed " + dependencyToFile.size() + " declared dependencies from build files.");
 
             // Step 4: Compare declared vs installed
             DynamicDetector detector = new DynamicDetector();
             List<DynamicDetectionResult> results = new ArrayList<>();
 
-            for (Dependency declared : declaredDependencies) {
+            for (Map.Entry<Dependency, Path> entry : dependencyToFile.entrySet()) {
+                Dependency declared = entry.getKey();
+                Path file = entry.getValue();
                 VersionType versionType = detector.detect(declared, installedVersionsByName);
                 String installedVersion = installedVersionsByName.get(declared.getName());
 
-                Path relativePath = Path.of(projectPath).relativize(
-                        buildFiles.stream()
-                                .filter(f -> parsers.stream().anyMatch(p -> p.supports(f)))
-                                .findFirst().orElse(Path.of(projectPath)));
-                String sourceFile = declared.getBuildFileType().toString();
-                String sourceProject = Path.of(projectPath).toAbsolutePath().getFileName().toString();
+                String sourceFile = file.getFileName().toString();
+                Path relativePath = Path.of(projectPath).toAbsolutePath().relativize(file.toAbsolutePath());
+                String sourceProject = relativePath.getNameCount() > 0
+                        ? relativePath.getName(0).toString()
+                        : Path.of(projectPath).toAbsolutePath().getFileName().toString();
+                String projectFolder = relativePath.getNameCount() > 2
+                        ? relativePath.getParent().getFileName().toString()
+                        : sourceProject;
 
                 results.add(new DynamicDetectionResult(
                         declared,
@@ -90,22 +92,22 @@ public class Main {
                         versionType,
                         sourceFile,
                         sourceProject,
-                        sourceProject
+                        projectFolder
                 ));
             }
 
-            // Step 5: Print results
-            System.out.println("\n========== DYNAMIC DETECTION RESULTS ==========\n");
-            System.out.printf("%-45s %-15s %-15s %-10s%n", "DEPENDENCY", "DECLARED", "INSTALLED", "RESULT");
-            System.out.println("-".repeat(90));
-            for (DynamicDetectionResult result : results) {
-                System.out.printf("%-45s %-15s %-15s %-10s%n",
-                        result.declaredDependency().getName(),
-                        result.declaredDependency().getVersion(),
-                        result.installedVersion(),
-                        result.versionType());
+            // Step 5: Save raw SBOM JSON output
+            String sbomOutputPath = "sbom-output.json";
+            try (FileWriter writer = new FileWriter(sbomOutputPath)) {
+                writer.write(sbomJson);
             }
-            System.out.println("\nTotal: " + results.size() + " dependencies analyzed.");
+            System.out.println("SBOM output saved to: " + sbomOutputPath);
+
+            // Step 6: Export results to Excel
+            String excelOutputPath = "dynamic-detection-results.xlsx";
+            new DynamicExcelExporter().export(results, excelOutputPath);
+            System.out.println("Detection results exported to: " + excelOutputPath);
+            System.out.println("Total: " + results.size() + " dependencies analyzed.");
 
         } catch (Exception e) {
             System.err.println("Dynamic detection failed: " + e.getMessage());

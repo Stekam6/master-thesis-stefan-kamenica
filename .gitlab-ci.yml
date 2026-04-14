@@ -129,3 +129,11 @@ test:dynamicDetection-DependencyIgnoreList:
     - mvn test -Dtest=DependencyIgnoreListTest
   dependencies:
     - build
+test:dynamicDetection-DynamicExcelExporter:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=DynamicExcelExporterTest
+  dependencies:
+    - build
