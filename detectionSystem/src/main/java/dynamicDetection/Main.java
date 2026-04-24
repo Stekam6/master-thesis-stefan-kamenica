@@ -59,9 +59,7 @@ public class Main {
                     if (parser.supports(file)) {
                         List<Dependency> parsed = parser.parse(file);
                         for (Dependency dep : parsed) {
-                            if (!DependencyIgnoreList.shouldIgnore(dep)
-                                    && !dep.getName().endsWith("-plugin")
-                                    && !dep.getName().contains("-maven-plugin")) {
+                            if (!DependencyIgnoreList.shouldIgnore(dep)){
                                 dependencyToFile.put(dep, file);
                             }
                         }
