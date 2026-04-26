@@ -3,6 +3,7 @@ package dynamicDetection;
 import dynamicDetection.detection.BuildFileScanner;
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.detection.DynamicDetector;
+import dynamicDetection.detection.PluginFilter;
 import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
@@ -45,6 +46,9 @@ public class Main {
             List<Path> buildFiles = scanner.scan(projectPath);
             System.out.println("Found " + buildFiles.size() + " build files.");
 
+            // Build tool plugins are excluded from the dynamic detection
+            PluginFilter pluginFilter = new PluginFilter();
+            pluginFilter.initialize(buildFiles);
             List<BuildFileParser> parsers = List.of(
                     new MavenPomParser(),
                     new RequirementsTxtParser(),
@@ -59,7 +63,8 @@ public class Main {
                     if (parser.supports(file)) {
                         List<Dependency> parsed = parser.parse(file);
                         for (Dependency dep : parsed) {
-                            if (!DependencyIgnoreList.shouldIgnore(dep)){
+                            if (!DependencyIgnoreList.shouldIgnore(dep)
+                                    && !pluginFilter.isPlugin(dep)) {
                                 dependencyToFile.put(dep, file);
                             }
                         }
