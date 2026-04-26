@@ -38,8 +38,8 @@ public class PluginFilter {
             return true;
         }
         // Fallback: the static parsers default the Maven plugin group to
-        // "org.apache.maven.plugins" only when groupId is present in the XML.
-        // For artifactId-only references additionally test the bare artifact id.
+        // "org.apache.maven.plugins" only when groupId is present in the XML
+        // For artifactId-only references additionally bare artifact id are tested
         for (String pluginKey : pluginKeys) {
             int colon = pluginKey.indexOf(':');
             if (colon > 0) {

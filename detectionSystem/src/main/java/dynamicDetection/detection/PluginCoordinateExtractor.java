@@ -37,7 +37,7 @@ public class PluginCoordinateExtractor {
                     extractFromGradle(file, keys);
                 }
             } catch (Exception ex) {
-                // Be tolerant: a malformed build file should not break the dynamic pipeline.
+                //If a malformed build file exists, it should not break the dynamic pipeline
                 System.err.println("PluginCoordinateExtractor: failed to read " + file + ": " + ex.getMessage());
             }
         }
