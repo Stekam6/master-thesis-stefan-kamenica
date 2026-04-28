@@ -4,6 +4,7 @@ import dynamicDetection.detection.BuildFileScanner;
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.detection.DynamicDetector;
 import dynamicDetection.detection.PluginFilter;
+import dynamicDetection.detection.PythonNameNormalizer;
 import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
@@ -37,7 +38,10 @@ public class Main {
             System.out.println("Parsed " + installedDependencies.size() + " installed dependencies from SBOM.");
 
             Map<String, String> installedVersionsByName = installedDependencies.stream()
-                    .collect(Collectors.toMap(Dependency::getName, Dependency::getVersion, (v1, v2) -> v1));
+                    .collect(Collectors.toMap(
+                            PythonNameNormalizer::normalize,
+                            Dependency::getVersion,
+                            (existing, duplicate) -> existing));
 
             // Step 3: Load and parse declared dependencies (static parsing)
             // Using BuildFileScanner which excludes installed/generated directories
@@ -81,7 +85,7 @@ public class Main {
                 Dependency declared = entry.getKey();
                 Path file = entry.getValue();
                 VersionType versionType = detector.detect(declared, installedVersionsByName);
-                String installedVersion = installedVersionsByName.get(declared.getName());
+                String installedVersion = detector.lookupInstalledVersion(declared, installedVersionsByName);
 
                 String sourceFile = file.getFileName().toString();
                 Path relativePath = Path.of(projectPath).toAbsolutePath().relativize(file.toAbsolutePath());

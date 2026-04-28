@@ -25,7 +25,8 @@ public class BuildFileScanner {
             "vendor",         // Go/PHP vendor dependencies
             "__pycache__",    // Python bytecode cache
             ".venv",          // Python virtual environment
-            "venv"            // Python virtual environment
+            "venv",           // Python virtual environment
+            "site-packages"   // Python installed packages
     );
     public List<Path> scan(String rootFolder) throws IOException {
         List<Path> buildFiles = new ArrayList<>();

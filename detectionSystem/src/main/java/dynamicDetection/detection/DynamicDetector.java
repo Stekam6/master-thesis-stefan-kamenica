@@ -8,7 +8,7 @@ import java.util.Map;
 public class DynamicDetector {
 
     public VersionType detect(Dependency declared, Map<String, String> installedVersionsByName) {
-        String installedVersion = installedVersionsByName.get(declared.getName());
+        String installedVersion = lookupInstalledVersion(declared, installedVersionsByName);
 
         if (installedVersion == null) {
             System.err.println("WARNING: " + declared.getName() + " was not found in SBOM Tool.");
@@ -24,5 +24,9 @@ public class DynamicDetector {
         }
 
         return VersionType.FUZZY;
+    }
+
+    public String lookupInstalledVersion(Dependency declared, Map<String, String> installedVersionsByName) {
+        return installedVersionsByName.get(PythonNameNormalizer.normalize(declared));
     }
 }
