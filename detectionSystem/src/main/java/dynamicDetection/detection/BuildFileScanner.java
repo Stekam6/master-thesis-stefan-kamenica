@@ -28,6 +28,17 @@ public class BuildFileScanner {
             "venv",           // Python virtual environment
             "site-packages"   // Python installed packages
     );
+
+    // Lock files are installed/resolved artifacts, not declared dependencies.
+    private static final Set<String> LOCK_FILES = Set.of(
+            "package-lock.json",
+            "pnpm-lock.yaml",
+            "yarn.lock",
+            "poetry.lock",
+            "pipfile.lock",
+            "gemfile.lock",
+            "composer.lock"
+    );
     public List<Path> scan(String rootFolder) throws IOException {
         List<Path> buildFiles = new ArrayList<>();
         Files.walkFileTree(Path.of(rootFolder), new SimpleFileVisitor<>() {
@@ -52,12 +63,15 @@ public class BuildFileScanner {
 
     private boolean isSupportedBuildFile(Path path) {
         String name = path.getFileName().toString().toLowerCase();
+        if (LOCK_FILES.contains(name)) {
+            return false;
+        }
         return name.equals("pom.xml")
                 || name.equals("build.gradle")
                 || name.equals("requirements.txt")
                 || name.equals("package.json")
-                || name.endsWith(".csproj")
-                || name.endsWith(".yml")
-                || name.endsWith(".yaml");
+                || name.endsWith(".csproj");
+               // || name.endsWith(".yml")
+               // || name.endsWith(".yaml");
     }
 }

@@ -1,0 +1,180 @@
+package dynamicDetection.detection;
+
+import staticDetection.model.BuildFileType;
+import staticDetection.model.Dependency;
+import staticDetection.model.Language;
+import staticDetection.model.VersionType;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
+
+public class LightDynamicDetector {
+
+    private static final String BOUNDARY = "A-Za-z0-9_.\\-";
+
+    private static final Pattern VERSION_TOKEN = Pattern.compile(
+            "(?<![A-Za-z0-9_.\\-])(?:\\^|~|>=|<=|==|=|>|<)?\\d+(?:\\.\\d+){0,3}(?:[._-][A-Za-z0-9]+)*(?![A-Za-z0-9_.\\-])"
+    );
+
+    public List<DynamicDetectionResult> detect(
+            List<Path> buildFiles,
+            Map<String, String> installedVersionsByName,
+            String projectPath
+    ) throws IOException {
+
+        // Pre-load all build files once: Path -> non-comment lines
+        Map<Path, List<String>> fileLines = new HashMap<>();
+        for (Path file : buildFiles) {
+            try {
+                List<String> raw = Files.readAllLines(file, StandardCharsets.UTF_8);
+                List<String> filtered = new ArrayList<>(raw.size());
+                for (String line : raw) {
+                    String trimmed = line.trim();
+                    if (trimmed.isEmpty()) continue;
+                    if (trimmed.startsWith("#") || trimmed.startsWith("//") || trimmed.startsWith("<!--")) continue;
+                    filtered.add(line);
+                }
+                fileLines.put(file, filtered);
+            } catch (IOException e) {
+                System.err.println("Warning: could not read build file " + file + " (" + e.getMessage() + "), skipping.");
+            }
+        }
+
+        Path projectRoot = Path.of(projectPath).toAbsolutePath();
+        List<DynamicDetectionResult> results = new ArrayList<>();
+
+        for (Map.Entry<String, String> installed : installedVersionsByName.entrySet()) {
+            String name = installed.getKey();
+            String installedVersion = installed.getValue();
+            if (name == null || name.isBlank()) continue;
+
+            Pattern namePattern = isolatedPattern(name);
+
+            // Emit one result per (file, dependency) hit.
+            for (Map.Entry<Path, List<String>> entry : fileLines.entrySet()) {
+                Path file = entry.getKey();
+                boolean fileHit = false;
+                VersionType fileType = null;
+                String fileDeclaredVersion = "";
+
+                for (String line : entry.getValue()) {
+                    if (!namePattern.matcher(line).find()) continue;
+
+                    String extracted = extractVersion(line, name);
+                    boolean pinned = extracted != null
+                            && installedVersion != null
+                            && !installedVersion.isBlank()
+                            && extracted.equals(installedVersion);
+
+                    fileHit = true;
+                    fileType = pinned ? VersionType.PINNED : VersionType.FUZZY;
+                    fileDeclaredVersion = extracted != null ? extracted : "";
+                    break; // first hit per file is enough, performance reasons
+                }
+
+                if (!fileHit) continue;
+
+                results.add(buildResult(
+                        name,
+                        installedVersion,
+                        fileType,
+                        fileDeclaredVersion,
+                        file,
+                        projectRoot
+                ));
+            }
+        }
+
+        return results;
+    }
+
+    private static String extractVersion(String line, String name) {
+        var matcher = VERSION_TOKEN.matcher(line);
+        while (matcher.find()) {
+            String token = matcher.group();
+            // Skip if the token is actually part of the name (e.g. "log4j2").
+            if (name.contains(token)) continue;
+            return token;
+        }
+        return null;
+    }
+
+    private static Pattern isolatedPattern(String token) {
+        return Pattern.compile(
+                "(?<![" + BOUNDARY + "])" + Pattern.quote(token) + "(?![" + BOUNDARY + "])"
+        );
+    }
+
+    private DynamicDetectionResult buildResult(
+            String name,
+            String installedVersion,
+            VersionType versionType,
+            String declaredVersion,
+            Path file,
+            Path projectRoot
+    ) {
+        BuildFileType buildFileType = inferBuildFileType(file);
+        Language language = inferLanguage(buildFileType);
+
+        Dependency declared = new Dependency(
+                language,
+                buildFileType,
+                name,
+                declaredVersion != null ? declaredVersion : "",
+                versionType
+        );
+
+        String sourceFile = file.getFileName().toString();
+        Path relativePath = projectRoot.relativize(file.toAbsolutePath());
+        String sourceProject = relativePath.getNameCount() > 0
+                ? relativePath.getName(0).toString()
+                : projectRoot.getFileName().toString();
+        String projectFolder = relativePath.getNameCount() > 2
+                ? relativePath.getParent().getFileName().toString()
+                : sourceProject;
+
+        return new DynamicDetectionResult(
+                declared,
+                installedVersion != null ? installedVersion : "N/A",
+                versionType,
+                sourceFile,
+                sourceProject,
+                projectFolder
+        );
+    }
+
+    private static BuildFileType inferBuildFileType(Path file) {
+        String name = file.getFileName().toString().toLowerCase();
+        if (name.equals("pom.xml")) return BuildFileType.POM_XML;
+        if (name.equals("requirements.txt")) return BuildFileType.REQUIREMENTS_TXT;
+        if (name.equals("build.gradle")) return BuildFileType.BUILD_GRADLE;
+        if (name.equals("package.json")) return BuildFileType.PACKAGE_JSON;
+        if (name.endsWith(".csproj")) return BuildFileType.CSPROJ;
+        if (name.endsWith(".yml") || name.endsWith(".yaml")) {
+            // best-effort YAML classification
+            String full = file.toString().replace('\\', '/').toLowerCase();
+            if (full.contains("/.github/workflows/")) return BuildFileType.GITHUB_ACTIONS_YML;
+            return BuildFileType.GITLAB_CI_YML;
+        }
+        throw new IllegalStateException(
+                "Unsupported build file in LightDynamicDetector: " + file
+        );
+    }
+
+    private static Language inferLanguage(BuildFileType type) {
+        return switch (type) {
+            case POM_XML, BUILD_GRADLE -> Language.JAVA;
+            case REQUIREMENTS_TXT -> Language.PYTHON;
+            case PACKAGE_JSON -> Language.NODE_JS;
+            case CSPROJ -> Language.CSHARP;
+            case GITLAB_CI_YML, GITHUB_ACTIONS_YML -> Language.YAML;
+        };
+    }
+}
