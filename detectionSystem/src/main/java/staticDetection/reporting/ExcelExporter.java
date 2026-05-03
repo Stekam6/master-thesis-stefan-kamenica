@@ -10,7 +10,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 
-public class ExcelExporter {
+public class ExcelExporter implements ResultExporter {
 
     private static final String[] HEADERS = {"Source File", "Source Project", "Project Folder", "Language", "Build File Type", "Name", "Version", "Version Type", "Classification"};
 

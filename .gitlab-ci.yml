@@ -63,12 +63,20 @@ test:gitlab-parser:
     - mvn test -Dtest=GitlabParserTest
   dependencies:
     - build
-test:exporter:
+test:excelExporter:
   stage: test
   image: maven:3.9-eclipse-temurin-21
   script:
     - cd detectionSystem
     - mvn test -Dtest=ExcelExporterTest
+  dependencies:
+    - build
+test:csvExporter:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=CsvExporterTest
   dependencies:
     - build
 test:maven-gradle-mapper:
@@ -135,6 +143,14 @@ test:dynamicDetection-DynamicExcelExporter:
   script:
     - cd detectionSystem
     - mvn test -Dtest=DynamicExcelExporterTest
+  dependencies:
+    - build
+test:dynamicDetection-DynamicCsvExporter:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=DynamicCsvExporterTest
   dependencies:
     - build
 test:dynamicDetection-lightDynamicDetector:

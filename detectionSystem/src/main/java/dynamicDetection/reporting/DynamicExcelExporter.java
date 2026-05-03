@@ -10,7 +10,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 
-public class DynamicExcelExporter {
+public class DynamicExcelExporter implements DynamicResultExporter {
 
     private static final String[] HEADERS = {
             "Source File", "Source Project", "Project Folder",

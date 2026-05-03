@@ -4,6 +4,7 @@ import dynamicDetection.detection.BuildFileScanner;
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.detection.LightDynamicDetector;
 import dynamicDetection.detection.PythonNameNormalizer;
+import dynamicDetection.reporting.DynamicCsvExporter;
 import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
@@ -60,10 +61,14 @@ public class LightMain {
             }
             System.out.println("SBOM output saved to: " + sbomOutputPath);
 
-            // Step 6: Export results to Excel (reusing the dynamic exporter)
+            // Step 6: Export results to Excel and CSV (reusing the dynamic exporters)
             String excelOutputPath = "light-dynamic-detection-results.xlsx";
             new DynamicExcelExporter().export(results, excelOutputPath);
             System.out.println("Detection results exported to: " + excelOutputPath);
+
+            String csvOutputPath = "light-dynamic-detection-results.csv";
+            new DynamicCsvExporter().export(results, csvOutputPath);
+            System.out.println("Detection results exported to: " + csvOutputPath);
             System.out.println("Total: " + results.size() + " dependencies analyzed.");
 
         } catch (Exception e) {

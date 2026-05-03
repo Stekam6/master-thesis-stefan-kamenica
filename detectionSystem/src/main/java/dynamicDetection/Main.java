@@ -5,6 +5,7 @@ import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.detection.DynamicDetector;
 import dynamicDetection.detection.PluginFilter;
 import dynamicDetection.detection.PythonNameNormalizer;
+import dynamicDetection.reporting.DynamicCsvExporter;
 import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
@@ -113,10 +114,14 @@ public class Main {
             }
             System.out.println("SBOM output saved to: " + sbomOutputPath);
 
-            // Step 6: Export results to Excel
+            // Step 6: Export results to Excel and CSV
             String excelOutputPath = "dynamic-detection-results.xlsx";
             new DynamicExcelExporter().export(results, excelOutputPath);
             System.out.println("Detection results exported to: " + excelOutputPath);
+
+            String csvOutputPath = "dynamic-detection-results.csv";
+            new DynamicCsvExporter().export(results, csvOutputPath);
+            System.out.println("Detection results exported to: " + csvOutputPath);
             System.out.println("Total: " + results.size() + " dependencies analyzed.");
 
         } catch (Exception e) {

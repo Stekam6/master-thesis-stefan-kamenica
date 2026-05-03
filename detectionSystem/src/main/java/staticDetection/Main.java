@@ -2,6 +2,7 @@ package staticDetection;
 
 import staticDetection.detection.*;
 import staticDetection.model.BuildFileType;
+import staticDetection.reporting.CsvExporter;
 import staticDetection.reporting.ExcelExporter;
 import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
@@ -69,6 +70,10 @@ public class Main {
             ExcelExporter exporter = new ExcelExporter();
             exporter.export(results, outputPath);
             System.out.println("Results exported to " + outputPath);
+
+            String csvOutputPath = "detection-results.csv";
+            new CsvExporter().export(results, csvOutputPath);
+            System.out.println("Results exported to " + csvOutputPath);
         }
     }
 //}
