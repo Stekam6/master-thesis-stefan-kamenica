@@ -1,5 +1,6 @@
 package staticDetection.detection;
 
+import dynamicDetection.detection.PluginFilter;
 import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
@@ -12,9 +13,21 @@ public class DetectorGateway {
     private final PlatformDetector pyPiDetector = new PyPiDetector();
     private final PlatformDetector npmDetector = new NpmDetector();
     private final PlatformDetector nuGetDetector = new NuGetDetector();
+    private final PluginFilter pluginFilter;
+
+    public DetectorGateway() {
+        this(null);
+    }
+
+    public DetectorGateway(PluginFilter pluginFilter) {
+        this.pluginFilter = pluginFilter;
+    }
 
     public VersionType detect(Dependency dependency) throws Exception {
         if (DependencyIgnoreList.shouldIgnore(dependency)) {
+            return null;
+        }
+        if (pluginFilter != null && pluginFilter.isPlugin(dependency)) {
             return null;
         }
 

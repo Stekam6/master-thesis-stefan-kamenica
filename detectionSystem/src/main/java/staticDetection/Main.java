@@ -1,5 +1,6 @@
 package staticDetection;
 
+import dynamicDetection.detection.PluginFilter;
 import staticDetection.detection.*;
 import staticDetection.model.BuildFileType;
 import staticDetection.reporting.CsvExporter;
@@ -36,7 +37,10 @@ public class Main {
                 new GithubParser()
         );
 
-        DetectorGateway gateway = new DetectorGateway();
+        // Build-tool plugins (only Maven + Gradle) are excluded from detection results
+        PluginFilter pluginFilter = new PluginFilter();
+        pluginFilter.initialize(files);
+        DetectorGateway gateway = new DetectorGateway(pluginFilter);
         List<DetectionResult> results = new ArrayList<>();
 
         for (Path file : files) {
