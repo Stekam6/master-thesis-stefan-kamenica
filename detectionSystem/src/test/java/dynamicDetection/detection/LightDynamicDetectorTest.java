@@ -96,6 +96,152 @@ class LightDynamicDetectorTest {
     }
 
     @Test
+    void ignoresMavenPluginBlockButDetectsRegularDependency(@TempDir Path tmp) throws IOException {
+        Path pom = tmp.resolve("pom.xml");
+        Files.writeString(pom, """
+                <project>
+                  <build>
+                    <plugins>
+                      <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <version>3.11.0</version>
+                      </plugin>
+                    </plugins>
+                  </build>
+                  <dependencies>
+                    <dependency>
+                      <groupId>com.google.guava</groupId>
+                      <artifactId>guava</artifactId>
+                      <version>32.1.2-jre</version>
+                    </dependency>
+                  </dependencies>
+                </project>
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(pom),
+                Map.of(
+                        "maven-compiler-plugin", "3.11.0",
+                        "guava", "32.1.2-jre"
+                ),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size(),
+                "maven-compiler-plugin must be skipped, only guava remains");
+        assertEquals("guava", results.get(0).declaredDependency().getName());
+    }
+
+    @Test
+    void ignoresGradlePluginsBlockButDetectsRegularDependency(@TempDir Path tmp) throws IOException {
+        Path gradle = tmp.resolve("build.gradle");
+        Files.writeString(gradle, """
+                plugins {
+                    id 'java'
+                    id 'org.springframework.boot' version '3.2.0'
+                }
+
+                dependencies {
+                    implementation 'com.google.guava:guava:32.1.2-jre'
+                }
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(gradle),
+                Map.of(
+                        "org.springframework.boot", "3.2.0",
+                        "guava", "32.1.2-jre"
+                ),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size(),
+                "spring boot plugin must be skipped, only guava remains");
+        assertEquals("guava", results.get(0).declaredDependency().getName());
+    }
+
+    @Test
+    void ignoresGradleBuildscriptClasspathPlugins(@TempDir Path tmp) throws IOException {
+        Path gradle = tmp.resolve("build.gradle");
+        Files.writeString(gradle, """
+                buildscript {
+                    dependencies {
+                        classpath 'com.android.tools.build:gradle:8.1.0'
+                    }
+                }
+
+                dependencies {
+                    implementation 'com.google.guava:guava:32.1.2-jre'
+                }
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(gradle),
+                Map.of(
+                        "com.android.tools.build", "8.1.0",
+                        "guava", "32.1.2-jre"
+                ),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size(),
+                "buildscript classpath plugin must be skipped, only guava remains");
+        assertEquals("guava", results.get(0).declaredDependency().getName());
+    }
+
+    @Test
+    void detectsRegularDependenciesWhenPluginsAppearAfterDependenciesBlock(@TempDir Path tmp) throws IOException {
+        // Reproducer for real-world pdftk-java pom.xml: <dependencies> before <build><plugins>.
+        Path pom = tmp.resolve("pom.xml");
+        Files.writeString(pom, """
+                <project xmlns="http://maven.apache.org/POM/4.0.0">
+                  <modelVersion>4.0.0</modelVersion>
+                  <groupId>com.gitlab.pdftk-java</groupId>
+                  <version>3.3.2</version>
+                  <artifactId>pdftk-java</artifactId>
+                  <packaging>jar</packaging>
+                  <dependencies>
+                    <dependency>
+                      <groupId>org.bouncycastle</groupId>
+                      <artifactId>bcprov-jdk18on</artifactId>
+                      <version>1.72</version>
+                    </dependency>
+                    <dependency>
+                      <groupId>junit</groupId>
+                      <artifactId>junit</artifactId>
+                      <version>4.12</version>
+                      <scope>test</scope>
+                    </dependency>
+                  </dependencies>
+                  <build>
+                    <plugins>
+                      <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-jar-plugin</artifactId>
+                        <version>3.2.0</version>
+                      </plugin>
+                    </plugins>
+                  </build>
+                </project>
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(pom),
+                Map.of(
+                        // SbomParser returns Maven names as "group:artifact"
+                        "org.bouncycastle:bcprov-jdk18on", "1.72",
+                        "junit:junit", "4.12",
+                        "org.apache.maven.plugins:maven-jar-plugin", "3.2.0"
+                ),
+                tmp.toString()
+        );
+
+        assertEquals(2, results.size(),
+                "bcprov-jdk18on and junit must be detected, only maven-jar-plugin must be filtered");
+    }
+
+    @Test
     void ignoresMatchesInsideCommentedOutLines(@TempDir Path tmp) throws IOException {
         Path requirements = tmp.resolve("requirements.txt");
         Files.writeString(requirements, """

@@ -34,11 +34,49 @@ public class LightDynamicDetector {
         for (Path file : buildFiles) {
             try {
                 List<String> raw = Files.readAllLines(file, StandardCharsets.UTF_8);
+                String fileName = file.getFileName().toString().toLowerCase();
+                boolean isPom = fileName.equals("pom.xml");
+                boolean isGradle = fileName.equals("build.gradle");
+
+                // Heuristic plugin-block skip state (Maven/Gradle only).
+                int mavenPluginDepth = 0;
+                boolean inGradlePluginBlock = false;
+                int gradleBraceDepth = 0;
+
                 List<String> filtered = new ArrayList<>(raw.size());
                 for (String line : raw) {
                     String trimmed = line.trim();
                     if (trimmed.isEmpty()) continue;
                     if (trimmed.startsWith("#") || trimmed.startsWith("//") || trimmed.startsWith("<!--")) continue;
+
+                    if (isPom) {
+                        boolean opens = containsAny(trimmed, "<plugins>", "<pluginManagement", "<reporting", "<plugin>");
+                        boolean closes = containsAny(trimmed, "</plugins>", "</pluginManagement>", "</reporting>", "</plugin>");
+                        if (opens && !closes) mavenPluginDepth++;
+                        boolean skip = mavenPluginDepth > 0 || (opens && closes);
+                        if (closes && !opens && mavenPluginDepth > 0) mavenPluginDepth--;
+                        if (skip) continue;
+                    } else if (isGradle) {
+                        if (!inGradlePluginBlock
+                                && (trimmed.startsWith("plugins")
+                                || trimmed.startsWith("buildscript")
+                                || trimmed.startsWith("pluginManagement"))
+                                && trimmed.contains("{")) {
+                            inGradlePluginBlock = true;
+                            gradleBraceDepth = countChar(trimmed, '{') - countChar(trimmed, '}');
+                            continue;
+                        }
+                        if (inGradlePluginBlock) {
+                            gradleBraceDepth += countChar(trimmed, '{') - countChar(trimmed, '}');
+                            if (gradleBraceDepth <= 0) {
+                                inGradlePluginBlock = false;
+                                gradleBraceDepth = 0;
+                            }
+                            continue;
+                        }
+                        if (trimmed.startsWith("apply plugin")) continue;
+                    }
+
                     filtered.add(line);
                 }
                 fileLines.put(file, filtered);
@@ -56,6 +94,13 @@ public class LightDynamicDetector {
             if (name == null || name.isBlank()) continue;
 
             Pattern namePattern = isolatedPattern(name);
+            // For Maven names of form "group:artifact" the SBOM uses a colon-joined name,
+            // but pom.xml splits groupId and artifactId across separate lines.
+            // Fall back to matching the artifact part alone in that case.
+            int colonIdx = name.indexOf(':');
+            Pattern artifactPattern = (colonIdx > 0 && colonIdx < name.length() - 1)
+                    ? isolatedPattern(name.substring(colonIdx + 1))
+                    : null;
 
             // Emit one result per (file, dependency) hit.
             for (Map.Entry<Path, List<String>> entry : fileLines.entrySet()) {
@@ -65,7 +110,9 @@ public class LightDynamicDetector {
                 String fileDeclaredVersion = "";
 
                 for (String line : entry.getValue()) {
-                    if (!namePattern.matcher(line).find()) continue;
+                    boolean matches = namePattern.matcher(line).find()
+                            || (artifactPattern != null && artifactPattern.matcher(line).find());
+                    if (!matches) continue;
 
                     String extracted = extractVersion(line, name);
                     boolean pinned = extracted != null
@@ -93,6 +140,21 @@ public class LightDynamicDetector {
         }
 
         return results;
+    }
+
+    private static boolean containsAny(String s, String... needles) {
+        for (String n : needles) {
+            if (s.contains(n)) return true;
+        }
+        return false;
+    }
+
+    private static int countChar(String s, char c) {
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == c) count++;
+        }
+        return count;
     }
 
     private static String extractVersion(String line, String name) {
