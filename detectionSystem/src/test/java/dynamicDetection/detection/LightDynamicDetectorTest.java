@@ -156,19 +156,9 @@ class LightDynamicDetectorTest {
                 tmp.toString()
         );
 
-        assertEquals(2, results.size(),
-                "spring boot plugin block must be skipped; guava + pinned-by-name spring remain");
-        DynamicDetectionResult guava = results.stream()
-                .filter(r -> r.declaredDependency().getName().equals("guava"))
-                .findFirst()
-                .orElseThrow();
-        DynamicDetectionResult spring = results.stream()
-                .filter(r -> r.declaredDependency().getName().equals("org.springframework.boot"))
-                .findFirst()
-                .orElseThrow();
-        assertEquals(VersionType.PINNED, spring.versionType());
-        assertEquals("3.2.0", spring.installedVersion());
-        assertEquals("guava", guava.declaredDependency().getName());
+        assertEquals(1, results.size(),
+                "spring boot plugin block must be skipped, only guava remains");
+        assertEquals("guava", results.get(0).declaredDependency().getName());
     }
 
     @Test
@@ -247,12 +237,47 @@ class LightDynamicDetectorTest {
                 tmp.toString()
         );
 
-        assertEquals(2, results.size(),
-                "bcprov-jdk18on and junit must be detected, only maven-jar-plugin must be filtered");
+        assertTrue(results.stream().anyMatch(r -> r.declaredDependency().getName().equals("org.bouncycastle:bcprov-jdk18on")),
+                "bcprov-jdk18on must be detected");
+        assertTrue(results.stream().anyMatch(r -> r.declaredDependency().getName().equals("junit:junit")),
+                "junit must be detected");
+        assertTrue(results.stream().noneMatch(r -> r.declaredDependency().getName().contains("maven-jar-plugin")),
+                "maven-jar-plugin must be filtered");
     }
 
     @Test
-    void classifiesSpringDependenciesDirectlyAsPinnedWithoutBuildFileSearch(@TempDir Path tmp) throws IOException {
+    void classifiesSpringDependenciesAsPinnedWithFullSourceMetadata(@TempDir Path tmp) throws IOException {
+        Path pom = tmp.resolve("pom.xml");
+        Files.writeString(pom, """
+                <project>
+                  <dependencies>
+                    <dependency>
+                      <groupId>org.springframework.boot</groupId>
+                      <artifactId>spring-boot-starter-web</artifactId>
+                      <version>1.0.0</version>
+                    </dependency>
+                  </dependencies>
+                </project>
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(pom),
+                Map.of("org.springframework.boot:spring-boot-starter-web", "3.2.0"),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size());
+        DynamicDetectionResult springResult = results.get(0);
+        assertEquals(VersionType.PINNED, springResult.versionType());
+        assertEquals("3.2.0", springResult.installedVersion());
+        assertEquals("pom.xml", springResult.sourceFile(),
+                "sourceFile must be the actual build file name, not N/A");
+    }
+
+    @Test
+    void emitsNoResultForSpringDependencyWhenNotPresentInAnyBuildFile(@TempDir Path tmp) throws IOException {
+        // Light detector only reports dependencies that are textually present
+        // in a build file, even for pinned-by-name spring dependencies.
         Path requirements = tmp.resolve("requirements.txt");
         Files.writeString(requirements, """
                 tiktoken==0.7.0
@@ -267,14 +292,9 @@ class LightDynamicDetectorTest {
                 tmp.toString()
         );
 
-        assertEquals(2, results.size());
-        DynamicDetectionResult springResult = results.stream()
-                .filter(r -> r.declaredDependency().getName()
-                        .equals("org.springframework.boot:spring-boot-starter-web"))
-                .findFirst()
-                .orElseThrow();
-        assertEquals(VersionType.PINNED, springResult.versionType());
-        assertEquals("3.2.0", springResult.installedVersion());
+        assertEquals(1, results.size(),
+                "spring dep is not declared in any build file, so it must not be reported");
+        assertEquals("tiktoken", results.get(0).declaredDependency().getName());
     }
 
     @Test

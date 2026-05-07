@@ -103,21 +103,13 @@ public class LightDynamicDetector {
                     ? isolatedPattern(name.substring(colonIdx + 1))
                     : null;
 
-            // Dependencies whose name matches the pinned-by-default list (e.g.
-            // "org.springframework") are classified directly as PINNED without
-            // any version extraction/comparison and without searching the
-            // build files.
-            if (DependencyIgnoreList.isPinnedByName(name)) {
-                results.add(buildPinnedByNameResult(name, installedVersion, projectRoot));
-                continue;
-            }
+            // Dependencies whose name matches the pinned-by-default list are classified directly as PINNED.
+            // Source&Project metadata is still heuristically searched and populated.
+            boolean pinnedByName = DependencyIgnoreList.isPinnedByName(name);
 
-            // Emit one result per (file, dependency) hit.
+            // Emit one result per textual occurrence: each line produces its own result.
             for (Map.Entry<Path, List<String>> entry : fileLines.entrySet()) {
                 Path file = entry.getKey();
-                boolean fileHit = false;
-                VersionType fileType = null;
-                String fileDeclaredVersion = "";
 
                 for (String line : entry.getValue()) {
                     boolean matches = namePattern.matcher(line).find()
@@ -125,27 +117,30 @@ public class LightDynamicDetector {
                     if (!matches) continue;
 
                     String extracted = extractVersion(line, name);
-                    boolean pinned = extracted != null
-                            && installedVersion != null
-                            && !installedVersion.isBlank()
-                            && extracted.equals(installedVersion);
+                    VersionType fileType;
+                    String fileDeclaredVersion = extracted != null ? extracted : "";
 
-                    fileHit = true;
-                    fileType = pinned ? VersionType.PINNED : VersionType.FUZZY;
-                    fileDeclaredVersion = extracted != null ? extracted : "";
-                    break; // first hit per file is enough, performance reasons
+                    if (pinnedByName) {
+                        // Pinned-by-name: still extract declared version for
+                        // reporting, but skip the version comparison entirely.
+                        fileType = VersionType.PINNED;
+                    } else {
+                        boolean pinned = extracted != null
+                                && installedVersion != null
+                                && !installedVersion.isBlank()
+                                && extracted.equals(installedVersion);
+                        fileType = pinned ? VersionType.PINNED : VersionType.FUZZY;
+                    }
+
+                    results.add(buildResult(
+                            name,
+                            installedVersion,
+                            fileType,
+                            fileDeclaredVersion,
+                            file,
+                            projectRoot
+                    ));
                 }
-
-                if (!fileHit) continue;
-
-                results.add(buildResult(
-                        name,
-                        installedVersion,
-                        fileType,
-                        fileDeclaredVersion,
-                        file,
-                        projectRoot
-                ));
             }
         }
 
@@ -222,35 +217,6 @@ public class LightDynamicDetector {
         );
     }
 
-    private DynamicDetectionResult buildPinnedByNameResult(
-            String name,
-            String installedVersion,
-            Path projectRoot
-    ) {
-        BuildFileType buildFileType = BuildFileType.POM_XML;
-        Language language = Language.JAVA;
-
-        Dependency declared = new Dependency(
-                language,
-                buildFileType,
-                name,
-                "",
-                VersionType.PINNED
-        );
-
-        String sourceProject = projectRoot.getFileName() != null
-                ? projectRoot.getFileName().toString()
-                : "N/A";
-
-        return new DynamicDetectionResult(
-                declared,
-                installedVersion != null ? installedVersion : "N/A",
-                VersionType.PINNED,
-                "N/A",
-                sourceProject,
-                sourceProject
-        );
-    }
 
     private static BuildFileType inferBuildFileType(Path file) {
         String name = file.getFileName().toString().toLowerCase();
