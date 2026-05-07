@@ -156,9 +156,19 @@ class LightDynamicDetectorTest {
                 tmp.toString()
         );
 
-        assertEquals(1, results.size(),
-                "spring boot plugin must be skipped, only guava remains");
-        assertEquals("guava", results.get(0).declaredDependency().getName());
+        assertEquals(2, results.size(),
+                "spring boot plugin block must be skipped; guava + pinned-by-name spring remain");
+        DynamicDetectionResult guava = results.stream()
+                .filter(r -> r.declaredDependency().getName().equals("guava"))
+                .findFirst()
+                .orElseThrow();
+        DynamicDetectionResult spring = results.stream()
+                .filter(r -> r.declaredDependency().getName().equals("org.springframework.boot"))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(VersionType.PINNED, spring.versionType());
+        assertEquals("3.2.0", spring.installedVersion());
+        assertEquals("guava", guava.declaredDependency().getName());
     }
 
     @Test
