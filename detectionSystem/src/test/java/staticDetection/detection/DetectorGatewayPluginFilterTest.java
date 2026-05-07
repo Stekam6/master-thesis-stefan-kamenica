@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -84,5 +85,18 @@ class DetectorGatewayPluginFilterTest {
 
         assertFalse(pluginFilter.isPlugin(npmPkg),
                 "npm package must not be classified as plugin");
+    }
+
+    @Test
+    void springDependencyIsClassifiedAsPinnedByGateway() throws Exception {
+        DetectorGateway gateway = new DetectorGateway();
+
+        Dependency springDep = new Dependency(
+                Language.JAVA, BuildFileType.POM_XML,
+                "org.springframework.boot:spring-boot-starter-web", "3.2.0", VersionType.UNKNOWN
+        );
+
+        assertEquals(VersionType.PINNED, gateway.detect(springDep),
+                "Spring dependencies must be classified as PINNED directly");
     }
 }

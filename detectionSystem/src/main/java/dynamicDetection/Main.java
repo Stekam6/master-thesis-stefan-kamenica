@@ -68,8 +68,7 @@ public class Main {
                     if (parser.supports(file)) {
                         List<Dependency> parsed = parser.parse(file);
                         for (Dependency dep : parsed) {
-                            if (!DependencyIgnoreList.shouldIgnore(dep)
-                                    && !pluginFilter.isPlugin(dep)) {
+                            if (!pluginFilter.isPlugin(dep)) {
                                 dependencyToFile.put(dep, file);
                             }
                         }
@@ -85,8 +84,17 @@ public class Main {
             for (Map.Entry<Dependency, Path> entry : dependencyToFile.entrySet()) {
                 Dependency declared = entry.getKey();
                 Path file = entry.getValue();
-                VersionType versionType = detector.detect(declared, installedVersionsByName);
-                String installedVersion = detector.lookupInstalledVersion(declared, installedVersionsByName);
+                VersionType versionType;
+                String installedVersion;
+                if (DependencyIgnoreList.isPinnedByName(declared.getName())) {
+                    // Spring-style dependencies are pinned-by-default
+                    versionType = VersionType.PINNED;
+                    String looked = detector.lookupInstalledVersion(declared, installedVersionsByName);
+                    installedVersion = looked != null ? looked : "N/A";
+                } else {
+                    versionType = detector.detect(declared, installedVersionsByName);
+                    installedVersion = detector.lookupInstalledVersion(declared, installedVersionsByName);
+                }
 
                 String sourceFile = file.getFileName().toString();
                 Path relativePath = Path.of(projectPath).toAbsolutePath().relativize(file.toAbsolutePath());
