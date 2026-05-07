@@ -24,7 +24,7 @@ public class DetectorGateway {
     }
 
     public VersionType detect(Dependency dependency) throws Exception {
-        if (DependencyIgnoreList.isPinnedByName(dependency.getName())) {
+        if (PinnedDependencyPrefixes.isPinnedByName(dependency.getName())) {
             return VersionType.PINNED;
         }
         if (pluginFilter != null && pluginFilter.isPlugin(dependency)) {

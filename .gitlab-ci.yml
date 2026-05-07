@@ -96,12 +96,12 @@ test:maven-parser:
     - mvn test -Dtest=MavenPomParserTest
   dependencies:
     - build
-test:Dependency-IgnoreList:
+test:Dependency-PinnedDependencyPrefixes:
   stage: test
   image: maven:3.9-eclipse-temurin-21
   script:
     - cd detectionSystem
-    - mvn test -Dtest=DependencyIgnoreListTest
+    - mvn test -Dtest=PinnedDependencyPrefixesTest
   dependencies:
     - build
 test:dynamicDetection-SbomRunner:

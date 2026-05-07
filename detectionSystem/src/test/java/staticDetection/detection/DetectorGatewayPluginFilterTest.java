@@ -50,7 +50,7 @@ class DetectorGatewayPluginFilterTest {
 
     @Test
     void gradlePluginIsIgnoredByGateway(@TempDir Path tmp) throws Exception {
-        // Use a non-spring plugin id so DependencyIgnoreList doesn't already short-circuit.
+        // Use a non-spring plugin id so PinnedDependencyPrefixes doesn't already short-circuit.
         Path gradle = tmp.resolve("build.gradle");
         Files.writeString(gradle, """
                 plugins {

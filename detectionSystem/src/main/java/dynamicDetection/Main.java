@@ -9,7 +9,7 @@ import dynamicDetection.reporting.DynamicCsvExporter;
 import dynamicDetection.reporting.DynamicExcelExporter;
 import dynamicDetection.sbom.SbomParser;
 import dynamicDetection.sbom.SbomRunner;
-import staticDetection.detection.DependencyIgnoreList;
+import staticDetection.detection.PinnedDependencyPrefixes;
 import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
 import staticDetection.parsing.*;
@@ -86,7 +86,7 @@ public class Main {
                 Path file = entry.getValue();
                 VersionType versionType;
                 String installedVersion;
-                if (DependencyIgnoreList.isPinnedByName(declared.getName())) {
+                if (PinnedDependencyPrefixes.isPinnedByName(declared.getName())) {
                     // Spring-style dependencies are pinned-by-default
                     versionType = VersionType.PINNED;
                     String looked = detector.lookupInstalledVersion(declared, installedVersionsByName);

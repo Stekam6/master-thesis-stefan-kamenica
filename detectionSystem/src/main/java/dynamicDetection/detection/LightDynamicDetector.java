@@ -1,6 +1,6 @@
 package dynamicDetection.detection;
 
-import staticDetection.detection.DependencyIgnoreList;
+import staticDetection.detection.PinnedDependencyPrefixes;
 import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
@@ -105,7 +105,7 @@ public class LightDynamicDetector {
 
             // Dependencies whose name matches the pinned-by-default list are classified directly as PINNED.
             // Source&Project metadata is still heuristically searched and populated.
-            boolean pinnedByName = DependencyIgnoreList.isPinnedByName(name);
+            boolean pinnedByName = PinnedDependencyPrefixes.isPinnedByName(name);
 
             // Emit one result per textual occurrence: each line produces its own result.
             for (Map.Entry<Path, List<String>> entry : fileLines.entrySet()) {

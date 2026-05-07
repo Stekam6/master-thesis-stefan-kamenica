@@ -1,10 +1,9 @@
 package dynamicDetection.detection;
 
 import org.junit.jupiter.api.Test;
-import staticDetection.detection.DependencyIgnoreList;
+import staticDetection.detection.PinnedDependencyPrefixes;
 import staticDetection.model.*;
 
-import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -87,10 +86,10 @@ class DynamicDetectorTest {
         Map<String, String> installed = Map.of(
                 "org.springframework.boot:spring-boot-starter-web", "3.2.0");
 
-        assertTrue(DependencyIgnoreList.isPinnedByName(springDep.getName()),
+        assertTrue(PinnedDependencyPrefixes.isPinnedByName(springDep.getName()),
                 "Spring dependencies must be classified as pinned-by-name");
 
-        VersionType result = DependencyIgnoreList.isPinnedByName(springDep.getName())
+        VersionType result = PinnedDependencyPrefixes.isPinnedByName(springDep.getName())
                 ? VersionType.PINNED
                 : detector.detect(springDep, installed);
 
