@@ -242,6 +242,32 @@ class LightDynamicDetectorTest {
     }
 
     @Test
+    void classifiesSpringDependenciesDirectlyAsPinnedWithoutBuildFileSearch(@TempDir Path tmp) throws IOException {
+        Path requirements = tmp.resolve("requirements.txt");
+        Files.writeString(requirements, """
+                tiktoken==0.7.0
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(requirements),
+                Map.of(
+                        "tiktoken", "0.7.0",
+                        "org.springframework.boot:spring-boot-starter-web", "3.2.0"
+                ),
+                tmp.toString()
+        );
+
+        assertEquals(2, results.size());
+        DynamicDetectionResult springResult = results.stream()
+                .filter(r -> r.declaredDependency().getName()
+                        .equals("org.springframework.boot:spring-boot-starter-web"))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(VersionType.PINNED, springResult.versionType());
+        assertEquals("3.2.0", springResult.installedVersion());
+    }
+
+    @Test
     void ignoresMatchesInsideCommentedOutLines(@TempDir Path tmp) throws IOException {
         Path requirements = tmp.resolve("requirements.txt");
         Files.writeString(requirements, """

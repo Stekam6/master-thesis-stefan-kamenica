@@ -1,5 +1,6 @@
 package dynamicDetection.detection;
 
+import staticDetection.detection.DependencyIgnoreList;
 import staticDetection.model.BuildFileType;
 import staticDetection.model.Dependency;
 import staticDetection.model.Language;
@@ -101,6 +102,15 @@ public class LightDynamicDetector {
             Pattern artifactPattern = (colonIdx > 0 && colonIdx < name.length() - 1)
                     ? isolatedPattern(name.substring(colonIdx + 1))
                     : null;
+
+            // Dependencies whose name matches the pinned-by-default list (e.g.
+            // "org.springframework") are classified directly as PINNED without
+            // any version extraction/comparison and without searching the
+            // build files.
+            if (DependencyIgnoreList.isPinnedByName(name)) {
+                results.add(buildPinnedByNameResult(name, installedVersion, projectRoot));
+                continue;
+            }
 
             // Emit one result per (file, dependency) hit.
             for (Map.Entry<Path, List<String>> entry : fileLines.entrySet()) {
@@ -209,6 +219,36 @@ public class LightDynamicDetector {
                 sourceFile,
                 sourceProject,
                 projectFolder
+        );
+    }
+
+    private DynamicDetectionResult buildPinnedByNameResult(
+            String name,
+            String installedVersion,
+            Path projectRoot
+    ) {
+        BuildFileType buildFileType = BuildFileType.POM_XML;
+        Language language = Language.JAVA;
+
+        Dependency declared = new Dependency(
+                language,
+                buildFileType,
+                name,
+                "",
+                VersionType.PINNED
+        );
+
+        String sourceProject = projectRoot.getFileName() != null
+                ? projectRoot.getFileName().toString()
+                : "N/A";
+
+        return new DynamicDetectionResult(
+                declared,
+                installedVersion != null ? installedVersion : "N/A",
+                VersionType.PINNED,
+                "N/A",
+                sourceProject,
+                sourceProject
         );
     }
 
