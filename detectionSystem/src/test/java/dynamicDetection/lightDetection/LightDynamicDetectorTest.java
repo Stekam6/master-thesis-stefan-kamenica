@@ -1,5 +1,6 @@
-package dynamicDetection.detection;
+package dynamicDetection.lightDetection;
 
+import dynamicDetection.detection.DynamicDetectionResult;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import staticDetection.model.VersionType;
@@ -192,7 +193,6 @@ class LightDynamicDetectorTest {
 
     @Test
     void detectsRegularDependenciesWhenPluginsAppearAfterDependenciesBlock(@TempDir Path tmp) throws IOException {
-        // Reproducer for real-world pdftk-java pom.xml: <dependencies> before <build><plugins>.
         Path pom = tmp.resolve("pom.xml");
         Files.writeString(pom, """
                 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -276,8 +276,6 @@ class LightDynamicDetectorTest {
 
     @Test
     void emitsNoResultForSpringDependencyWhenNotPresentInAnyBuildFile(@TempDir Path tmp) throws IOException {
-        // Light detector only reports dependencies that are textually present
-        // in a build file, even for pinned-by-name spring dependencies.
         Path requirements = tmp.resolve("requirements.txt");
         Files.writeString(requirements, """
                 tiktoken==0.7.0
@@ -312,5 +310,99 @@ class LightDynamicDetectorTest {
 
         assertTrue(results.isEmpty(),
                 "matches inside pure comment lines must be ignored");
+    }
+
+    @Test
+    void emitsExactlyOneResultPerPomDependencyBlockWithCorrectDeclaredVersion(@TempDir Path tmp) throws IOException {
+        Path pom = tmp.resolve("pom.xml");
+        Files.writeString(pom, """
+                <project>
+                  <dependencies>
+                    <dependency>
+                      <groupId>junit</groupId>
+                      <artifactId>junit</artifactId>
+                      <version>4.12</version>
+                    </dependency>
+                  </dependencies>
+                </project>
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(pom),
+                Map.of("junit:junit", "4.12"),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size(),
+                "exactly one result per <dependency> block, not one per matching line");
+        DynamicDetectionResult r = results.get(0);
+        assertEquals("junit:junit", r.declaredDependency().getName());
+        assertEquals("4.12", r.declaredDependency().getVersion(),
+                "declared version must be extracted from the <version> tag of the same block");
+        assertEquals(VersionType.PINNED, r.versionType());
+    }
+
+    @Test
+    void emitsTwoResultsWhenSameDependencyIsDeclaredTwiceInSamePom(@TempDir Path tmp) throws IOException {
+        Path pom = tmp.resolve("pom.xml");
+        Files.writeString(pom, """
+                <project>
+                  <dependencyManagement>
+                    <dependencies>
+                      <dependency>
+                        <groupId>junit</groupId>
+                        <artifactId>junit</artifactId>
+                        <version>4.13</version>
+                      </dependency>
+                    </dependencies>
+                  </dependencyManagement>
+                  <dependencies>
+                    <dependency>
+                      <groupId>junit</groupId>
+                      <artifactId>junit</artifactId>
+                      <version>4.12</version>
+                    </dependency>
+                  </dependencies>
+                </project>
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(pom),
+                Map.of("junit:junit", "4.12"),
+                tmp.toString()
+        );
+
+        assertEquals(2, results.size(),
+                "two textual <dependency> blocks must produce two results");
+        assertTrue(results.stream().anyMatch(r -> "4.12".equals(r.declaredDependency().getVersion())),
+                "block with version 4.12 must be present");
+        assertTrue(results.stream().anyMatch(r -> "4.13".equals(r.declaredDependency().getVersion())),
+                "block with version 4.13 must be present");
+    }
+
+    @Test
+    void emitsResultWithEmptyDeclaredVersionWhenPomDependencyHasNoVersionTag(@TempDir Path tmp) throws IOException {
+        Path pom = tmp.resolve("pom.xml");
+        Files.writeString(pom, """
+                <project>
+                  <dependencies>
+                    <dependency>
+                      <groupId>junit</groupId>
+                      <artifactId>junit</artifactId>
+                    </dependency>
+                  </dependencies>
+                </project>
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(pom),
+                Map.of("junit:junit", "4.12"),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size());
+        assertEquals("", results.get(0).declaredDependency().getVersion(),
+                "declared version is empty when <version> tag is missing");
+        assertEquals(VersionType.FUZZY, results.get(0).versionType());
     }
 }

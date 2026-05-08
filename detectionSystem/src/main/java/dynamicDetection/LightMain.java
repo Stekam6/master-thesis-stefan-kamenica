@@ -2,7 +2,7 @@ package dynamicDetection;
 
 import dynamicDetection.detection.BuildFileScanner;
 import dynamicDetection.detection.DynamicDetectionResult;
-import dynamicDetection.detection.LightDynamicDetector;
+import dynamicDetection.lightDetection.LightDynamicDetector;
 import dynamicDetection.detection.PythonNameNormalizer;
 import dynamicDetection.reporting.DynamicCsvExporter;
 import dynamicDetection.reporting.DynamicExcelExporter;
