@@ -161,3 +161,27 @@ test:staticDetection-DetectorGatewayPluginFilterTests:
     - mvn test -Dtest=DetectorGatewayPluginFilterTest
   dependencies:
     - build
+test:staticDetection-CacheModeBehaviourTest:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=CacheModeBehaviourTest
+  dependencies:
+    - build
+test:staticDetection-JsonFileCacheTest:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=JsonFileCacheTest
+  dependencies:
+    - build
+test:staticDetection-StaticDetectorCliOptionsTest:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=StaticDetectorCliOptionsTest
+  dependencies:
+    - build

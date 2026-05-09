@@ -13,6 +13,11 @@ public class GradleDetector extends AbstractMavenGradleDetector {
 
     private static final String GRADLE_PLUGIN_PORTAL_URL = "https://plugins.gradle.org/m2";
 
+    @Override
+    protected String getRegistryId() {
+        return "gradle";
+    }
+
     private final HttpClient httpClient = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();

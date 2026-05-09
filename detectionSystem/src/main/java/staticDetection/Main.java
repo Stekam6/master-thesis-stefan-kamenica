@@ -1,8 +1,8 @@
 package staticDetection;
 
 import dynamicDetection.detection.PluginFilter;
+import staticDetection.cli.StaticDetectorCliOptions;
 import staticDetection.detection.*;
-import staticDetection.model.BuildFileType;
 import staticDetection.reporting.CsvExporter;
 import staticDetection.reporting.ExcelExporter;
 import staticDetection.loading.FileLoader;
@@ -22,6 +22,18 @@ public class Main {
         AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
         AbstractPlatformDetector.setDebugEnabled(true);
         AbstractPlatformDetector.setUnknownLoggingEnabled(true);
+
+        // Cache configuration (CLI > ENV > defaults)
+        StaticDetectorCliOptions options = StaticDetectorCliOptions.parse(args);
+        AbstractMavenGradleDetector.configureCache(options.cache(), options.cacheMode());
+        AbstractPlatformDetector.configureCache(options.cache(), options.cacheMode());
+        System.out.println("Cache mode: " + options.cacheMode()
+                + (options.cacheFile() != null
+                    ? " | cache file: " + options.cacheFile()
+                    : " | cache file: <default>"));
+
+        // Persist any newly recorded entries when the JVM shuts down (RECORD mode).
+        Runtime.getRuntime().addShutdownHook(new Thread(options.cache()::flush, "cache-flush"));
 
         String folderPath = "projectsToBeLoaded";
         List<Path> files = FileLoader.loadFiles(folderPath);
@@ -48,7 +60,6 @@ public class Main {
             for (BuildFileParser parser : parsers) {
                 if (parser.supports(file)) {
                     List<Dependency> dependencies = parser.parse(file);
-                    //if (file.getFileName().toString().endsWith(".csproj")) {
                     for (Dependency d : dependencies) {
                         VersionType type = gateway.detect(d);
                         if (type == null) {
@@ -63,10 +74,7 @@ public class Main {
                                 : sourceProject;
                         results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject, projectFolder));
                     }
-                    }
-                //}
-            } //else {
-            //  System.out.println("File not supported by parser.");
+                }
             }
 
 
@@ -79,26 +87,9 @@ public class Main {
             new CsvExporter().export(results, csvOutputPath);
             System.out.println("Results exported to " + csvOutputPath);
         }
+
+        // Persist new entries explicitly (in addition to the shutdown hook).
+        options.cache().flush();
     }
-//}
 
-        /*
-        System.out.println("\n================ PARSER TEST MODE ================\n");
-        for (Path file : files) {
-            for (BuildFileParser parser : parsers) {
-                if (parser.supports(file)) {
-                    System.out.println("Parsed by " + parser.getClass().getSimpleName() + ": " + file.getFileName());
-
-                    List<Dependency> deps = parser.parse(file);
-
-                    for (Dependency d : deps) {
-                        //if (d.getLanguage() == Language.JAVA) {
-                            System.out.println("  " + d);
-                        //}
-                    }
-                }
-            }
-        }
-
-    }
-}*/
+}

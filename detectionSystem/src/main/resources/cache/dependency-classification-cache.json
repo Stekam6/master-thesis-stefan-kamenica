@@ -1,0 +1,80 @@
+{
+  "gradle" : {
+    "org.bouncycastle:bcprov-jdk18on" : {
+      "1.71" : "PINNED"
+    },
+    "org.apache.commons:commons-lang3" : {
+      "3.12.0" : "PINNED"
+    }
+  },
+  "maven" : {
+    "org.junit.jupiter:junit-jupiter-engine" : {
+      "6.0.1" : "PINNED"
+    },
+    "org.apache.groovy:groovy" : {
+      "5.0.3" : "PINNED"
+    },
+    "io.netty:netty-codec-http" : {
+      "4.2.9.Final" : "PINNED"
+    },
+    "com.mysql:mysql-connector-j" : {
+      "9.5.0" : "PINNED"
+    },
+    "org.apache.commons:commons-lang3" : {
+      "3.12.0" : "PINNED"
+    },
+    "org.slf4j:slf4j-api" : {
+      "2.0.17" : "PINNED"
+    },
+    "jakarta.annotation:jakarta.annotation-api" : {
+      "3.0.0" : "PINNED"
+    },
+    "com.google.code.gson:gson" : {
+      "2.13.2" : "PINNED"
+    },
+    "io.github.imfangs:dify-java-client" : {
+      "1.2.3" : "PINNED"
+    },
+    "com.xuxueli:xxl-sso-core" : {
+      "2.3.2" : "PINNED"
+    },
+    "com.xuxueli:xxl-job-core" : {
+      "${project.parent.version}" : "UNKNOWN"
+    },
+    "com.github.stefanbirkner:system-rules" : {
+      "1.19.0" : "PINNED"
+    },
+    "org.bouncycastle:bcprov-jdk18on" : {
+      "1.72" : "PINNED"
+    },
+    "org.mybatis.spring.boot:mybatis-spring-boot-starter" : {
+      "4.0.1" : "PINNED"
+    },
+    "com.xuxueli:xxl-tool" : {
+      "2.4.2" : "PINNED"
+    },
+    "junit:junit" : {
+      "4.12" : "PINNED"
+    },
+    "org.slf4j:slf4j-reload4j" : {
+      "2.0.17" : "PINNED"
+    }
+  },
+  "pypi" : {
+    "pymdown-extensions" : {
+      "10.16.1" : "PINNED"
+    },
+    "mkdocs-shadcn" : {
+      "0.9.5" : "PINNED"
+    },
+    "mkdocstrings-python" : {
+      "1.18.2" : "PINNED"
+    },
+    "mkdocstrings" : {
+      "0.30.1" : "PINNED"
+    },
+    "mkdocs" : {
+      "1.6.1" : "PINNED"
+    }
+  }
+}

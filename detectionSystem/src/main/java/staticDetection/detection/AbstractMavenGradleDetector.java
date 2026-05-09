@@ -3,8 +3,12 @@ package staticDetection.detection;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import staticDetection.cache.CacheMode;
+import staticDetection.cache.ClassificationCache;
 import staticDetection.model.Dependency;
 import staticDetection.model.VersionType;
+
+import java.util.Optional;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -22,6 +26,17 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
     
     private static boolean debugEnabled = false;
     private static boolean unknownLoggingEnabled = false;
+
+    private static ClassificationCache cache = ClassificationCache.NOOP;
+    private static CacheMode cacheMode = CacheMode.OFF;
+
+
+     //Configures the classification cache used by all Maven/Gradle detectors.
+     //Must be invoked before any detection runs
+    public static void configureCache(ClassificationCache cache, CacheMode mode) {
+        AbstractMavenGradleDetector.cache = (cache != null) ? cache : ClassificationCache.NOOP;
+        AbstractMavenGradleDetector.cacheMode = (mode != null) ? mode : CacheMode.OFF;
+    }
 
     private final HttpClient httpClient = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
@@ -86,9 +101,40 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             return VersionType.RANGE;
         }
 
-        // Case 4: Query API to check if exact version exists
-        return classifyVersionViaApi(groupId, artifactId, declaredVersion);
+        // Case 4: Query API to check if exact version exists (cache-aware)
+        return classifyWithCache(groupId, artifactId, declaredVersion);
     }
+
+    private VersionType classifyWithCache(String groupId, String artifactId, String declaredVersion) throws Exception {
+        String depName = (artifactId == null) ? groupId : groupId + ":" + artifactId;
+        String registry = getRegistryId();
+
+        switch (cacheMode) {
+            case OFF:
+                return classifyVersionViaApi(groupId, artifactId, declaredVersion);
+            case LOOKUP: {
+                Optional<VersionType> hit = cache.get(registry, depName, declaredVersion);
+                if (hit.isPresent()) return hit.get();
+                if (unknownLoggingEnabled) {
+                    System.out.println("[CACHE-MISS] " + registry + " " + depName + "@" + declaredVersion + " -> UNKNOWN (lookup mode)");
+                }
+                return VersionType.UNKNOWN;
+            }
+            case RECORD: {
+                Optional<VersionType> hit = cache.get(registry, depName, declaredVersion);
+                if (hit.isPresent()) return hit.get();
+                VersionType resolved = classifyVersionViaApi(groupId, artifactId, declaredVersion);
+                cache.put(registry, depName, declaredVersion, resolved);
+                return resolved;
+            }
+            default:
+                throw new IllegalStateException("Unhandled cache mode: " + cacheMode);
+        }
+    }
+
+
+     //Stable identifier of the package registry used as the top-level key in the cache
+    protected abstract String getRegistryId();
 
     protected abstract VersionType classifyVersionViaApi(String groupId, String artifactId, String declaredVersion) throws Exception;
 

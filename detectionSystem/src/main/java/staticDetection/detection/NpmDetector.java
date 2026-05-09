@@ -13,6 +13,11 @@ public class NpmDetector extends AbstractPlatformDetector {
     private static final String NPM_REGISTRY_URL = "https://registry.npmjs.org";
 
     @Override
+    protected String getRegistryId() {
+        return "npm";
+    }
+
+    @Override
     protected VersionType classifyVersionViaApi(String packageName, String declaredVersion) throws Exception {
         // Query 1: Check if exact version exists
         boolean exactMatchExists = queryNpmRegistryForExactVersion(packageName, declaredVersion);

@@ -8,6 +8,11 @@ import java.net.http.HttpResponse;
 
 public class NuGetDetector extends AbstractPlatformDetector {
 
+    @Override
+    protected String getRegistryId() {
+        return "nuget";
+    }
+
     private static final String NUGET_BASE_URL = "https://api.nuget.org/v3-flatcontainer";
 
     @Override

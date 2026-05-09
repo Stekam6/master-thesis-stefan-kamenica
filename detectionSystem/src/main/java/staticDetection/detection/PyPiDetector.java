@@ -10,6 +10,11 @@ import java.util.Iterator;
 
 public class PyPiDetector extends AbstractPlatformDetector {
 
+    @Override
+    protected String getRegistryId() {
+        return "pypi";
+    }
+
     private static final String PYPI_BASE_URL = "https://pypi.org/pypi";
 
     @Override
