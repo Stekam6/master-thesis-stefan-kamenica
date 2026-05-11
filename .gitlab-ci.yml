@@ -193,3 +193,11 @@ test:dynamicDetection-SbomFileLoaderTest:
     - mvn test -Dtest=SbomFileLoaderTest
   dependencies:
     - build
+test:dynamicDetection-DynamicDetectionRunner:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=DynamicDetectionRunnerTest
+  dependencies:
+    - build
