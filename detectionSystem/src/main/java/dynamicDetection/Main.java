@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 
- //Delegates the actual detection work to {@link DynamicDetectionRunner} and
+ //Delegates the actual detection work to DynamicDetectionRunner and
  //only responsible for argument parsing and exporting the aggregated results.
 public class Main {
 
