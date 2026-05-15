@@ -50,6 +50,10 @@ public class GroundTruthLoader {
         for (String raw : lines) {
             lineNumber++;
             String line = raw.strip();
+            // Strip UTF-8 BOM if present (Excel adds it on CSV export)
+            if (!line.isEmpty() && line.charAt(0) == '\uFEFF') {
+                line = line.substring(1);
+            }
             if (line.isEmpty() || line.startsWith("#")) {
                 continue;
             }
