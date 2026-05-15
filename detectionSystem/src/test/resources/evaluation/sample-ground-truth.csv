@@ -1,0 +1,9 @@
+# sample ground-truth file for GroundTruthLoaderTest
+projectFolder;sourceFile;dependency;version;classification
+# a fuzzy entry with a property version
+xxl-job-master;pom.xml;org.slf4j:slf4j-api;${slf4j.version};fuzzy
+
+xxl-job-admin;pom.xml;org.springframework.boot:spring-boot-starter-web;;pinned
+pdftk-master;build.gradle;org.bouncycastle:bcprov-jdk18on;1.71;FUZZY
+# trailing extra column must be ignored
+pdftk-master;pom.xml;junit:junit;4.12;pinned;ignored-extra-column

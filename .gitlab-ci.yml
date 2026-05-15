@@ -201,3 +201,11 @@ test:dynamicDetection-DynamicDetectionRunner:
     - mvn test -Dtest=DynamicDetectionRunnerTest
   dependencies:
     - build
+test:evaluation-GroundTruthLoader:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd evaluationSystem
+    - mvn test -Dtest=GroundTruthLoaderTest
+  dependencies:
+    - build
