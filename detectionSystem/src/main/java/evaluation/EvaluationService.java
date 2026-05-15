@@ -1,0 +1,88 @@
+package evaluation;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class EvaluationService {
+
+    public EvaluationResult evaluate(String project,
+                                     List<Entry> groundTruth,
+                                     List<Entry> detectorResults) {
+        Map<String, Classification> detectorByKey = new HashMap<>();
+        for (Entry e : detectorResults) {
+            detectorByKey.put(e.key(), e.classification());
+        }
+
+        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0;
+        Set<String> seenGtKeys = new HashSet<>();
+
+        for (Entry gt : groundTruth) {
+            String key = gt.key();
+            seenGtKeys.add(key);
+            Classification gtClass = gt.classification();
+            Classification detClass = detectorByKey.get(key);
+
+            if (detClass == null) {
+                // GT entry not present in detector output: fuzzy -> FN, pinned -> TN
+                if (gtClass == Classification.FUZZY) {
+                    fn++;
+                } else {
+                    tn++;
+                }
+                continue;
+            }
+
+            if (detClass == Classification.UNKNOWN) {
+                // Detector abstained on a known GT entry: separate bucket (NOT folded into FN/TN)
+                unknown++;
+                continue;
+            }
+
+            if (gtClass == Classification.FUZZY && detClass == Classification.FUZZY) {
+                tp++;
+            } else if (gtClass == Classification.PINNED && detClass == Classification.PINNED) {
+                tn++;
+            } else if (gtClass == Classification.FUZZY && detClass == Classification.PINNED) {
+                fn++;
+            } else if (gtClass == Classification.PINNED && detClass == Classification.FUZZY) {
+                fp++;
+            } else {
+                throw new IllegalStateException(
+                        "Unexpected GT/Detector combination for " + key
+                                + ": gt=" + gtClass + ", detector=" + detClass);
+            }
+        }
+
+        // Detector entries that are not in the GT - fuzzy -> FP, pinned -> FN, unknown -> ignored
+        for (Entry det : detectorResults) {
+            if (seenGtKeys.contains(det.key())) {
+                continue;
+            }
+            switch (det.classification()) {
+                case FUZZY -> fp++;
+                case PINNED -> fn++;
+                case UNKNOWN -> { /* ignored */ }
+            }
+        }
+
+        return new EvaluationResult(project, tp, fp, tn, fn, unknown);
+    }
+
+
+     //Sums up all per-project results into a single TOTAL result.
+     //Metrics are recomputed from the summed counts
+    public EvaluationResult aggregate(List<EvaluationResult> perProject) {
+        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0;
+        for (EvaluationResult r : perProject) {
+            tp += r.tp();
+            fp += r.fp();
+            tn += r.tn();
+            fn += r.fn();
+            unknown += r.unknown();
+        }
+        return new EvaluationResult("TOTAL", tp, fp, tn, fn, unknown);
+    }
+}

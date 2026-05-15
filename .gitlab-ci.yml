@@ -209,3 +209,11 @@ test:evaluation-GroundTruthLoader:
     - mvn test -Dtest=GroundTruthLoaderTest
   dependencies:
     - build
+test:evaluation-EvaluationService:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=EvaluationServiceTest
+  dependencies:
+    - build
