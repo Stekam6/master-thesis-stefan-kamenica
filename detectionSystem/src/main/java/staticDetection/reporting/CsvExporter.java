@@ -24,6 +24,7 @@ public class CsvExporter implements ResultExporter {
     public void export(List<DetectionResult> results, String filePath) throws IOException {
         CSVFormat format = CSVFormat.RFC4180.builder()
                 .setHeader(HEADERS)
+                .setDelimiter(';')
                 .setRecordSeparator("\n")
                 .build();
 

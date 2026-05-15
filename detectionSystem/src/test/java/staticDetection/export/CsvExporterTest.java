@@ -33,12 +33,12 @@ class CsvExporterTest {
         List<String> lines = Files.readAllLines(out, StandardCharsets.UTF_8);
         assertEquals(2, lines.size(), "expected header + 1 data row");
         assertEquals(
-                "Source File,Source Project,Project Folder,Language,Build File Type,"
-                        + "Name,Version,Version Type,Classification",
+                "Source File;Source Project;Project Folder;Language;Build File Type;"
+                        + "Name;Version;Version Type;Classification",
                 lines.get(0));
         assertEquals(
-                "pom.xml,demo-project,demo-project,JAVA,POM_XML,"
-                        + "org.example:lib,1.2.3,PINNED,PINNED",
+                "pom.xml;demo-project;demo-project;JAVA;POM_XML;"
+                        + "org.example:lib;1.2.3;PINNED;PINNED",
                 lines.get(1));
     }
 
@@ -46,7 +46,7 @@ class CsvExporterTest {
     void quotesFieldsContainingDelimiterAndQuotes(@TempDir Path tempDir) throws Exception {
         Dependency dep = new Dependency(
                 Language.JAVA, BuildFileType.POM_XML,
-                "name,with\"quote", "1.0", VersionType.UNKNOWN);
+                "name;with\"quote", "1.0", VersionType.UNKNOWN);
         DetectionResult result = new DetectionResult(
                 dep, VersionType.UNKNOWN, "pom.xml", "p", "p");
 
@@ -55,8 +55,8 @@ class CsvExporterTest {
 
         String content = Files.readString(out, StandardCharsets.UTF_8);
         // RFC 4180: enclose in quotes, escape inner quote by doubling
-        assertTrue(content.contains("\"name,with\"\"quote\""),
-                "field with comma and quote must be RFC 4180 quoted, but was: " + content);
+        assertTrue(content.contains("\"name;with\"\"quote\""),
+                "field with delimiter and quote must be RFC 4180 quoted, but was: " + content);
     }
 
     @Test
@@ -70,7 +70,7 @@ class CsvExporterTest {
         new CsvExporter().export(List.of(result), out.toString());
 
         String dataLine = Files.readAllLines(out, StandardCharsets.UTF_8).get(1);
-        assertTrue(dataLine.endsWith(",RANGE,FUZZY"),
+        assertTrue(dataLine.endsWith(";RANGE;FUZZY"),
                 "RANGE must be classified as FUZZY, line was: " + dataLine);
     }
 }

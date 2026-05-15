@@ -32,12 +32,12 @@ class DynamicCsvExporterTest {
         List<String> lines = Files.readAllLines(out, StandardCharsets.UTF_8);
         assertEquals(2, lines.size(), "expected header + 1 data row");
         assertEquals(
-                "Source File,Source Project,Project Folder,Language,Build File Type,"
-                        + "Name,Declared Version,Installed Version,Version Type,Classification",
+                "Source File;Source Project;Project Folder;Language;Build File Type;"
+                        + "Name;Declared Version;Installed Version;Version Type;Classification",
                 lines.get(0));
         assertEquals(
-                "requirements.txt,demo-project,demo-project,PYTHON,REQUIREMENTS_TXT,"
-                        + "requests,2.31.0,2.31.0,PINNED,PINNED",
+                "requirements.txt;demo-project;demo-project;PYTHON;REQUIREMENTS_TXT;"
+                        + "requests;2.31.0;2.31.0;PINNED;PINNED",
                 lines.get(1));
     }
 }

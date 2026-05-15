@@ -112,11 +112,11 @@ public final class EvaluationMain {
 
     private static void writeCsv(Path file, List<EvaluationResult> all) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(file)) {
-            w.write("project,TP,FP,TN,FN,UNKNOWN,precision,recall,f1,coverage");
+            w.write("project;TP;FP;TN;FN;UNKNOWN;precision;recall;f1;coverage");
             w.newLine();
             for (EvaluationResult r : all) {
                 w.write(String.format(Locale.ROOT,
-                        "%s,%d,%d,%d,%d,%d,%.4f,%.4f,%.4f,%.4f",
+                        "%s;%d;%d;%d;%d;%d;%.4f;%.4f;%.4f;%.4f",
                         r.project(), r.tp(), r.fp(), r.tn(), r.fn(), r.unknown(),
                         r.precision(), r.recall(), r.f1(), r.coverage()));
                 w.newLine();
@@ -209,6 +209,6 @@ public final class EvaluationMain {
     }
 
     private static String[] splitCsv(String line) {
-        return line.split(",", -1);
+        return line.split(";", -1);
     }
 }

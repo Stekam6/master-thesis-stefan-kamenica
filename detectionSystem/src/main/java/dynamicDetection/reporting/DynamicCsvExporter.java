@@ -25,6 +25,7 @@ public class DynamicCsvExporter implements DynamicResultExporter {
     public void export(List<DynamicDetectionResult> results, String filePath) throws IOException {
         CSVFormat format = CSVFormat.RFC4180.builder()
                 .setHeader(HEADERS)
+                .setDelimiter(';')
                 .setRecordSeparator("\n")
                 .build();
 
