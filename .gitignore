@@ -25,3 +25,7 @@ dynamic-detection-results.csv
 light-dynamic-detection-results.csv
 evaluation-results-static.xlsx
 evaluation-results-static.csv
+evaluation-results-full.csv
+evaluation-results-light.csv
+evaluation-results-full.xlsx
+evaluation-results-light.xlsx

@@ -1,6 +1,7 @@
 package staticDetection;
 
 import dynamicDetection.detection.PluginFilter;
+import evaluation.EvaluationMain;
 import staticDetection.cli.StaticDetectorCliOptions;
 import staticDetection.detection.*;
 import staticDetection.reporting.CsvExporter;
@@ -90,6 +91,9 @@ public class Main {
 
         // Persist new entries explicitly (in addition to the shutdown hook).
         options.cache().flush();
+
+        // Run automatic evaluation against ground-truth files (if present)
+        EvaluationMain.runFor("static");
     }
 
 }

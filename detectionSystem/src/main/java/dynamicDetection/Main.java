@@ -3,6 +3,7 @@ package dynamicDetection;
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.reporting.DynamicCsvExporter;
 import dynamicDetection.reporting.DynamicExcelExporter;
+import evaluation.EvaluationMain;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -31,6 +32,9 @@ public class Main {
             String csvOutputPath = "dynamic-detection-results.csv";
             new DynamicCsvExporter().export(allResults, csvOutputPath);
             System.out.println("Detection results exported to: " + csvOutputPath);
+
+            // Run automatic evaluation against ground-truth files (if present)
+            EvaluationMain.runFor("full");
 
         } catch (Exception e) {
             System.err.println("Dynamic detection failed: " + e.getMessage());
