@@ -11,11 +11,13 @@ public final class StaticDetectorCliOptions {
     private final CacheMode cacheMode;
     private final Path cacheFile;
     private final ClassificationCache cache;
+    private final boolean verbose;
 
-    private StaticDetectorCliOptions(CacheMode cacheMode, Path cacheFile, ClassificationCache cache) {
+    private StaticDetectorCliOptions(CacheMode cacheMode, Path cacheFile, ClassificationCache cache, boolean verbose) {
         this.cacheMode = cacheMode;
         this.cacheFile = cacheFile;
         this.cache = cache;
+        this.verbose = verbose;
     }
 
     public static StaticDetectorCliOptions parse(String[] args) {
@@ -24,7 +26,23 @@ public final class StaticDetectorCliOptions {
         ClassificationCache cache = (mode == CacheMode.OFF)
                 ? ClassificationCache.NOOP
                 : new JsonFileCache(file);
-        return new StaticDetectorCliOptions(mode, file, cache);
+        boolean verbose = resolveVerbose(args);
+        return new StaticDetectorCliOptions(mode, file, cache, verbose);
+    }
+
+    public boolean verbose() {
+        return verbose;
+    }
+
+    private static boolean resolveVerbose(String[] args) {
+        if (args == null) return false;
+        for (String a : args) {
+            if (a == null) continue;
+            if (a.equals("--verbose") || a.equals("-v")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public CacheMode cacheMode() {

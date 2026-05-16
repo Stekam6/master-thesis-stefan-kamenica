@@ -6,6 +6,7 @@ import staticDetection.cli.StaticDetectorCliOptions;
 import staticDetection.detection.*;
 import staticDetection.reporting.CsvExporter;
 import staticDetection.reporting.ExcelExporter;
+import staticDetection.reporting.ProjectSummaryPrinter;
 import staticDetection.loading.FileLoader;
 import staticDetection.model.Dependency;
 import staticDetection.model.DetectionResult;
@@ -19,13 +20,17 @@ import java.util.List;
 public class Main {
 
     public static void main(String[] args) throws Exception {
-        AbstractMavenGradleDetector.setDebugEnabled(true);
-        AbstractMavenGradleDetector.setUnknownLoggingEnabled(true);
-        AbstractPlatformDetector.setDebugEnabled(true);
-        AbstractPlatformDetector.setUnknownLoggingEnabled(true);
-
         // Cache configuration (CLI > ENV > defaults)
         StaticDetectorCliOptions options = StaticDetectorCliOptions.parse(args);
+
+        boolean verbose = options.verbose();
+        //Block for debugging, per default commented out
+        /*
+        AbstractMavenGradleDetector.setDebugEnabled(verbose);
+        AbstractMavenGradleDetector.setUnknownLoggingEnabled(verbose);
+        AbstractPlatformDetector.setDebugEnabled(verbose);
+        AbstractPlatformDetector.setUnknownLoggingEnabled(verbose);
+        */
         AbstractMavenGradleDetector.configureCache(options.cache(), options.cacheMode());
         AbstractPlatformDetector.configureCache(options.cache(), options.cacheMode());
         System.out.println("Cache mode: " + options.cacheMode()
@@ -64,10 +69,8 @@ public class Main {
                     for (Dependency d : dependencies) {
                         VersionType type = gateway.detect(d);
                         if (type == null) {
-                            System.out.println("IGNORED (self-configuring framework): " + d.getName());
                             continue;
                         }
-                        System.out.println("Language: " + d.getLanguage() + " - " + "Build File Type: " + d.getBuildFileType() + " - " + d.getName() + " @ " + d.getVersion() + " -> " + type);
                         Path relativePath = Path.of(folderPath).relativize(file);
                         String sourceProject = relativePath.getName(0).toString();
                         String projectFolder = relativePath.getNameCount() > 2
@@ -77,17 +80,19 @@ public class Main {
                     }
                 }
             }
-
-
-            String outputPath = "detection-results.xlsx";
-            ExcelExporter exporter = new ExcelExporter();
-            exporter.export(results, outputPath);
-            System.out.println("Results exported to " + outputPath);
-
-            String csvOutputPath = "detection-results.csv";
-            new CsvExporter().export(results, csvOutputPath);
-            System.out.println("Results exported to " + csvOutputPath);
         }
+
+        String outputPath = "detection-results.xlsx";
+        ExcelExporter exporter = new ExcelExporter();
+        exporter.export(results, outputPath);
+        System.out.println("Results exported to " + outputPath);
+
+        String csvOutputPath = "detection-results.csv";
+        new CsvExporter().export(results, csvOutputPath);
+        System.out.println("Results exported to " + csvOutputPath);
+
+        // Per-project console summary (with optional --verbose details).
+        new ProjectSummaryPrinter().print(results, verbose);
 
         // Persist new entries explicitly (in addition to the shutdown hook).
         options.cache().flush();
