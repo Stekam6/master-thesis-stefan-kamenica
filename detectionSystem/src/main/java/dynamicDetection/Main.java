@@ -3,7 +3,9 @@ package dynamicDetection;
 import dynamicDetection.detection.DynamicDetectionResult;
 import dynamicDetection.reporting.DynamicCsvExporter;
 import dynamicDetection.reporting.DynamicExcelExporter;
+import dynamicDetection.reporting.DynamicResultAdapter;
 import evaluation.EvaluationMain;
+import staticDetection.reporting.ProjectSummaryPrinter;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -16,7 +18,8 @@ public class Main {
     private static final String DEFAULT_PROJECTS_ROOT = "projectsToBeLoaded";
 
     public static void main(String[] args) {
-        String rootArg = args.length > 0 ? args[0] : DEFAULT_PROJECTS_ROOT;
+        String rootArg = DynamicCliArgs.resolveRootArg(args, DEFAULT_PROJECTS_ROOT);
+        boolean verbose = DynamicCliArgs.resolveVerbose(args);
         Path rootPath = Path.of(rootArg);
         System.out.println("Scanning at: " + rootPath.toAbsolutePath());
 
@@ -32,6 +35,10 @@ public class Main {
             String csvOutputPath = "dynamic-detection-results.csv";
             new DynamicCsvExporter().export(allResults, csvOutputPath);
             System.out.println("Detection results exported to: " + csvOutputPath);
+
+            // Per-project console summary (with optional --verbose details).
+            // Reuses the static ProjectSummaryPrinter via DynamicResultAdapter.
+            new ProjectSummaryPrinter().print(DynamicResultAdapter.adaptAll(allResults), verbose);
 
             // Run automatic evaluation against ground-truth files (if present)
             EvaluationMain.runFor("full");
