@@ -1,5 +1,6 @@
 package evaluation;
 
+import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -103,22 +104,45 @@ public final class EvaluationMain {
                 "  Classified: %d (TP=%d, FP=%d, TN=%d, FN=%d)%n",
                 classified, r.tp(), r.fp(), r.tn(), r.fn());
         System.out.printf(Locale.ROOT, "  Unknown:    %d%n", r.unknown());
-        System.out.printf(Locale.ROOT, "  Coverage:   %.3f%n", r.coverage());
-        System.out.printf(Locale.ROOT, "  Precision:  %.3f%n", r.precision());
-        System.out.printf(Locale.ROOT, "  Recall:     %.3f%n", r.recall());
-        System.out.printf(Locale.ROOT, "  F1-score:   %.3f%n", r.f1());
+        System.out.printf(Locale.ROOT, "  Coverage:   %s%n", fmtMetric(r.coverage()));
+        System.out.printf(Locale.ROOT, "  Accuracy:   %s%n", fmtMetric(r.accuracy()));
+        System.out.printf(Locale.ROOT, "  Precision:  %s%n", fmtMetric(r.precision()));
+        System.out.printf(Locale.ROOT, "  Recall:     %s%n", fmtMetric(r.recall()));
+        System.out.printf(Locale.ROOT, "  F1-score:   %s%n", fmtMetric(r.f1()));
         System.out.println();
+    }
+
+    // Formats a metric value for textual output: returns "N/A" for NaN (undefined metric),
+    // otherwise a fixed-precision decimal representation.
+    private static String fmtMetric(double value) {
+        return Double.isNaN(value) ? "N/A" : String.format(Locale.ROOT, "%.3f", value);
+    }
+
+    private static String fmtMetricCsv(double value) {
+        return Double.isNaN(value) ? "N/A" : String.format(Locale.ROOT, "%.4f", value);
+    }
+
+    // Writes a metric value into an XLSX cell. NaN (undefined metric) is written as the
+    // string "N/A" so spreadsheets clearly distinguish "not applicable" from a numeric 0.
+    private static void writeMetricCell(Cell cell, double value) {
+        if (Double.isNaN(value)) {
+            cell.setCellValue("N/A");
+        } else {
+            cell.setCellValue(value);
+        }
     }
 
     private static void writeCsv(Path file, List<EvaluationResult> all) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(file)) {
-            w.write("project;TP;FP;TN;FN;UNKNOWN;precision;recall;f1;coverage");
+            w.write("project;TP;FP;TN;FN;UNKNOWN;precision;recall;f1;accuracy;coverage");
             w.newLine();
-            for (EvaluationResult r : all) {
+            for (EvaluationResult results : all) {
                 w.write(String.format(Locale.ROOT,
-                        "%s;%d;%d;%d;%d;%d;%.4f;%.4f;%.4f;%.4f",
-                        r.project(), r.tp(), r.fp(), r.tn(), r.fn(), r.unknown(),
-                        r.precision(), r.recall(), r.f1(), r.coverage()));
+                        "%s;%d;%d;%d;%d;%d;%s;%s;%s;%s;%s",
+                        results.project(), results.tp(), results.fp(), results.tn(), results.fn(), results.unknown(),
+                        fmtMetricCsv(results.precision()), fmtMetricCsv(results.recall()),
+                        fmtMetricCsv(results.f1()), fmtMetricCsv(results.accuracy()),
+                        fmtMetricCsv(results.coverage())));
                 w.newLine();
             }
         }
@@ -130,24 +154,25 @@ public final class EvaluationMain {
              FileOutputStream out = new FileOutputStream(file.toFile())) {
             Sheet sheet = wb.createSheet("evaluation-" + detectorType);
             String[] headers = {"project", "TP", "FP", "TN", "FN", "UNKNOWN",
-                    "precision", "recall", "f1", "coverage"};
+                    "precision", "recall", "f1", "accuracy", "coverage"};
             Row header = sheet.createRow(0);
             for (int i = 0; i < headers.length; i++) {
                 header.createCell(i).setCellValue(headers[i]);
             }
             int rowIdx = 1;
-            for (EvaluationResult r : all) {
+            for (EvaluationResult result : all) {
                 Row row = sheet.createRow(rowIdx++);
-                row.createCell(0).setCellValue(r.project());
-                row.createCell(1).setCellValue(r.tp());
-                row.createCell(2).setCellValue(r.fp());
-                row.createCell(3).setCellValue(r.tn());
-                row.createCell(4).setCellValue(r.fn());
-                row.createCell(5).setCellValue(r.unknown());
-                row.createCell(6).setCellValue(r.precision());
-                row.createCell(7).setCellValue(r.recall());
-                row.createCell(8).setCellValue(r.f1());
-                row.createCell(9).setCellValue(r.coverage());
+                row.createCell(0).setCellValue(result.project());
+                row.createCell(1).setCellValue(result.tp());
+                row.createCell(2).setCellValue(result.fp());
+                row.createCell(3).setCellValue(result.tn());
+                row.createCell(4).setCellValue(result.fn());
+                row.createCell(5).setCellValue(result.unknown());
+                writeMetricCell(row.createCell(6), result.precision());
+                writeMetricCell(row.createCell(7), result.recall());
+                writeMetricCell(row.createCell(8), result.f1());
+                writeMetricCell(row.createCell(9), result.accuracy());
+                writeMetricCell(row.createCell(10), result.coverage());
             }
             for (int i = 0; i < headers.length; i++) {
                 sheet.autoSizeColumn(i);

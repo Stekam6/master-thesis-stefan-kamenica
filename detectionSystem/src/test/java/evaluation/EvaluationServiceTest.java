@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EvaluationServiceTest {
 
@@ -94,17 +95,43 @@ class EvaluationServiceTest {
     }
 
     @Test
-    void metrics_divisionByZero_returnsZero() {
+    void metrics_divisionByZero_returnsNaN_forUndefinedMetrics() {
+        // No samples at all: precision/recall/f1/accuracy are all undefined (N/A),
+        // coverage stays 0.0 because there is nothing to cover.
         var r = new EvaluationResult("p", 0, 0, 0, 0, 0);
-        assertEquals(0.0, r.precision());
-        assertEquals(0.0, r.recall());
-        assertEquals(0.0, r.f1());
+        assertTrue(Double.isNaN(r.precision()));
+        assertTrue(Double.isNaN(r.recall()));
+        assertTrue(Double.isNaN(r.f1()));
+        assertTrue(Double.isNaN(r.accuracy()));
         assertEquals(0.0, r.coverage());
     }
 
     @Test
+    void allPinnedCorrect_accuracyIsOne_precisionRecallF1AreNaN() {
+        var r = new EvaluationResult("p", 0, 0, 6, 0, 0);
+        assertEquals(1.0, r.accuracy(), 1e-9);
+        assertTrue(Double.isNaN(r.precision()));
+        assertTrue(Double.isNaN(r.recall()));
+        assertTrue(Double.isNaN(r.f1()));
+    }
+
+    @Test
+    void allPinnedSomeMisclassifiedAsFuzzy_precisionIsZero_recallAndF1AreNaN() {
+        var r = new EvaluationResult("p", 0, 2, 4, 0, 0);
+        assertEquals(0.0, r.precision(), 1e-9);
+        assertTrue(Double.isNaN(r.recall()));
+        assertTrue(Double.isNaN(r.f1()));
+        assertEquals(4.0 / 6.0, r.accuracy(), 1e-9);
+    }
+
+    @Test
+    void accuracy_numericCheck() {
+        var r = new EvaluationResult("p", 3, 1, 4, 2, 0);
+        assertEquals(0.7, r.accuracy(), 1e-9);
+    }
+
+    @Test
     void coverage_excludesUnknownFromNumerator() {
-        // 4 classified, 1 unknown -> coverage = 4/5 = 0.8
         var r = new EvaluationResult("p", 2, 1, 1, 0, 1);
         assertEquals(0.8, r.coverage(), 1e-9);
     }
