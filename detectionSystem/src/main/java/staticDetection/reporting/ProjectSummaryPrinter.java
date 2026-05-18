@@ -28,29 +28,37 @@ public class ProjectSummaryPrinter {
         System.out.println("=== Detection Summary ===");
 
         byProject.forEach((project, list) -> {
-            long pinned  = count(list, VersionType.PINNED);
-            long fuzzy   = count(list, VersionType.FUZZY);
-            long unknown = count(list, VersionType.UNKNOWN);
+            long pinned  = countBucket(list, "PINNED");
+            long fuzzy   = countBucket(list, "FUZZY");
+            long unknown = countBucket(list, "UNKNOWN");
 
             System.out.println();
             System.out.println("Project: " + project);
             System.out.println("Results: " + pinned + " pinned, " + fuzzy + " fuzzy, " + unknown + " unknown");
 
             if (verbose) {
-                printGroup("Pinned",  list, VersionType.PINNED);
-                printGroup("Fuzzy",   list, VersionType.FUZZY);
-                printGroup("Unknown", list, VersionType.UNKNOWN);
+                printGroup("Pinned",  list, "PINNED");
+                printGroup("Fuzzy",   list, "FUZZY");
+                printGroup("Unknown", list, "UNKNOWN");
             }
         });
     }
 
-    private long count(List<DetectionResult> list, VersionType type) {
-        return list.stream().filter(r -> r.versionType() == type).count();
+    private String bucket(VersionType type) {
+        return switch (type) {
+            case PINNED -> "PINNED";
+            case UNKNOWN -> "UNKNOWN";
+            case UNPINNED, RANGE, LATEST, FUZZY -> "FUZZY";
+        };
     }
 
-    private void printGroup(String label, List<DetectionResult> list, VersionType type) {
+    private long countBucket(List<DetectionResult> list, String bucket) {
+        return list.stream().filter(r -> bucket(r.versionType()).equals(bucket)).count();
+    }
+
+    private void printGroup(String label, List<DetectionResult> list, String bucket) {
         String items = list.stream()
-                .filter(r -> r.versionType() == type)
+                .filter(r -> bucket(r.versionType()).equals(bucket))
                 .map(r -> formatDependency(r))
                 .collect(Collectors.joining(", "));
         System.out.println(label + ": " + (items.isEmpty() ? "-" : items));
