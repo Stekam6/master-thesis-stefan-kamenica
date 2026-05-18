@@ -24,11 +24,11 @@ public class DetectorGateway {
     }
 
     public VersionType detect(Dependency dependency) throws Exception {
-        if (PinnedDependencyPrefixes.isPinnedByName(dependency.getName())) {
-            return VersionType.PINNED;
-        }
         if (pluginFilter != null && pluginFilter.isPlugin(dependency)) {
             return null;
+        }
+        if (PinnedDependencyPrefixes.isPinnedByName(dependency.getName())) {
+            return VersionType.PINNED;
         }
 
         BuildFileType buildFileType = dependency.getBuildFileType();
