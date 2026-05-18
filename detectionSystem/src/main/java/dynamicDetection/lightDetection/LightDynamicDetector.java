@@ -121,9 +121,10 @@ public class LightDynamicDetector {
         if (PinnedDependencyPrefixes.isPinnedByName(name)) {
             return VersionType.PINNED;
         }
-        boolean pinned = declaredVersion != null
-                && !declaredVersion.isBlank()
-                && installedVersion != null
+        if (declaredVersion == null || declaredVersion.isBlank()) {
+            return VersionType.UNPINNED;
+        }
+        boolean pinned = installedVersion != null
                 && !installedVersion.isBlank()
                 && declaredVersion.equals(installedVersion);
         return pinned ? VersionType.PINNED : VersionType.FUZZY;

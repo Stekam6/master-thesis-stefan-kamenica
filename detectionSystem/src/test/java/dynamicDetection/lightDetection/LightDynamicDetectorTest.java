@@ -403,6 +403,7 @@ class LightDynamicDetectorTest {
         assertEquals(1, results.size());
         assertEquals("", results.get(0).declaredDependency().getVersion(),
                 "declared version is empty when <version> tag is missing");
-        assertEquals(VersionType.FUZZY, results.get(0).versionType());
+        assertEquals(VersionType.UNPINNED, results.get(0).versionType(),
+                "missing declared version must be reported as UNPINNED, consistent with the static and full dynamic detectors");
     }
 }
