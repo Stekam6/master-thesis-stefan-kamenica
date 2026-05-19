@@ -62,14 +62,19 @@ class EvaluationServiceTest {
     }
 
     @Test
-    void gtMissingInDetector_fuzzyIsFn_pinnedIsTn() {
+    void gtMissingInDetector_goesToUnknownBucket() {
+        // A GT entry that is not present in the detector output at all is treated as
+        // UNKNOWN (not classified) regardless of its GT classification — the detector
+        // never even considered this dependency, so it must not be silently credited
+        // as TN (or penalised as FN). This keeps coverage honest.
         var r = service.evaluate("p",
                 List.of(
                         e("m", "pom.xml", "g:a", Classification.FUZZY),
                         e("m", "pom.xml", "g:b", Classification.PINNED)),
                 List.of());
-        assertEquals(1, r.fn());
-        assertEquals(1, r.tn());
+        assertEquals(0, r.fn());
+        assertEquals(0, r.tn());
+        assertEquals(2, r.unknown());
     }
 
     @Test

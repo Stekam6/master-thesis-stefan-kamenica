@@ -26,12 +26,11 @@ public class EvaluationService {
             Classification detClass = detectorByKey.get(key);
 
             if (detClass == null) {
-                // GT entry not present in detector output: fuzzy -> FN, pinned -> TN
-                if (gtClass == Classification.FUZZY) {
-                    fn++;
-                } else {
-                    tn++;
-                }
+                // GT entry not present in detector output at all: the detector neither
+                // saw nor classified this dependency. Treat as UNKNOWN (not classified)
+                // rather than silently folding it into FN/TN, which would falsely
+                // reward the detector for dependencies it never even considered.
+                unknown++;
                 continue;
             }
 
