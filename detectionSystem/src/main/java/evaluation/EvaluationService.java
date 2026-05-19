@@ -27,9 +27,7 @@ public class EvaluationService {
 
             if (detClass == null) {
                 // GT entry not present in detector output at all: the detector neither
-                // saw nor classified this dependency. Treat as UNKNOWN (not classified)
-                // rather than silently folding it into FN/TN, which would falsely
-                // reward the detector for dependencies it never even considered.
+                // saw nor classified this dependency --> Treat as UNKNOWN (not classified)
                 unknown++;
                 continue;
             }
