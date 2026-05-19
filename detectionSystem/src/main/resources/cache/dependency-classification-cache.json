@@ -1,10 +1,64 @@
 {
   "gradle" : {
-    "org.bouncycastle:bcprov-jdk18on" : {
-      "1.71" : "PINNED"
+    "org.osmdroid:osmdroid-android" : {
+      "6.1.18" : "PINNED"
+    },
+    "com.larswerkman:lobsterpicker" : {
+      "1.0.1" : "PINNED"
+    },
+    "androidx.cardview:cardview" : {
+      "1.0.0" : "PINNED"
+    },
+    "com.github.clans:fab" : {
+      "1.6.4" : "PINNED"
+    },
+    "androidx.core:core-ktx" : {
+      "1.15.0" : "PINNED"
+    },
+    "androidx.recyclerview:recyclerview" : {
+      "1.4.0" : "PINNED"
+    },
+    "com.github.nextcloud:Android-SingleSignOn" : {
+      "1.1.0" : "PINNED"
     },
     "org.apache.commons:commons-lang3" : {
       "3.12.0" : "PINNED"
+    },
+    "com.android.tools:desugar_jdk_libs" : {
+      "2.1.4" : "PINNED"
+    },
+    "com.google.code.gson:gson" : {
+      "2.11.0" : "PINNED"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin" : {
+      "1.9.22" : "PINNED"
+    },
+    "com.google.android.material:material" : {
+      "1.12.0" : "PINNED"
+    },
+    "androidx.swiperefreshlayout:swiperefreshlayout" : {
+      "1.1.0" : "PINNED"
+    },
+    "com.github.kizitonwose.colorpreference:support" : {
+      "1.0.6" : "PINNED"
+    },
+    "org.bouncycastle:bcprov-jdk18on" : {
+      "1.71" : "PINNED"
+    },
+    "com.github.bitfireAT:cert4android" : {
+      "7814052" : "PINNED"
+    },
+    "org.osmdroid:osmdroid-mapsforge" : {
+      "6.1.18" : "PINNED"
+    },
+    "junit:junit" : {
+      "4.13.2" : "PINNED"
+    },
+    "com.android.tools.build:gradle" : {
+      "8.8.0" : "PINNED"
+    },
+    "androidx.appcompat:appcompat" : {
+      "1.7.0" : "PINNED"
     }
   },
   "maven" : {
@@ -61,20 +115,189 @@
     }
   },
   "pypi" : {
-    "pymdown-extensions" : {
-      "10.16.1" : "PINNED"
+    "protobuf" : {
+      "3.20" : "FUZZY"
+    },
+    "zhipuai" : {
+      "2.0.1" : "PINNED"
+    },
+    "mkdocs" : {
+      "1.6.1" : "PINNED"
+    },
+    "llama-index-embeddings-openai" : {
+      "0.1.10" : "PINNED"
+    },
+    "requests" : {
+      "2.27.1" : "PINNED"
+    },
+    "llama-index-embeddings-azure-openai" : {
+      "0.1.10" : "PINNED"
+    },
+    "spacy" : {
+      "3.7.4" : "PINNED"
+    },
+    "certifi" : {
+      "2021.10.8" : "PINNED"
+    },
+    "urllib3" : {
+      "1.26.8" : "PINNED"
+    },
+    "linkify-it-py" : {
+      "2.0.3" : "PINNED"
+    },
+    "llama-index-readers-llama-parse" : {
+      "0.1.6" : "PINNED"
+    },
+    "llama-index-readers-file" : {
+      "0.1.33" : "PINNED"
+    },
+    "pydantic" : {
+      "2.9.2" : "PINNED"
+    },
+    "llama-index-core" : {
+      "0.10.68" : "PINNED"
+    },
+    "sphinx-rtd-theme" : {
+      "1.3.0rc1" : "PINNED"
     },
     "mkdocs-shadcn" : {
       "0.9.5" : "PINNED"
     },
-    "mkdocstrings-python" : {
-      "1.18.2" : "PINNED"
+    "llama-index-legacy" : {
+      "0.9.48" : "PINNED"
+    },
+    "myst_parser" : {
+      "2.0.0" : "PINNED"
     },
     "mkdocstrings" : {
       "0.30.1" : "PINNED"
     },
-    "mkdocs" : {
-      "1.6.1" : "PINNED"
+    "gradio-client" : {
+      "0.8" : "FUZZY"
+    },
+    "sphinx" : {
+      "7.1.2" : "PINNED"
+    },
+    "fastapi" : {
+      "0.110" : "FUZZY"
+    },
+    "pymdown-extensions" : {
+      "10.16.1" : "PINNED"
+    },
+    "pypdf2" : {
+      "2.12.1" : "PINNED"
+    },
+    "mkdocstrings-python" : {
+      "1.18.2" : "PINNED"
+    },
+    "llama-parse" : {
+      "0.4.9" : "PINNED"
+    },
+    "charset-normalizer" : {
+      "2.0.10" : "PINNED"
+    },
+    "idna" : {
+      "3.3" : "PINNED"
+    }
+  },
+  "npm" : {
+    "@intenda/opus-ui" : {
+      "2.6.9" : "PINNED"
+    },
+    "vite" : {
+      "6.2.5" : "PINNED"
+    },
+    "eslint-plugin-tailwindcss" : {
+      "4.0.0-beta.0" : "PINNED"
+    },
+    "bcrypt-nodejs" : {
+      "0.0.3" : "PINNED"
+    },
+    "eslint-plugin-prettier" : {
+      "5.2.6" : "PINNED"
+    }
+  },
+  "nuget" : {
+    "Microsoft.Extensions.DependencyInjection" : {
+      "10.0.0" : "PINNED"
+    },
+    "System.Linq.Async" : {
+      "4.1.1" : "PINNED"
+    },
+    "System.Interactive.Async" : {
+      "4.1.1" : "PINNED"
+    },
+    "Microsoft.NET.Test.Sdk" : {
+      "17.11.1" : "PINNED",
+      "16.6.1" : "PINNED"
+    },
+    "Microsoft.Extensions.Diagnostics.Testing" : {
+      "10.0.0" : "PINNED"
+    },
+    "Microsoft.CodeAnalysis.Analyzers" : {
+      "3.3.2" : "PINNED"
+    },
+    "TaskScheduler" : {
+      "2.12.2" : "PINNED"
+    },
+    "NAudio" : {
+      "2.2.1" : "PINNED"
+    },
+    "Microsoft.EntityFrameworkCore.SqlServer" : {
+      "10.0.0" : "PINNED"
+    },
+    "WinForms.DataVisualization" : {
+      "1.10.0" : "PINNED"
+    },
+    "Microsoft.CodeAnalysis.CSharp" : {
+      "3.8.0" : "PINNED"
+    },
+    "BenchmarkDotNet" : {
+      "0.12.1" : "PINNED"
+    },
+    "xunit.runner.visualstudio" : {
+      "2.8.2" : "PINNED",
+      "2.4.1" : "PINNED"
+    },
+    "System.Reactive" : {
+      "4.4.1" : "PINNED"
+    },
+    "Testcontainers.MsSql" : {
+      "4.8.1" : "PINNED"
+    },
+    "System.Management" : {
+      "9.0.9" : "PINNED"
+    },
+    "HidSharpCore" : {
+      "1.3.0" : "PINNED"
+    },
+    "xunit" : {
+      "2.9.2" : "PINNED",
+      "2.4.1" : "PINNED"
+    },
+    "MinVer" : {
+      "6.0.0" : "PINNED"
+    },
+    "FftSharp" : {
+      "2.2.0" : "PINNED"
+    },
+    "Shouldly" : {
+      "4.2.1" : "PINNED"
+    },
+    "FluentAssertions" : {
+      "5.10.3" : "PINNED"
+    },
+    "PooledAwait" : {
+      "1.0.49" : "PINNED"
+    },
+    "System.Threading.Tasks.Extensions" : {
+      "4.5.4" : "PINNED"
+    },
+    "PolySharp" : {
+      "1.15.0" : "PINNED"
+    },
+    "NvAPIWrapper.Net" : {
+      "0.8.1.101" : "PINNED"
     }
   }
 }
