@@ -25,16 +25,19 @@ public class EvaluationService {
             Classification gtClass = gt.classification();
             Classification detClass = detectorByKey.get(key);
 
-            if (detClass == null) {
-                // GT entry not present in detector output at all: the detector neither
-                // saw nor classified this dependency --> Treat as UNKNOWN (not classified)
+            if (detClass == null || detClass == Classification.UNKNOWN) {
+                // The detector either did not report this GT dependency at all or classified it as UNKNOWN
+                // Such cases are folded into the confusion matrix so that they influence precision/recall/F1/accuracy:
+                // GT == FUZZY  --> FN (missed fuzzy dependency, hurts recall)
+                // GT == PINNED --> TN (no fuzzy claim made, and none was expected)
+                // The `unknown` counter is additionally incremented purely for diagnostic
+                // purposes (coverage metric) and is a subset of fn + tn.
                 unknown++;
-                continue;
-            }
-
-            if (detClass == Classification.UNKNOWN) {
-                // Detector abstained on a known GT entry: separate bucket (NOT folded into FN/TN)
-                unknown++;
+                if (gtClass == Classification.FUZZY) {
+                    fn++;
+                } else { // PINNED
+                    tn++;
+                }
                 continue;
             }
 

@@ -49,7 +49,7 @@ class EvaluationServiceTest {
     }
 
     @Test
-    void detectorUnknownOnKnownGt_goesToUnknownBucket() {
+    void detectorUnknownOnKnownGt_foldedIntoFnTn_andTrackedInUnknownBucket() {
         var r = service.evaluate("p",
                 List.of(
                         e("m", "pom.xml", "g:a", Classification.FUZZY),
@@ -57,23 +57,24 @@ class EvaluationServiceTest {
                 List.of(
                         e("m", "pom.xml", "g:a", Classification.UNKNOWN),
                         e("m", "pom.xml", "g:b", Classification.UNKNOWN)));
+        assertEquals(1, r.fn());
+        assertEquals(1, r.tn());
+        assertEquals(0, r.tp());
+        assertEquals(0, r.fp());
         assertEquals(2, r.unknown());
-        assertEquals(0, r.tp() + r.fp() + r.tn() + r.fn());
     }
 
     @Test
-    void gtMissingInDetector_goesToUnknownBucket() {
-        // A GT entry that is not present in the detector output at all is treated as
-        // UNKNOWN (not classified) regardless of its GT classification — the detector
-        // never even considered this dependency, so it must not be silently credited
-        // as TN (or penalised as FN). This keeps coverage honest.
+    void gtMissingInDetector_foldedIntoFnTn_andTrackedInUnknownBucket() {
         var r = service.evaluate("p",
                 List.of(
                         e("m", "pom.xml", "g:a", Classification.FUZZY),
                         e("m", "pom.xml", "g:b", Classification.PINNED)),
                 List.of());
-        assertEquals(0, r.fn());
-        assertEquals(0, r.tn());
+        assertEquals(1, r.fn());
+        assertEquals(1, r.tn());
+        assertEquals(0, r.tp());
+        assertEquals(0, r.fp());
         assertEquals(2, r.unknown());
     }
 
@@ -101,14 +102,13 @@ class EvaluationServiceTest {
 
     @Test
     void metrics_divisionByZero_returnsNaN_forUndefinedMetrics() {
-        // No samples at all: precision/recall/f1/accuracy are all undefined (N/A),
-        // coverage stays 0.0 because there is nothing to cover.
+        // No samples at all: precision/recall/f1/accuracy/coverage are all undefined (N/A).
         var r = new EvaluationResult("p", 0, 0, 0, 0, 0);
         assertTrue(Double.isNaN(r.precision()));
         assertTrue(Double.isNaN(r.recall()));
         assertTrue(Double.isNaN(r.f1()));
         assertTrue(Double.isNaN(r.accuracy()));
-        assertEquals(0.0, r.coverage());
+        assertTrue(Double.isNaN(r.coverage()));
     }
 
     @Test
@@ -136,9 +136,11 @@ class EvaluationServiceTest {
     }
 
     @Test
-    void coverage_excludesUnknownFromNumerator() {
+    void coverage_isDefinitiveFractionOfGroundTruth() {
+        // totalGt = tp + fp + tn + fn = 4; unknown = 1 (subset of fn+tn)
+        // coverage = (totalGt - unknown) / totalGt = 3 / 4 = 0.75
         var r = new EvaluationResult("p", 2, 1, 1, 0, 1);
-        assertEquals(0.8, r.coverage(), 1e-9);
+        assertEquals(0.75, r.coverage(), 1e-9);
     }
 
     @Test

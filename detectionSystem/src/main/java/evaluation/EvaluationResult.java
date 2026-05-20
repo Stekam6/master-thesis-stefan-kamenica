@@ -3,7 +3,6 @@ package evaluation;
 
  // Aggregated confusion-matrix counts for a single project (or for the TOTAL aggregate)
  // together with the derived metrics precision, recall, F1, accuracy and coverage.
- // UNKNOWN detector outputs are tracked in their own bucket and are intentionally not folded into FN/TN.
 public record EvaluationResult(String project,
                                int tp,
                                int fp,
@@ -35,9 +34,14 @@ public record EvaluationResult(String project,
         return denom == 0 ? Double.NaN : (double) (tp + tn) / denom;
     }
 
+    // Coverage = fraction of ground-truth dependencies for which the detector produced a
+    // definitive FUZZY/PINNED classification.
     public double coverage() {
-        int classified = tp + fp + tn + fn;
-        int total = classified + unknown;
-        return total == 0 ? 0.0 : (double) classified / total;
+        int totalGt = tp + fp + tn + fn;
+        if (totalGt == 0) {
+            return Double.NaN;
+        }
+        int classifiedGt = totalGt - unknown;
+        return (double) classifiedGt / totalGt;
     }
 }
