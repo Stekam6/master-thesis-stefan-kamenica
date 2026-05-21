@@ -27,7 +27,11 @@ public final class EvaluationMain {
             "light",   "light-dynamic-detection-results.csv"
     );
 
-    private static final Path DEFAULT_PROJECTS_ROOT = Paths.get("projectsToBeLoaded");
+    private static final Path DEFAULT_PROJECTS_ROOT =
+            Paths.get(System.getenv().getOrDefault("DATASET_DIR", "dataset"));
+
+    private static final Path RESULTS_DIR =
+            Paths.get(System.getenv().getOrDefault("RESULTS_DIR", "."));
 
     private EvaluationMain() {
         // utility class
@@ -49,7 +53,7 @@ public final class EvaluationMain {
                             + "'. Expected one of: " + DETECTOR_CSV.keySet());
         }
 
-        Path detectorCsv = Paths.get(csvName);
+        Path detectorCsv = RESULTS_DIR.resolve(csvName);
         if (!Files.isRegularFile(detectorCsv)) {
             System.err.println("[evaluation] detector CSV not found: " + detectorCsv.toAbsolutePath()
                     + " — skipping evaluation for '" + detectorType + "'.");
@@ -75,8 +79,9 @@ public final class EvaluationMain {
         all.add(total);
 
         printToConsole(detectorType, perProject, total);
-        Path csvOut = Paths.get("evaluation-results-" + detectorType + ".csv");
-        Path xlsxOut = Paths.get("evaluation-results-" + detectorType + ".xlsx");
+        Files.createDirectories(RESULTS_DIR);
+        Path csvOut = RESULTS_DIR.resolve("evaluation-results-" + detectorType + ".csv");
+        Path xlsxOut = RESULTS_DIR.resolve("evaluation-results-" + detectorType + ".xlsx");
         writeCsv(csvOut, all);
         writeXlsx(xlsxOut, detectorType, all);
         System.out.println("[evaluation] wrote " + csvOut + " and " + xlsxOut);

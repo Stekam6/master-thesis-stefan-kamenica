@@ -41,9 +41,14 @@ public class Main {
         // Persist any newly recorded entries when the JVM shuts down (RECORD mode).
         Runtime.getRuntime().addShutdownHook(new Thread(options.cache()::flush, "cache-flush"));
 
-        String folderPath = "projectsToBeLoaded";
+        // Dataset location: ENV DATASET_DIR overrides default "dataset".
+        String folderPath = System.getenv().getOrDefault("DATASET_DIR", "dataset");
         List<Path> files = FileLoader.loadFiles(folderPath);
         System.out.println("Files loaded from " + folderPath);
+
+        // Output location: ENV RESULTS_DIR overrides default "." (current working dir).
+        Path resultsDir = Path.of(System.getenv().getOrDefault("RESULTS_DIR", "."));
+        java.nio.file.Files.createDirectories(resultsDir);
 
         List<BuildFileParser> parsers = List.of(
                 new MavenPomParser(),
@@ -82,12 +87,12 @@ public class Main {
             }
         }
 
-        String outputPath = "detection-results.xlsx";
+        String outputPath = resultsDir.resolve("detection-results.xlsx").toString();
         ExcelExporter exporter = new ExcelExporter();
         exporter.export(results, outputPath);
         System.out.println("Results exported to " + outputPath);
 
-        String csvOutputPath = "detection-results.csv";
+        String csvOutputPath = resultsDir.resolve("detection-results.csv").toString();
         new CsvExporter().export(results, csvOutputPath);
         System.out.println("Results exported to " + csvOutputPath);
 

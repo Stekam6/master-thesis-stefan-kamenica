@@ -16,7 +16,8 @@ import java.util.List;
 // only responsible for argument parsing and exporting the aggregated results.
 public class LightMain {
 
-    private static final String DEFAULT_PROJECTS_ROOT = "projectsToBeLoaded";
+    private static final String DEFAULT_PROJECTS_ROOT =
+            System.getenv().getOrDefault("DATASET_DIR", "dataset");
 
     public static void main(String[] args) {
         String rootArg = DynamicCliArgs.resolveRootArg(args, DEFAULT_PROJECTS_ROOT);
@@ -24,16 +25,21 @@ public class LightMain {
         Path rootPath = Path.of(rootArg);
         System.out.println("Scanning at: " + rootPath.toAbsolutePath());
 
+        // Output location: ENV RESULTS_DIR overrides default "." (current working dir).
+        Path resultsDir = Path.of(System.getenv().getOrDefault("RESULTS_DIR", "."));
+
         try {
             LightDynamicDetectionRunner runner = new LightDynamicDetectionRunner();
             List<DynamicDetectionResult> allResults = runner.runForAll(rootPath);
 
+            java.nio.file.Files.createDirectories(resultsDir);
+
             // Final aggregated export across all projects
-            String excelOutputPath = "light-dynamic-detection-results.xlsx";
+            String excelOutputPath = resultsDir.resolve("light-dynamic-detection-results.xlsx").toString();
             new DynamicExcelExporter().export(allResults, excelOutputPath);
             System.out.println("\nDetection results exported to: " + excelOutputPath);
 
-            String csvOutputPath = "light-dynamic-detection-results.csv";
+            String csvOutputPath = resultsDir.resolve("light-dynamic-detection-results.csv").toString();
             new DynamicCsvExporter().export(allResults, csvOutputPath);
             System.out.println("Detection results exported to: " + csvOutputPath);
 
