@@ -30,7 +30,7 @@ Every service is invoked with `docker compose run <service> [args]`. The
 arguments after the service name are forwarded as CLI arguments to the
 corresponding Java main. `--rm` can be used to dispose the container after the run, but the
 mounted host folders (`dataset/`, `results/`, `cache/`) persist.
-"--verbose" can be used to print more details to the detection summary output.
+`--verbose` can be used to print more details to the detection summary output.
 
 ```powershell
 # Static detector
@@ -87,11 +87,9 @@ code default**. CLI uses the `--flag=value` form.
 | `--cache-file=<path>` | `CACHE_FILE` | any path | `cache/dependency-classification-cache.json` (relative to the working directory, i.e. `/app/cache/...` in the container) | Explicit path to the JSON cache file. |
 | `--verbose` / `-v` | — | flag | `false` | Prints per-project summary details. Note: the deeper debug logging blocks in `Main.java` are commented out by default. |
 
-> Inside the container the default cache file resolves to `/app/cache/dependency-classification-cache.json`, which is bind-mounted from the host's `./cache/`. Lokal (`mvn`/`java -jar` aus `detectionSystem/`) resolves to `./cache/dependency-classification-cache.json`. Same physical file in both cases.
-
 ### `dynamic-detector` — `dynamicDetection.DetectorLauncher`
 
-The launcher dispatches to either the Hybrid runner or the Light runner. Per default the hybrid ("full") detecor is invoked.
+The launcher dispatches to either the Hybrid runner or the Light runner. Per default the hybrid ("full") detector is invoked.
 
 | CLI flag | Env var | Values | Default | Effect                                                                                                                                                                                                                     |
 |---|---|---|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -129,10 +127,16 @@ docker compose run --rm -e DATASET_DIR=/data static-detector --cache-mode=lookup
 
 ## Dataset and ground truth
 
-Everything related to how a test project must be laid out, what an SBOM file
-looks like, the semantics of `ground-truth.csv` and how the automatic
-evaluation derives its metrics is documented in
-[`dataset/Projects-Readme.md`](detectionSystem/dataset/Projects-Readme.md).
+The detection system reads all test projects from the `dataset/` folder
+(mounted as `/data` in Docker). For everything related to:
+
+- how a test project must be laid out
+- the required SBOM format and how to generate it in a CI/CD pipeline
+- how to add new test projects to the dataset
+- the `ground-truth.csv` format and how the automatic evaluation derives
+  its metrics
+
+see [`dataset/Dataset_README.md`](dataset/Dataset_README.md).
 
 ---
 
