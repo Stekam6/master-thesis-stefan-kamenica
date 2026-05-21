@@ -117,12 +117,6 @@ These apply to every service and are independent of the detector type:
 | `RESULTS_DIR` | `Dockerfile` → `/results` | Where every detector + the evaluation write their outputs.|
 | `CACHE_FILE` / cache path | code default `cache/dependency-classification-cache.json`, mount target `/app/cache` | The compose mount `./cache:/app/cache` keeps host and container pointing at the same file. |
 
-Override on a single run via `-e VAR=value`:
-
-```powershell
-docker compose run --rm -e DATASET_DIR=/data static-detector --cache-mode=lookup
-```
-
 ---
 
 ## Dataset and ground truth
@@ -136,7 +130,7 @@ The detection system reads all test projects from the `dataset/` folder
 - the `ground-truth.csv` format and how the automatic evaluation derives
   its metrics
 
-see [`dataset/Dataset_README.md`](dataset/Dataset_README.md).
+see [`dataset/Dataset_README.md`](detectionSystem/dataset/Dataset_README.md).
 
 ---
 
