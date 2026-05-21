@@ -1,71 +1,154 @@
-# Master Thesis Stefan Kamenica
+# Detection System
 
-## Overview 
+The detectionSystem/ module is the implementation of the detection system, it bundles three executables:
 
-The thesis will focus on the reliability of CI/CD pipelines. The anti-pattern to detect is *unpinned version* or *fuzzy versioning*, which is the (bad) practice of not specifying a version for a dependency, or sub-specifying it (e.g., 5.4 instead of 5.4.2).
+| Phase | Main class | Purpose                                                                                                                                                                                                                                                                        |
+|---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Static detector | `staticDetection.Main` | Parses the build or CI files of each test project and classifies every declared dependency as `pinned`, `fuzzy` or `unknown`.                                                                                                                                                  |
+| Dynamic detector | `dynamicDetection.DetectorLauncher` (with `--mode=full` or `--mode=light`) | Checks the declared dependencies against the SBOM produced by Syft in a real CI/CD pipeline run. Two approaches: `full` (Hybrid, also consults the parsers of static detector) and `light` (text-only, no static fallback).                                                    |
+| Evaluation | `evaluation.EvaluationMain` | Calls only the Evaluation process. Compares detector output against per-project `ground-truth.csv` files and reports `TP / FP / TN / FN / UNKNOWN`, plus precision, recall, F1, accuracy and coverage. Runs also automatically after each detector, but can be run on its own. |
 
-Given the many type of dependencies present in software, the thesis will focus on code libraries. The goal is to develop a tool that, given a software and its CI/CD configuration files, determines automatically which libraries versions are underspecified. 
+## How to Run (Docker)
 
-## Steps
+### Prerequisites
 
-- Familiarize with the concept of *version pinning* by reading scientific and grey literature about it
-- Recognize what research has already covered and confirm the research gap
-- Familiarize with the scientific methodologies for parsing software, mining repositories, and evaluate a software tool
-- Develop the tool to recognize the anti-pattern:
-    - Start by taking as blueprints other works' software
-    - Select initial programming languages to investigate (later expand). Note that starting with at least 2 programming languages is preferable because they push to make the logic more language-agnostic rather than starting with only 1 and then expanding to more
-    - Select initial CI/CD technology to investigate (later expand)
-    - Continuously develop the tool for static detection
-    - Play with SBOM tools to see if any is suitable for dynamic detection
-- Build and label a dataset of projects to test the tool's accuracy
-- Test the tool and improve the logic if necessary
-- Introduce LLMs in the tool logic (they should be pickable as a detection option) 
+- Docker Desktop (or any Docker engine) running locally.
+- Working directory: `detectionSystem/` (where `docker-compose.yml` lives).
 
-## Tool required functionalities
+### One-time build
 
-1. parsing the requirements file for multiple programming languages to list the dependencies with the declared versions
-2. parsing the CI/CD configuration files for multiple CI/CD technologies, and detecting the installation commands of multiple programming languages (e.g. ´pip install´)
-3. from inside a container, listing the installed code libraries (dynamically), with the installed versions, either with existing SBOM tools or with own logic (e.g. ´pip freeze´)
-4. detect the anti-pattern for each declared library
-5. runnable locally on a select repository for static detections
-6. runnable in a CI/CD pipeline for dynamic detections
+```powershell
+cd detectionSystem
+docker compose build
+```
 
-Note: 
-- the parsing of requirement files could be either *strict* or *loose*. Strict means either using an existing parser or developing a custom parser which maps the file to metamodels (which will not be complete, but only for what's necessary). Loose means not using a parser, but instead going line by line and using a more heuristic approach.
-- installed dependencies are always more than declared ones, so it is important to check the versions of only declared dependencies
-- the dynamic logic should be employable inside CI/CD pipelines: a job is run, and before finishing, the tool outputs which libraries are underspecified based on the container's installed dependencies
-- Dependencies can also be declared in ranges (still an anti-pattern)
+This builds a single image `thesis/detection-system:latest`. Future runs re-use it.
 
-## Tool (Potential) Inner Workings
+### Running a detector
 
-- Have a simple parser for each requirement file 
-- Have a simple parser for each CI/CD configuration file (mapping to a metamodel)
-- List the dynamic dependencies (using an external tool, or with custom logic) through terminal commands
-- Statically detect (with heuristics, or contacting the package platform API) the anti-pattern  
-- Dynamically detect (with comparisons) the anti-pattern
-- Query an LLM to detect the anti-pattern, with either raw info (source files) or parsed info
+Every service is invoked with `docker compose run <service> [args]`. The
+arguments after the service name are forwarded as CLI arguments to the
+corresponding Java main. `--rm` can be used to dispose the container after the run, but the
+mounted host folders (`dataset/`, `results/`, `cache/`) persist.
+"--verbose" can be used to print more details to the detection summary output.
 
-## Initial References
-
-About version pinning:
-- **Configuration Smells in Continuous Delivery Pipelines: A Linter and a Six-Month Study on GitLab** [1]
-- **DepOwl: Detecting Dependency Bugs to Prevent Compatibility Failures** (also with their tool) [2]
-- **Meta-Maintanance for Dockerfiles: Are We There Yet?** [3]
-
-About CI/CD tools:
-- **Configuration Smells in Continuous Delivery Pipelines: A Linter and a Six-Month Study on GitLab** [1]
-- **BuildSonic: Detecting and Repairing Performance-Related Configuration Smells for Continuous Integration Builds** [4]
-- **Use and Misuse of Continuous Integration Features: An Empirical Study of Projects That (Mis)Use Travis CI** [5]
-- **Accelerating Continuous Integration by Caching Environments and Inferring Dependencies** [6]
-
-Others:
-- **Build Optimization: A Systematic Literature Review** [7]: useful to gather more interesting papers
+```powershell
+# Static detector
+docker compose run static-detector
+docker compose run static-detector --cache-mode=lookup    #default if no arg
+docker compose run static-detector --cache-mode=record --verbose
+docker compose run static-detector --cache-mode=off
+E.g with --rm:
+docker compose run --rm static-detector --cache-mode=off
 
 
-## Important Notes
+# Dynamic detector — Hybrid (full)
+docker compose run dynamic-detector
+docker compose run dynamic-detector --mode=full       #default if no arg
+docker compose run dynamic-detector --mode=full  --verbose
 
-- It's fundamental to focus on clean coding (proper naming, utility functions) since the thesis is development-oriented
-- It's fundamental to document every relevant decision, even if technical. This is because, although the thesis is supervised, it is still the student's thesis, and therefore the student should take many decisions on his own. Nevertheless, the supervisor must be able to understand *why* something was done. Example of decisions are:
-    - why do we ignore the unpinned version for certain libraries (see [1])
-    - why do we consider these specific build tools (e.g. npm) and avoid others (for instance based on popularity)
-- It's fundamental to save the references for each detail (e.g., an API call)
+# Dynamic detector — Light
+docker compose run dynamic-detector --mode=light
+docker compose run dynamic-detector --mode=light --verbose
+
+# Re-run evaluation only (without re-running a detector)
+docker compose run evaluation static    # default if no arg
+docker compose run evaluation full
+docker compose run evaluation light
+```
+
+### What you get on the host
+
+After a run, the bind-mounted host folders contain the following artefacts:
+
+| Service | Files written under `results/` |
+|---|---|
+| `static-detector` | `detection-results.xlsx`, `detection-results.csv`, `evaluation-results-static.{xlsx,csv}` |
+| `dynamic-detector --mode=full` | `dynamic-detection-results.{xlsx,csv}`, `evaluation-results-full.{xlsx,csv}` |
+| `dynamic-detector --mode=light` | `light-dynamic-detection-results.{xlsx,csv}`, `evaluation-results-light.{xlsx,csv}` |
+| `evaluation <type>` | `evaluation-results-<type>.{xlsx,csv}` (re-reads the matching detector CSV) |
+
+The classification cache shared by all static-detector runs lives in
+`cache/dependency-classification-cache.json` and is read & written depending
+on `--cache-mode` (see Options below).
+
+---
+
+## Options per service
+
+The same convention is used everywhere: **CLI flag > environment variable >
+code default**. CLI uses the `--flag=value` form.
+
+### `static-detector` — `staticDetection.Main`
+
+| CLI flag | Env var | Values | Default | Effect |
+|---|---|---|---|---|
+| `--cache-mode=<mode>` | `CACHE_MODE` | `lookup`, `record`, `off` | `lookup` | Cache behaviour for the classifier. `lookup` reads only (cache miss → `N/A`). `record` reads and writes (cache miss → live API + cache update). `off` bypasses the cache entirely. |
+| `--cache-file=<path>` | `CACHE_FILE` | any path | `cache/dependency-classification-cache.json` (relative to the working directory, i.e. `/app/cache/...` in the container) | Explicit path to the JSON cache file. |
+| `--verbose` / `-v` | — | flag | `false` | Prints per-project summary details. Note: the deeper debug logging blocks in `Main.java` are commented out by default. |
+
+> Inside the container the default cache file resolves to `/app/cache/dependency-classification-cache.json`, which is bind-mounted from the host's `./cache/`. Lokal (`mvn`/`java -jar` aus `detectionSystem/`) resolves to `./cache/dependency-classification-cache.json`. Same physical file in both cases.
+
+### `dynamic-detector` — `dynamicDetection.DetectorLauncher`
+
+The launcher dispatches to either the Hybrid runner or the Light runner. Per default the hybrid ("full") detecor is invoked.
+
+| CLI flag | Env var | Values | Default | Effect                                                                                                                                                                                                                     |
+|---|---|---|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--mode=<full\|light>` | `DETECTOR_MODE` | `full`, `dynamic` (alias of `full`), `light` | `full` | Selects the detector mode. Recognised at any position in the argument list. Strict syntax: `--mode=...` with `=`                                                                           |
+| `--verbose` / `-v` | — | flag | `false` | Prints per-project summary details.                                                                                                                                                                                        |
+| positional dataset path | `DATASET_DIR` | any path | `dataset` | The first non-flag argument overrides the dataset root. ENV `DATASET_DIR` is used when no positional argument is given. In Docker, the compose file already sets the dataset mount at `/data`. |
+
+### `evaluation` — `evaluation.EvaluationMain`
+
+| CLI argument | Env var | Values | Default | Effect                                                                                                                                                                                                    |
+|---|---|---|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `args[0]` | — | `static`, `full`, `light` | `static` | Which detector's CSV to re-evaluate, per default the static is called. Reads the corresponding `*-detection-results.csv` from `RESULTS_DIR` and writes `evaluation-results-<type>.{csv,xlsx}` next to it. |
+
+Standalone use requires that the matching `*-detection-results.csv` already
+exists in `RESULTS_DIR`. Otherwise the run prints a notice and exits without
+writing anything.
+
+### Environment defaults (set by the Docker image / compose file)
+
+These apply to every service and are independent of the detector type:
+
+| Env var | Set in | Effect |
+|---|---|---|
+| `DATASET_DIR` | `Dockerfile` → `/data` | Where the detectors look for test projects. |
+| `RESULTS_DIR` | `Dockerfile` → `/results` | Where every detector + the evaluation write their outputs.|
+| `CACHE_FILE` / cache path | code default `cache/dependency-classification-cache.json`, mount target `/app/cache` | The compose mount `./cache:/app/cache` keeps host and container pointing at the same file. |
+
+Override on a single run via `-e VAR=value`:
+
+```powershell
+docker compose run --rm -e DATASET_DIR=/data static-detector --cache-mode=lookup
+```
+
+---
+
+## Dataset and ground truth
+
+Everything related to how a test project must be laid out, what an SBOM file
+looks like, the semantics of `ground-truth.csv` and how the automatic
+evaluation derives its metrics is documented in
+[`dataset/Projects-Readme.md`](detectionSystem/dataset/Projects-Readme.md).
+
+---
+
+## Cache (`cache/dependency-classification-cache.json`)
+
+- Single physical file shared by the local JVM run and every Docker run.
+- `static-detector --cache-mode=record` populates / updates it on cache misses.
+- `static-detector --cache-mode=lookup` (default) only reads it; misses return
+  `N/A` instead of triggering live API calls.
+- `static-detector --cache-mode=off` ignores it completely.
+- Loading order in `JsonFileCache` is: explicit `--cache-file=` /
+  `CACHE_FILE` → `cache/dependency-classification-cache.json` relative to the
+  working directory → empty cache (file is created on first `flush`).
+
+Delete the file (`Remove-Item cache\dependency-classification-cache.json`) if
+you want a guaranteed-clean run.
+
+---
+

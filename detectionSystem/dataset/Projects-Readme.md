@@ -1,10 +1,21 @@
 # Dataset
 
-This folder holds the **test projects** that the static and dynamic detectors (hybrid and light) analyze locally.
+This folder holds the **test projects** that the static and dynamic detectors (hybrid and light) analyze.
+
+It is intentionally placed **outside `src/`**: it is research input data, not
+code. The Docker setup mounts this folder read-only into the container at
+`/data` (compose service definition: `./dataset:/data:ro`, see
+`../docker-compose.yml`). Local Maven runs pick it up via `DATASET_DIR`
+(default: `dataset/` relative to `detectionSystem/`). Either way, the
+layout below is the contract every detector relies on.
+
+For the full build/run instructions of the surrounding system see
+[`../README.md`](../../README.md). This file documents only the dataset
+conventions, how to add projects and the ground-truth format used by the automatic evaluation.
 
 ## Conventions
 
-- Each test project lives in its **own direct subdirectory** of `dataset//`.
+- Each test project lives in its **own direct subdirectory** of `dataset/`.
 - When using one of the **dynamic Detectors**: The SBOM artifact produced by the CI/CD pipeline (`sbom-output.json`) must be placed at the **top level** of the corresponding project folder.
 - Everything else (source tree, build files such as `pom.xml`, `build.gradle`, `requirements.txt`, `package.json`, `*.csproj`, …) is kept as-is inside the project folder.
 ## Expected layout (SBOM file only if using dynamic detectors)
@@ -74,26 +85,4 @@ pdftk-master;pom.xml;junit:junit;4.12;pinned
 ## Automatic Evaluation
 
 When a detector finishes, it automatically runs the evaluation against all available `ground-truth.csv` files and writes a per-detector report.
-
-### What happens automatically
-
-Each detector `Main` calls `evaluation.EvaluationMain.runFor(...)` at the end of its run:
-
-| Detector `Main` | Reads | Writes |
-|---|---|---|
-| `staticDetection.Main` | `detection-results.csv` | `evaluation-results-static.csv` + `.xlsx` |
-| `dynamicDetection.Main` | `dynamic-detection-results.csv` | `evaluation-results-full.csv` + `.xlsx` |
-| `dynamicDetection.LightMain` | `light-dynamic-detection-results.csv` | `evaluation-results-light.csv` + `.xlsx` |
-
-For every project that has a `ground-truth.csv`, the report lists `TP / FP / TN / FN / UNKNOWN`, plus `precision`, `recall`, `f1` and `coverage`. A `TOTAL` row aggregates all projects (micro-average from summed counts).
-
-### Re-running the evaluation manually
-
-You can re-evaluate without re-running the detector (e.g. after editing a ground-truth file), as long as the corresponding detector result CSV still exists in the working directory (`detectionSystem/`):
-
-- In the IDE: run `evaluation.EvaluationMain` with a single program argument: `static`, `full` or `light` (default: `static`).
-- From the command line:
-
-```
-mvn -q exec:java -Dexec.mainClass=evaluation.EvaluationMain -Dexec.args="light"
-```
+For every project that has a `ground-truth.csv`, the report lists `TP / FP / TN / FN / UNKNOWN`, plus `precision`, `recall`, `f1` and `coverage`. A `TOTAL` row aggregates all projects.
