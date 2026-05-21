@@ -1,0 +1,24 @@
+# Maven / build outputs
+target/
+dependency-reduced-pom.xml
+# Dataset (mounted at runtime as /data, must NOT be baked into the image)
+dataset/
+# Runtime output directories (mounted at runtime as /results and /cache)
+results/
+cache/
+# Previously generated reports lying around in the module root
+*.xlsx
+*.csv
+# IDE / tooling
+.idea/
+out/
+*.iml
+# VCS
+.git/
+.gitignore
+.gitattributes
+# Local notes / Junie scratch
+.junie/
+# OS junk
+Thumbs.db
+.DS_Store

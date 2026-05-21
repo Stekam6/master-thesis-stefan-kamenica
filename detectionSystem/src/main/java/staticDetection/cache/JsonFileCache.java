@@ -18,10 +18,10 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class JsonFileCache implements ClassificationCache {
 
+    // Single source of truth for the classification cache: a plain file under
+    // the module root, mounted into Docker containers as ./cache:/cache.
     public static final Path DEFAULT_REPO_PATH =
-            Path.of("src", "main", "resources", "cache", "dependency-classification-cache.json");
-    public static final String DEFAULT_CLASSPATH_RESOURCE =
-            "/cache/dependency-classification-cache.json";
+            Path.of("cache", "dependency-classification-cache.json");
 
     private final ObjectMapper mapper = new ObjectMapper()
             .enable(SerializationFeature.INDENT_OUTPUT);
@@ -88,8 +88,8 @@ public class JsonFileCache implements ClassificationCache {
         if (Files.exists(DEFAULT_REPO_PATH)) {
             return Files.newInputStream(DEFAULT_REPO_PATH);
         }
-        // Classpath fallback for packaged JAR / Docker
-        return JsonFileCache.class.getResourceAsStream(DEFAULT_CLASSPATH_RESOURCE);
+        // No cache file yet — start with an empty cache; flush() will create the file.
+        return null;
     }
 
     @Override

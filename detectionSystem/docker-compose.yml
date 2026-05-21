@@ -1,0 +1,26 @@
+x-detector: &detector
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: thesis/detection-system:latest
+  volumes:
+    - ./dataset:/data:ro
+    - ./results:/results
+    # Mount cache at /app/cache so the code's default relative path
+    # (cache/dependency-classification-cache.json from WORKDIR /app)
+    # resolves to the same host file in both local and Docker runs.
+    - ./cache:/app/cache
+
+services:
+
+  static-detector:
+    <<: *detector
+    entrypoint: ["java", "-cp", "/app/app.jar", "staticDetection.Main"]
+
+  dynamic-detector:
+    <<: *detector
+    entrypoint: ["java", "-cp", "/app/app.jar", "dynamicDetection.DetectorLauncher"]
+
+  evaluation:
+    <<: *detector
+    entrypoint: ["java", "-cp", "/app/app.jar", "evaluation.EvaluationMain"]

@@ -39,6 +39,9 @@
     "androidx.swiperefreshlayout:swiperefreshlayout" : {
       "1.1.0" : "PINNED"
     },
+    "commons-codec:commons-codec" : {
+      "1.22.0" : "PINNED"
+    },
     "com.github.kizitonwose.colorpreference:support" : {
       "1.0.6" : "PINNED"
     },
