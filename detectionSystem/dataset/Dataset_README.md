@@ -2,7 +2,7 @@
 
 This folder holds the **test projects** that the static and dynamic detectors (hybrid and light) analyze.
 For the full build/run instructions of the surrounding system see
-[`../README.md`](../README.md). This file documents only the dataset
+[`README.md`](../../README.md). This file documents only the dataset
 conventions, how to add projects and the ground-truth format used by the automatic evaluation.
 
 ## How to extend the dataset

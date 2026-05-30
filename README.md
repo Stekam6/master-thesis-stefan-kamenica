@@ -8,7 +8,7 @@ The detectionSystem/ module is the implementation of the detection system, it bu
 | Dynamic detector | `dynamicDetection.DetectorLauncher` (with `--mode=full` or `--mode=light`) | Checks the declared dependencies against the SBOM produced by Syft in a real CI/CD pipeline run. Two approaches: `full` (Hybrid, also consults the parsers of static detector) and `light` (text-only, no static fallback).                                                    |
 | Evaluation | `evaluation.EvaluationMain` | Calls only the Evaluation process. Compares detector output against per-project `ground-truth.csv` files and reports `TP / FP / TN / FN / UNKNOWN`, plus precision, recall, F1, accuracy and coverage. Runs also automatically after each detector, but can be run on its own. |
 
-## How to Run (Docker)
+## How to Run (Docker - recommended)
 
 ### Prerequisites
 
@@ -28,8 +28,7 @@ This builds a single image `thesis/detection-system:latest`. Future runs re-use 
 
 Every service is invoked with `docker compose run <service> [args]`. The
 arguments after the service name are forwarded as CLI arguments to the
-corresponding Java main. `--rm` can be used to dispose the container after the run, but the
-mounted host folders (`dataset/`, `results/`, `cache/`) persist.
+corresponding Java main.
 `--verbose` can be used to print more details to the detection summary output.
 
 ```powershell
@@ -71,6 +70,64 @@ After a run, the bind-mounted host folders contain the following artefacts:
 The classification cache shared by all static-detector runs lives in
 `cache/dependency-classification-cache.json` and is read & written depending
 on `--cache-mode` (see Options below).
+
+---
+
+## How to Run (Local / Maven, Windows PowerShell - not recommended)
+
+### Prerequisites
+
+- Java 21 installed and on `PATH`.
+- Maven installed (or use the `mvnw` wrapper).
+- Working directory: `detectionSystem/`.
+
+### Step 1 – Build (Fat-JAR)
+
+```powershell
+cd detectionSystem
+mvn package -DskipTests
+```
+
+This produces `target\detectionSystem-1.0-SNAPSHOT-all.jar` (Shade-JAR with all dependencies).
+
+### Step 2 – Run the Static Detector
+
+```powershell
+# Default (cache lookup only)
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main `
+  --cache-mode=lookup
+
+# With verbose output and cache recording
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main `
+  --cache-mode=record --verbose
+```
+
+### Step 3 – Run the Dynamic Detector
+
+```powershell
+# Hybrid (full) – default
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher `
+  --mode=full
+
+# Light
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher `
+  --mode=light --verbose
+```
+
+### Step 4 – Run Evaluation standalone
+
+```powershell
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain static
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain full
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain light
+```
+
+### Notes for local runs
+
+- **Dataset path**: The detectors look for `dataset/` relative to the working directory. Starting from `detectionSystem/` is correct.
+- **Results path**: Outputs are written to `results/` relative to the working directory.
+- **Cache**: `cache\dependency-classification-cache.json` is read/written relative to the working directory.
+
 
 ---
 
