@@ -1,24 +1,26 @@
 ### **Project ID:1**
 
-https://gitlab.com/pdftk-java/pdftk
-Changes applied to the pipeline:
-* Replaced the container image `openjdk:11` with `eclipse-temurin:11` in the `php-pdftk` and `test` jobs because the original image was no longer available.
-* Removed `only: tags` from the `.gradle-job` definition so that the `gradle` and `gradle-7.3` jobs are executed in every pipeline run.
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/pdftk-java
 
-After these modifications, all jobs (`php-pdftk`, `spotless`, `test`, `gradle`, `gradle-7.3`) ran successfully.
+<b>Changes applied to the pipeline: </b>
+* Replaced the container image `openjdk:11` with `eclipse-temurin:11` in the `.ant-job` job because the original image was no longer available.
+* Removed `only: tags` from the `.gradle-job` definition so that the `gradle` and `gradle-7.3` jobs are executed in every pipeline run.
+* Added `- /root/.gradle/caches/`  and `- /root/.gradle/wrapper/` to artifacts in the gradle job.
+* Created a new job `generating-sbom` which creates the sbom-output.json file.
 
 These jobs build the project using Gradle and execute the commands:
-Installs dependencies defined in `build.gradle` and perform the main build process of the project.
+Installs dependencies defined in `build.gradle` and `pom.xml` and perform the main build process of the project.
 
-The jobs `php-pdftk` and `test` build the project using Apache Ant and Ivy (`build.xml`, `ivy.xml`).
-Since the focus is on Gradle dependency installations, these jobs were not considered in the dependency installation analysis.
-The remaining jobs (`nativeimage`, `release`) are used for packaging and deployment.
+_Relevant jobs: gradle_
 
-_Relevant jobs: gradle, gradle-7.3_
 ### **Project ID:3**
 
-https://gitlab.com/fmd-foss/fmd-server
-Turned on instance runners for this project to get the pipeline going.
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/fmd-server
+
+<b>Changes applied to the pipeline: </b>
+* Added `-web/node_modules/` and `web/pnpm-lock.yaml` to the artifacts of the web:build job.
+* Commented out `sonarcloud-check` and `docker-rebuild` jobs, as they are not relevant for this thesis and cause the pipeline to fail.
+
 The only job that installs dependencies relevant for the dependency detector is web:build, which installs Node.js dependencies using pnpm install in the web subproject.
 The `web:build` job installs Node.js dependencies using:
 pnpm install --frozen-lockfile
@@ -28,54 +30,56 @@ installs:
 
 _Relevant job: web:build_
 ### **Project ID:4**
-https://gitlab.com/Isleward/isleward
-Turned on instance runners for this project to get the pipeline going.
-The repository contains multiple `package.json` files. However, the CI pipeline only installs dependencies in the following directories:
-- `src/client`
-- `src/server`
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/isleward
 
-This is done through the commands: npm install
+<b>Changes applied to the pipeline: </b>
+* Deleted `only` tags from lint-client and lint-server jobs.
+* Added artifact paths: src/client/node_modules/ and src/client/package.lock.json to the `lint-client` and `lint-server jobs`.
+* Commented out `audit` job, as it is not relevant for this thesis and causes the pipeline to fail.
+* Added generating-sbom job. (Specification: needed `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true` to target and retrieve all devdependencies used)
 
-Other `package.json` files (e.g., in `src/rust-modules` and the project root) are not used in the CI pipeline and therefore were not considered for dependency installation analysis.
+The repository contains multiple `package.json` files installed in the `lint-client` and `lint-server` jobs.
 
 _relevant jobs: lint-client, lint-server_
 ### **Project ID:5**
-https://gitlab.com/eneiluj/phonetrack-android
-* Deleted "only: refs:" from .yml file to get all jobs running in one branch
-* changed image: openjdk:17-jdk-buster to eclipse-temurin:17
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/phonetrack-android
 
-Successful jobs:
-- lintDebug
-- assembleDevDebug
-- debugTests
+<b>Changes applied to the pipeline: </b>
+* Commented out 'only: refs:' from the .yml file to get all jobs running in one branch
+* Changed image: openjdk:17-jdk-buster to eclipse-temurin:17
+* Commented out `assembleNormalRelease` and `assemblePlayRelease` jobs due to missing signing credentials
+* Added build artifacts paths: -app/build/ and -.gradle-cache/ to `assembleDevDebug` job to allow for dependency analysis
+* Added cp -r ~/.gradle .gradle-cache to `assembleDevDebug` job script
+* Added generating-sbom job
 
-These jobs execute Gradle tasks which resolve and download project dependencies defined in the Gradle build files.
-- 'fmd-server/.gitlab-ci.yml'
+Only the assembleDevDebug artifacts are needed for the SBOM job, because assembleDevDebug already resolves and produces the full build output (APK, app/build/, Gradle cache) that Syft scans, 
+while lintDebug and debugTests rely on the same declared dependencies and contribute no additional components that Syft could detect.
 
 Two additional jobs (`assembleNormalRelease`, `assemblePlayRelease`) failed due to missing signing credentials required for release builds. 
 These jobs do not introduce additional dependency installation and were therefore not considered relevant for dependency installation analysis.
+Therefore, they are commented out.
 
-_relevant jobs: lintDebug, assembleDevDebug, debugTests_
+_relevant jobs: assembleDevDebug_
 ### **Project ID:6**
-https://gitlab.com/eternaltwin/eternaltwin
-Pipeline runs successfully without any changes.
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/eternaltwin
 
-Relevant dependency files
-The CI pipeline installs JavaScript dependencies using Yarn workspaces.
+<b>Changes applied to the pipeline: </b>
+* Added artifact paths to `build` job:
+    - .yarn/cache/
+    - .yarn/install-state.gz  
+    - .yarnrc.yml
+    - yarn.lock 
+    - .pnp.cjs
+* Commented out all jobs except build due to performance reasons, as the other jobs are not relevant for this thesis, the explanation is below.
+* Added generating-sbom job
 
-The root package.json defines the workspaces:
-The CodeQL job performs static security analysis of the codebase. It does not install dependencies beyond what is required for analysis and does not influence the build process or dependency resolution.
-The release workflow performs packaging and signing of the final executable using `dotnet publish`. It also requires external credentials (e.g., signing tokens) that are not available in forks.
-Additionally, the release job does not affect dependency installation because all dependencies are already restored during the build step.
-- packages/*
-- sdk/node/*
 
-Relevant package.json locations:
-* /package.json
-* /packages/*/package.json
-* /sdk/node/*/package.json
+Relevant dependency files:
+Only the build job is required because it is the single job that runs yarn install --immutable and exposes the resulting Node/Yarn-PnP state (yarn.lock, .pnp.cjs, .yarn/cache/, .yarnrc.yml) as artifacts, 
+which covers all package.json workspaces in the repository. The only build-file type relevant to this project given the detector's supported BuildFileType set. 
+All other jobs either install the same Node dependencies (lint, test-rust, test-node) or belong to unsupported ecosystems (Rust, Ruby, PHP, Kotlin/KTS) and therefore contribute nothing additional that the detector could analyze.
 
-_relevant jobs: lint, test-rust, test-node, build_
+_relevant jobs: build_
 ### **Project ID:7**
 https://github.com/seerge/g-helper
 Build succeeds without any changes

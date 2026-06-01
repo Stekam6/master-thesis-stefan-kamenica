@@ -47,7 +47,7 @@ public class Main {
         System.out.println("Files loaded from " + folderPath);
 
         // Output location: ENV RESULTS_DIR overrides default "." (current working dir).
-        Path resultsDir = Path.of(System.getenv().getOrDefault("RESULTS_DIR", "."));
+        Path resultsDir = Path.of(System.getenv().getOrDefault("RESULTS_DIR", "results"));
         java.nio.file.Files.createDirectories(resultsDir);
 
         List<BuildFileParser> parsers = List.of(

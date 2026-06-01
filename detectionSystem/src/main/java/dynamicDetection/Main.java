@@ -25,7 +25,7 @@ public class Main {
         System.out.println("Scanning at: " + rootPath.toAbsolutePath());
 
         // Output location: ENV RESULTS_DIR overrides default "." (current working dir).
-        Path resultsDir = Path.of(System.getenv().getOrDefault("RESULTS_DIR", "."));
+        Path resultsDir = Path.of(System.getenv().getOrDefault("RESULTS_DIR", "results"));
 
         try {
             DynamicDetectionRunner runner = new DynamicDetectionRunner();

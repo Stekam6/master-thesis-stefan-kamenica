@@ -31,7 +31,7 @@ public final class EvaluationMain {
             Paths.get(System.getenv().getOrDefault("DATASET_DIR", "dataset"));
 
     private static final Path RESULTS_DIR =
-            Paths.get(System.getenv().getOrDefault("RESULTS_DIR", "."));
+            Paths.get(System.getenv().getOrDefault("RESULTS_DIR", "results"));
 
     private EvaluationMain() {
         // utility class
