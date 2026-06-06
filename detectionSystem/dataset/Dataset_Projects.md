@@ -81,77 +81,83 @@ All other jobs either install the same Node dependencies (lint, test-rust, test-
 
 _relevant jobs: build_
 ### **Project ID:7**
-https://github.com/seerge/g-helper
-Build succeeds without any changes
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/g-helper
 
-The build workflow compiles the .NET solution located at:
-app/GHelper.sln
-This solution contains the main project:
-app/GHelper.csproj
+<b>Changes applied to the pipeline: </b>
+* Renamed the relevant workflow file to `g-helper-release.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+and the `Run workflow` button triggers the real pipeline in the project branch.
+* Changed "on release" to "on push" [main]
+* Commented out unnecessary jobs, as they are not relevant for this thesis
+* Changed PublishSingleFile to false in the `publish` job, otherwise all dependencies are bundled into a single executable making them insvisible to Syft.
+* Tweaked the upload job to `Upload publish output` to upload complied application output (including all built dependencies) as an artifact.
+* Added `generating-sbom` job
 
-_relevant job: build_
+
+_relevant workflow file: g-helper-release.yml_
 ### **Project ID:8**
-https://github.com/Cysharp/UniTask
-build-debug job runs without changes.
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/UniTask
 
-The relevant workflow for dependency installation is: .github/workflows/Build-Debug.yml
-
-The workflow defines two jobs:
-- build-dotnet
-- build-unity
-  The job build-unity is skipped in the executed pipeline because it requires Unity license secrets (UNITY_EMAIL, UNITY_PASSWORD, UNITY_SERIAL). 
-  Therefore it does not execute in the CI run and is not relevant.
-
+<b>Changes applied to the pipeline: </b>
+* Renamed the workflow file to `UniTask-Build-Debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+and the `Run workflow` button triggers the real pipeline in the project branch.
+* Added workflow_dispatch to trigger the pipeline manually, changed on: push: to the according branch
+* Added a step `Stage Nuget Cache for Sbom scan` in the build-dotnet job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
+* Added `Upload publish output` job
+* Commented out the test step in the `dotnet` job and the whole `build-unity` job, as it throws errors and is not relevant for this thesis
+* Added `generating-sbom` job
   
-_relevant job: build-debug_
+_relevant workflow file: unitask-build-debug.yaml_
 ### **Project ID:9**
-https://github.com/LuckyPennySoftware/AutoMapper
-The project was successfully built.
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/AutoMapper
 
-The relevant job is the `build` job in the CI workflow.
-This job executes the script:
-./Build.ps1
+<b>Changes applied to the pipeline: </b>
+* Renamed the workflow file to `AutoMapper-ci.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+  and the `Run workflow` button triggers the real pipeline in the project branch.
+* Added a step `Stage Nuget Cache for Sbom scan` in the build job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
+* Added `Upload publish output` job
+* Commented out `Report Test Results` and `build-windows` jobs, as they are not relevant for this thesis and caused the pipeline to fail.
+* Added `generating-sbom` job
 
-Inside this script the command `dotnet restore` is executed automatically, which installs all NuGet dependencies for the .NET projects.
-The `build-windows` job fails during the Azure authentication step (`azure/login@v2`).  
-
-_relevant job: build_
+_relevant workflow file: AutoMapper-ci.yml_
 ### **Project ID:11**
-https://github.com/binary-husky/gpt_academic
-Succesfully ran without any changes
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/gpt-academic
+
+<b>Changes applied to the pipeline: </b>
 
 relevant workflow file: .github/workflows/conda-pack-windows.yml
+* Renamed the workflow file to `gpt-academic-Create Conda Environment Package` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+  and the `Run workflow` button triggers the real pipeline in the project branch.
+* Changed conda pack command in `Pack conda environment` to conda-pack, as conda pack threw an error
+* Commented out Remove-Item and Copy-Item from `create workspace zip`
+* Added `generating-sbom` job
 
-Only this workflow installs dependencies using:
-pip install -r requirements.txt
-
-/gpt_academic-master/docs/requirements.txt - exists in the repository but is never referenced in the CI workflow.
-
-_relevant job: build_
+_relevant workflow file: gpt-academic-conda-pack-windows.yml_
 ### **Project ID:12**
-https://github.com/xuxueli/xxl-job
-Pipeline was successful without any changes
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/xxl-job
 
-relevant workflow file: .github/workflows/java-ci.yml
+<b>Changes applied to the pipeline: </b>
 
-The workflow installs dependencies using Maven:
-mvn -B package --file pom.xml
+* Renamed the workflow file to `xxl-job-maven.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+  and the `Run workflow` button triggers the real pipeline in the project branch.
+* Added workflow dispatch step to trigger the pipeline manually.
+* Tweaked `Build with Maven` job to perform a full dependency resolution and local installation while skipping tests and GPG signign. This ensures that all project dependencies are downloaded. and available for SBOM generation.
+* Added `collect deps into one folder` jobs which consolidates all resolved dependencies into a single directory.
+* Added `upload dependencies artifacts` job
+* Added `generating-sbom` job
 
-The build starts with the root pom.xml and uses a Maven multi-module build.
-Therefore multiple pom.xml files are used during the CI pipeline.
-
-_relevant job: build_
+_relevant workflow file: xxl-job-maven.yml_
 ### **Project ID:13**
-https://github.com/public-apis/public-apis/fork
-To ensure the CI pipeline runs successfully, three validation steps were commented out after the dependency installation step:
-- `Validate Markdown format`
-- `Checking if push changes are duplicated`
-- `Validate pull request changes`
-These steps only execute repository-specific validation scripts (`scripts/validate/*.py` and `scripts/github_pull_request.sh`) that check the formatting and structure of `README.md`. 
-They do not influence dependency resolution or installation.
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/public-apis
 
-The dependency installation step:
-python -m pip install -r scripts/requirements.txt
-remains unchanged and executes as originally defined in the workflow.
+<b>Changes applied to the pipeline: </b>
 
-_relevant jobs: Test of push & pull, Test of validate package_
+* Renamed the workflow file to `public-apis-Tests of push & pull` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+  and the `Run workflow` button triggers the real pipeline in the project branch.
+* Modified `Install dependencies` job to install the Python dependencies into a local virtual environment (venv) instead of the runner´s global Pyhton environment. By doing so, all installed packages are stored in inside the project directory and can be reliably included in the sbom-output file.
+* Commented out unnecessary steps, as they are not relevant for this thesis and cause the pipeline to fail.
+* Added upload artifact step to upload the sbom-output.json file.
+* Added workflow dispatch step to trigger the pipeline manually.
+* Added `generating-sbom` job
+
+
+_relevant workflow file: public-apis-test_of_validate_package.yml_
