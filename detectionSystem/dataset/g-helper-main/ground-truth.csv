@@ -1,0 +1,8 @@
+projectFolder;sourceFile;dependency;Version;Classification
+app;GHelper.csproj;FftSharp;2.2.0;PINNED
+app;GHelper.csproj;HidSharpCore;1.3.0;PINNED
+app;GHelper.csproj;NAudio;2.2.1;PINNED
+app;GHelper.csproj;NvAPIWrapper.Net;0.8.1.101;PINNED
+app;GHelper.csproj;System.Management;9.0.9;PINNED
+app;GHelper.csproj;TaskScheduler;2.12.2;PINNED
+app;GHelper.csproj;WinForms.DataVisualization;1.10.0;PINNED
