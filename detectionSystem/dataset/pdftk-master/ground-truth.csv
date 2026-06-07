@@ -1,0 +1,7 @@
+﻿projectFolder;sourceFile;dependency;version;classification
+pdftk-master;build.gradle;org.apache.commons:commons-lang3;3.12.0;pinned
+pdftk-master;build.gradle;org.bouncycastle:bcprov-jdk18on;1.71;pinned
+pdftk-master;pom.xml;org.bouncycastle:bcprov-jdk18on;1.72;pinned
+pdftk-master;pom.xml;org.apache.commons:commons-lang3;3.12.0;pinned
+pdftk-master;pom.xml;junit:junit;4.12;pinned
+pdftk-master;pom.xml;com.github.stefanbirkner:system-rules;1.19.0;pinned

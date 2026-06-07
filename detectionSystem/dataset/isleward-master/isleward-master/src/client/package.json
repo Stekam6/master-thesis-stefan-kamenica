@@ -1,0 +1,55 @@
+{
+    "name": "@bigbadwaffle/coreward-client",
+    "version": "0.25.0",
+    "description": "The Coreward Client is an open-source, web-based MMO client designed to connect players to a Coreward server.",
+    "keywords": [
+        "coreward",
+        "isleward",
+        "bigbadwaffle"
+    ],
+    "homepage": "https://play.isleward.com/",
+    "repository": "https://gitlab.com/Isleward/isleward.git",
+    "scripts": {
+        "start": "vite --port 4000",
+        "build": "vite build",
+        "lint": "npx eslint .",
+        "lint-fix": "npx eslint . --fix"
+    },
+    "dependencies": {
+        "@bigbadwaffle/particle-emitter": "^0.0.4",
+        "@intenda/opus-ui": "2.6.9",
+        "@pixi/utils": "^7.4.3",
+        "howler": "^2.2.4",
+        "jquery": "^3.7.1",
+        "on-screen-keyboard-detector": "^2.3.0",
+        "pixi-filters": "^6.1.2",
+        "pixi.js": "^8.9.1",
+        "react": "^19.1.0",
+        "react-dom": "^19.1.0",
+        "socket.io-client": "^4.8.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.24.0",
+        "@types/react": "^19.1.0",
+        "@types/react-dom": "^19.1.0",
+        "@vitejs/plugin-react": "^4.3.4",
+        "babel-eslint": "^10.1.0",
+        "concurrently": "^9.1.2",
+        "eslint": "^9.24.0",
+        "eslint-plugin-prettier": "5.2.6",
+        "eslint-plugin-react": "^7.37.5",
+        "fast-glob": "^3.3.3",
+        "globals": "^16.0.0",
+        "nodemon": "^3.1.9",
+        "vite": "6.2.5"
+    },
+    "nodemonConfig": {
+        "ignore": [],
+        "watch": [
+            "app"
+        ],
+        "ext": "js,json,md",
+        "ignoreRoot": [],
+        "delay": 100
+    }
+}

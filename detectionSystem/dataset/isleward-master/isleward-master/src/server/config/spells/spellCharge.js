@@ -1,0 +1,137 @@
+module.exports = {
+	type: 'charge',
+
+	cdMax: 20,
+	manaCost: 10,
+	range: 9,
+
+	damage: 1,
+	speed: 70,
+	isAttack: true,
+
+	stunDuration: 15,
+	needLos: true,
+
+	cast: function (action) {
+		let obj = this.obj;
+		let target = action.target;
+
+		let x = obj.x;
+		let y = obj.y;
+
+		let dx = target.x - x;
+		let dy = target.y - y;
+
+		const targetPos = target.getClosestNonBlockingPositionFrom(obj);
+
+		let distance = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
+		let ttl = distance * this.speed;
+
+		let targetEffect = target.effects.addEffect({
+			type: 'stunned'
+		});
+
+		let selfEffect = this.obj.effects.addEffect({
+			type: 'stunned',
+			silent: true,
+			force: true
+		});
+
+		const moveAnimationEffect = {
+			type: 'moveAnimation',
+			idTarget: target.id,
+			targetX: targetPos.x,
+			targetY: targetPos.y,
+			ttl: ttl
+		};
+		this.obj.fireEvent('beforeAddSpellEffect', this, moveAnimationEffect);
+
+		this.sendAnimation({
+			id: this.obj.id,
+			components: [moveAnimationEffect]
+		});
+
+		if (this.animation) {
+			this.obj.instance.syncer.queue('onGetObject', {
+				id: this.obj.id,
+				components: [{
+					type: 'animation',
+					template: this.animation
+				}]
+			}, -1);
+		}
+
+		this.queueCallback(
+			this.reachDestination.bind(this, target, targetPos, targetEffect, selfEffect),
+			ttl - 50
+		);
+
+		//To be called when the object is destroyed
+		this.obj.spellbook.registerDestroyCallback(this.destroyEffectOnTarget.bind(this, target, targetEffect));
+
+		return true;
+	},
+
+	reachDestination: function (target, targetPos, targetEffect, selfEffect) {
+		if (this.obj.destroyed)
+			return;
+
+		let obj = this.obj;
+
+		const moveEvent = {
+			oldPos: {
+				x: obj.x,
+				y: obj.y
+			},
+			newPos: targetPos,
+			source: this.obj,
+			target: this.obj,
+			spellName: 'charge',
+			spell: this
+		};
+
+		obj.instance.physics.removeObject(obj, obj.x, obj.y);
+
+		obj.x = targetPos.x;
+		obj.y = targetPos.y;
+
+		let syncer = obj.syncer;
+		syncer.o.x = targetPos.x;
+		syncer.o.y = targetPos.y;
+
+		obj.instance.physics.addObject(obj, obj.x, obj.y);
+
+		obj.effects.removeEffect(selfEffect.id);
+
+		this.obj.aggro.move();
+
+		if (targetEffect)
+			targetEffect.ttl = this.stunDuration;
+
+		let damage = this.getDamage(target);
+		target.stats.takeDamage({
+			damage,
+			threatMult: this.threatMult,
+			source: this.obj,
+			target,
+			spellName: 'charge',
+			noEvents: this.noEvents
+		});
+
+		this.obj.fireEvent('afterPositionChange', moveEvent);
+
+		if (this.castOnEnd)
+			this.obj.spellbook.spells[this.castOnEnd].cast();
+	},
+
+	destroyEffectOnTarget: function (target, targetEffect) {
+		if (targetEffect)
+			target.effects.removeEffect(targetEffect.id);
+	},
+
+	isTileValid: function (physics, fromX, fromY, toX, toY) {
+		if (physics.isTileBlocking(toX, toY))
+			return false;
+		return physics.hasLos(fromX, fromY, toX, toY);
+	}
+};

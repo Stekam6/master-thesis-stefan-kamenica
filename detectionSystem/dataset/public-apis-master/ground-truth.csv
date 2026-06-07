@@ -1,0 +1,6 @@
+projectFolder;sourceFile;dependency;Version;Classification
+scripts;requirements.txt;certifi;2021.10.8;PINNED
+scripts;requirements.txt;charset-normalizer;2.0.10;PINNED
+scripts;requirements.txt;idna;3.3;PINNED
+scripts;requirements.txt;requests;2.27.1;PINNED
+scripts;requirements.txt;urllib3;1.26.8;PINNED

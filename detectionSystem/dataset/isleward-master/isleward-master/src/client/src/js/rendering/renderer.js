@@ -1,0 +1,979 @@
+import resources from '../resources';
+import events from '../system/events';
+import physics from '../misc/physics';
+import effects from './effects';
+import tileOpacity from './tileOpacity';
+import particles from './particles';
+import { OutlineFilter } from 'pixi-filters';
+import spritePool from './spritePool';
+import buildHiddenContainers, { updateHiddenContainers } from './helpers/buildHiddenContainers';
+import renderMap, { buildParticle } from './helpers/renderMap';
+import globals from '../system/globals';
+import renderLoginBackground from './helpers/renderLoginBackground';
+import resetRenderer from './helpers/resetRenderer';
+import waterManager from './waterManager';
+
+import * as pixi from 'pixi.js';
+import { Application, Container, ParticleContainer, Sprite, Text as PixiText, Graphics, Texture, RenderTexture } from 'pixi.js';
+import 'pixi.js/advanced-blend-modes';
+
+const mRandom = Math.random.bind(Math);
+
+const particleLayers = ['particlesUnder', 'particles'];
+const particleEngines = {};
+
+const renderer = {
+	//We store this here so that mods can use it
+	pixi,
+
+	stage: null,
+	layers: {
+		tileSprites: null,
+		hiders: null,
+		particlesUnder: null,
+		objects: null,
+		mobs: null,
+		characters: null,
+		attacks: null,
+		effects: null,
+		particles: null,
+		lightPatches: null,
+		lightBeams: null
+	},
+
+	interiorMask: null,
+
+	titleScreen: false,
+
+	width: 0,
+	height: 0,
+
+	showTilesW: 0,
+	showTilesH: 0,
+
+	mapRendered: false,
+
+	pos: {
+		x: 0,
+		y: 0
+	},
+	moveTo: null,
+	moveSpeed: 0,
+	moveSpeedMax: 1.50,
+	moveSpeedInc: 0.5,
+
+	lastUpdatePos: {
+		x: 0,
+		y: 0
+	},
+
+	zoneId: null,
+
+	textures: {},
+	textureCache: {},
+
+	sprites: [],
+
+	lastTick: null,
+
+	hiddenRooms: null,
+
+	hiddenContainers: [],
+
+	staticCamera: false,
+
+	app: null,
+
+	async init () {
+		this.app = new Application();
+
+		await this.app.init({
+			background: '#2d2136',
+			resizeTo: window,
+			useBackBuffer: true
+		});
+
+		document.querySelector('.canvas-container').appendChild(this.app.canvas);
+
+		events.on('onGetMap', this.onGetMap.bind(this));
+		events.on('onGetPlayer', () => {
+			renderMap(this);
+			buildHiddenContainers(this);
+		});
+
+		events.on('onToggleFullscreen', this.toggleScreen.bind(this));
+		events.on('onMoveSpeedChange', this.adaptCameraMoveSpeed.bind(this));
+		events.on('resetRenderer', resetRenderer.bind(this));
+
+		this.width = $('body').width();
+		this.height = $('body').height();
+
+		this.showTilesW = Math.ceil((this.width / scale) / 2) + 3;
+		this.showTilesH = Math.ceil((this.height / scale) / 2) + 3;
+
+		window.addEventListener('resize', this.onResize.bind(this));
+
+		let layers = this.layers;
+		Object.keys(layers).forEach(l => {
+			if (l === 'tileSprites') {
+				layers[l] = new ParticleContainer({
+					dynamicProperties: {
+						position: false
+					}
+				});
+				layers[l].layer = 'tiles';
+			} else {
+				layers[l] = new Container();
+				layers[l].layer = l;
+			}
+		});
+
+		this.app.stage.addChild(...Object.values(layers));
+
+		this.interiorMask = new Graphics();
+		renderer.app.stage.addChild(this.interiorMask);
+
+		const textureList = globals.clientConfig.textureList;
+		const sprites = resources.sprites;
+
+		textureList.forEach(t => {
+			const tex = Texture.from(sprites[t]);
+			tex.source.scaleMode = 'nearest';
+
+			this.textures[t] = tex;
+		});
+
+		particleLayers.forEach(p => {
+			const engine = $.extend({}, particles);
+			engine.init({
+				r: this,
+				renderer: this.app.renderer,
+				stage: this.layers[p]
+			});
+
+			particleEngines[p] = engine;
+		});
+
+		this.buildSpritesTexture();
+
+		// Initialize water manager
+		waterManager.init(this);
+
+		this.app.ticker.add(() => {
+			particleLayers.forEach(p => particleEngines[p].update());
+			this.updateCamera();
+		});
+	},
+
+	buildSpritesTexture () {
+		const { clientConfig: { atlasTextureDimensions, atlasTextures: atlasTexturesPreFilter } } = globals;
+		const atlasTextures = atlasTexturesPreFilter.filter((f, i) => atlasTexturesPreFilter.indexOf(f) === i);
+
+		let container = new Container();
+
+		// New Packing Algorithm: Smallest First, Vertical Packing with 1024px Height Limit
+		// Sort textures by total area (smallest first) for better space utilization
+		let sortedTextures = atlasTextures.slice().sort((a, b) => {
+			let areaA = this.textures[a].width * this.textures[a].height;
+			let areaB = this.textures[b].width * this.textures[b].height;
+			return areaA - areaB;
+		});
+
+		const MAX_HEIGHT = 1024;
+		// Track each column: { x, width, currentHeight }
+		let columns = [];
+		let currentColumnIndex = 0;
+
+		// Initialize first column
+		columns.push({
+			x: 0,
+			width: 0,
+			currentHeight: 0
+		});
+
+		// Place textures using vertical-first packing
+		sortedTextures.forEach(t => {
+			let texture = this.textures[t];
+			let textureWidth = texture.width;
+			let textureHeight = texture.height;
+
+			let currentColumn = columns[currentColumnIndex];
+
+			// Check if texture fits in current column without exceeding height limit
+			if (currentColumn.currentHeight + textureHeight <= MAX_HEIGHT) {
+				// Texture fits in current column
+				let tile = new Sprite(this.textures[t]);
+				tile.width = textureWidth;
+				tile.height = textureHeight;
+				tile.x = currentColumn.x;
+				tile.y = currentColumn.currentHeight;
+
+				// Store grid position information for lookup functions
+				atlasTextureDimensions[t] = {
+					w: textureWidth / 8,
+					h: textureHeight / 8,
+					gridX: currentColumn.x,
+					gridY: currentColumn.currentHeight
+				};
+
+				container.addChild(tile);
+
+				// Update column width (widest texture in column) and height
+				currentColumn.width = Math.max(currentColumn.width, textureWidth);
+				currentColumn.currentHeight += textureHeight;
+			} else {
+				// Texture doesn't fit in current column, move to next column
+				currentColumnIndex++;
+				
+				// Create new column if needed
+				if (!columns[currentColumnIndex]) {
+					columns.push({
+						x: columns[currentColumnIndex - 1].x + columns[currentColumnIndex - 1].width,
+						width: 0,
+						currentHeight: 0
+					});
+				}
+
+				currentColumn = columns[currentColumnIndex];
+
+				// Place texture at the beginning of the new column
+				let tile = new Sprite(this.textures[t]);
+				tile.width = textureWidth;
+				tile.height = textureHeight;
+				tile.x = currentColumn.x;
+				tile.y = currentColumn.currentHeight;
+
+				// Store grid position information for lookup functions
+				atlasTextureDimensions[t] = {
+					w: textureWidth / 8,
+					h: textureHeight / 8,
+					gridX: currentColumn.x,
+					gridY: currentColumn.currentHeight
+				};
+
+				container.addChild(tile);
+
+				// Update new column width and height
+				currentColumn.width = Math.max(currentColumn.width, textureWidth);
+				currentColumn.currentHeight += textureHeight;
+			}
+		});
+
+		// Calculate final atlas dimensions
+		let atlasWidth = 0;
+		let atlasHeight = 0;
+
+		columns.forEach(column => {
+			atlasWidth += column.width;
+			atlasHeight = Math.max(atlasHeight, column.currentHeight);
+		});
+
+		let renderTexture = RenderTexture.create({
+			width: atlasWidth,
+			height: atlasHeight
+		});
+		renderTexture.source.scaleMode = 'nearest';
+
+		this.app.renderer.render({
+			container,
+			target: renderTexture
+		});
+
+		this.textures.sprites = renderTexture;
+	},
+
+	toggleScreen () {
+		let isFullscreen = (window.innerHeight === screen.height);
+
+		if (isFullscreen) {
+			document.exitFullscreen();
+
+			return 'Windowed';
+		}
+
+		$('body')[0].requestFullscreen();
+
+		return 'Fullscreen';
+	},
+
+	buildTitleScreen () {
+		this.titleScreen = true;
+		this.staticCamera = false;
+
+		this.layers.tileSprites.removeParticles();
+
+		renderLoginBackground(this);
+	},
+
+	onResize () {
+		if (window.isMobile)
+			return;
+
+		this.width = $('body').width();
+		this.height = $('body').height();
+
+		this.showTilesW = Math.ceil((this.width / scale) / 2) + 3;
+		this.showTilesH = Math.ceil((this.height / scale) / 2) + 3;
+
+		if (window.player) {
+			this.setPosition({
+				centerOnObject: window.player,
+				instant: true
+			});
+		}
+
+		if (this.titleScreen) {
+			this.clean();
+			this.buildTitleScreen();
+		}
+
+		events.emit('onResize');
+	},
+
+	getTexture (baseTex, cell, size) {
+		size = size || 8;
+		let textureName = baseTex + '_' + cell;
+
+		let textureCache = this.textureCache;
+
+		let cached = textureCache[textureName];
+
+		if (!cached) {
+			const { clientConfig: { atlasTextureDimensions, atlasTextures } } = globals;
+
+			if (baseTex === 'sprites') {			
+				// Find which texture contains this cell
+				let currentOffset = 0;
+				let targetDimensions = null;
+
+				for (let i = 0; i < atlasTextures.length; i++) {
+					const subTextureName = atlasTextures[i];
+					const dimensions = atlasTextureDimensions[subTextureName];
+					const spriteCount = dimensions.w * dimensions.h;
+
+					if (currentOffset + spriteCount > cell) {
+						targetDimensions = dimensions;
+						break;
+					}
+
+					currentOffset += spriteCount;
+				}
+
+				// Calculate position within the target texture
+				const localCell = cell - currentOffset;
+				const localY = ~~(localCell / targetDimensions.w);
+				const localX = localCell - (localY * targetDimensions.w);
+
+				// Calculate absolute position in the atlas
+				const atlasX = targetDimensions.gridX + (localX * size);
+				const atlasY = targetDimensions.gridY + (localY * size);
+
+				cached = new Texture({
+					source: this.textures.sprites,
+					frame: {
+						x: atlasX,
+						y: atlasY,
+						width: size,
+						height: size
+					}
+				});
+			} else {
+				// Fallback to original behavior if texture not found
+				let y = ~~(cell / 8);
+				let x = cell - (y * 8);
+
+				cached = new Texture({
+					source: this.textures[baseTex],
+					frame: {
+						x: x * size,
+						y: y * size,
+						width: size,
+						height: size
+					}
+				});
+			}
+
+			textureCache[textureName] = cached;
+		}
+
+		return cached;
+	},
+
+	clean () {
+		this.layers.hiders.removeChildren();
+
+		this.hiddenContainers.length = 0;
+
+		this.layers.tileSprites.removeParticles(0, this.layers.tileSprites.particleChildren.length);
+		this.layers.tileSprites.update();
+
+		renderer.interiorMask.clear();
+
+		waterManager.clean();
+	},
+
+	buildTile (c, i, j) {
+		let alpha = tileOpacity.map(c);
+		let canFlip = tileOpacity.canFlip(c);
+
+		let tile = new Sprite(this.getTexture('sprites', c));
+
+		tile.alpha = alpha;
+		tile.position.x = i * scale;
+		tile.position.y = j * scale;
+		tile.width = scale;
+		tile.height = scale;
+
+		if (canFlip && mRandom() < 0.5) {
+			tile.position.x += scale;
+			tile.scale.x = -scaleMult;
+		}
+
+		return tile;
+	},
+
+	onGetMap (msg) {
+		const { zoneId, collisionMap, map, hiddenRooms, clientObjects, rendererConfig, waterDefinition } = msg;
+		const { staticCamera = false, cameraPosition } = rendererConfig;
+
+		this.map = map;
+
+		this.mapRendered = false;
+
+		this.titleScreen = false;
+		physics.init(collisionMap);
+
+		let w = this.w = map.length;
+		let h = this.h = map[0].length;
+
+		for (let i = 0; i < w; i++) {
+			let row = map[i];
+			for (let j = 0; j < h; j++) {
+				if (!row[j].split)
+					row[j] += '';
+
+				row[j] = row[j].split(',');
+			}
+		}
+
+		this.clean();
+		spritePool.clean();
+		waterManager.clean();
+
+		this.hiddenRooms = hiddenRooms;
+
+		this.sprites = _.get2dArray(w, h, 'array');
+
+		if (this.zoneId !== null) {
+			events.emit('onRezone', {
+				oldZoneId: this.zoneId,
+				newZoneId: zoneId
+			});
+		}
+
+		this.zoneId = zoneId;
+
+		clientObjects.forEach(c => {
+			c.zoneId = this.zoneId;
+			events.emit('onGetObject', c);
+		});
+
+		if (staticCamera) {
+			this.staticCamera = true;
+
+			this.setPosition({
+				pos: {
+					x: cameraPosition.x,
+					y: cameraPosition.y
+				},
+				instant: true,
+				staticPosition: true
+			});
+		} else
+			this.staticCamera = false;
+
+		if (waterDefinition.enabled) {
+			waterManager.onGetMap({
+				map: this.map,
+				collisionMap,
+				waterDefinition
+			});
+		}
+
+		//Normally, the mounts mod queues this event when unmounting.
+		// If we rezone, our effects are destroyed, so the event is queued,
+		// but flushForTarget clears the event right after and the event is never received.
+		// We emit it again here to make sure the speed is reset after entering the new zone.
+		events.emit('onMoveSpeedChange', 0);
+	},
+
+	updateHiddenContainers () {
+		updateHiddenContainers(this);
+	},
+
+	/*
+	pos: { x, y }
+		The x and y positions the camera should be centered on (not yet multiplied by scale)
+	instant: boolean
+		should the camera pan to the location or not
+	*/
+	setPosition ({
+		pos = {
+			x: 0,
+			y: 0
+		}, centerOnObject, instant, staticPosition
+	}) {
+		if (centerOnObject) {
+			pos.x = centerOnObject.x + ((centerOnObject.width ?? 1) / 2);
+			pos.y = centerOnObject.y + ((centerOnObject.height ?? 1) / 2);
+		}
+
+		let { x, y } = pos;
+
+		x = (x - (this.width / (scale * 2))) * scale;
+		y = (y - (this.height / (scale * 2))) * scale;
+
+		let player = window.player;
+		if (player) {
+			let px = player.x;
+			let py = player.y;
+
+			let hiddenRooms = this.hiddenRooms || [];
+			let hLen = hiddenRooms.length;
+			for (let i = 0; i < hLen; i++) {
+				let h = hiddenRooms[i];
+				if (!h.discoverable)
+					continue;
+				if (
+					px < h.x ||
+					px >= h.x + h.width ||
+					py < h.y ||
+					py >= h.y + h.height ||
+					!physics.isInPolygon(px, py, h.area)
+				)
+					continue;
+
+				h.discovered = true;
+			}
+		}
+
+		const staticCamera = window.staticCamera ?? this.staticCamera;
+		if (staticCamera && staticPosition === undefined) {
+			updateHiddenContainers(this);
+
+			return;
+		}
+
+		if (instant) {
+			this.moveTo = null;
+
+			this.pos = {
+				x,
+				y
+			};
+
+			this.app.stage.x = -~~x;
+			this.app.stage.y = -~~y;
+		} else {
+			this.moveTo = {
+				x,
+				y
+			};
+		}
+
+		// Call updateSprites to handle the hiders layer
+		updateHiddenContainers(this);
+	},
+
+	isVisible (x, y) {
+		let stage = this.app.stage;
+		let sx = -stage.x;
+		let sy = -stage.y;
+
+		let sw = this.width;
+		let sh = this.height;
+
+		return (!(x < sx || y < sy || x >= sx + sw || y >= sy + sh));
+	},
+
+	isHidden (x, y) {
+		let hiddenRooms = this.hiddenRooms;
+		let hLen = hiddenRooms.length;
+		if (!hLen)
+			return false;
+
+		const { player: { x: px, y: py } } = window;
+
+		let foundVisibleLayer = null;
+		let foundHiddenLayer = null;
+
+		const fnTileInArea = physics.isInArea.bind(physics, x, y);
+		const fnPlayerInArea = physics.isInArea.bind(physics, px, py);
+
+		hiddenRooms.forEach(h => {
+			const { discovered, layer, interior } = h;
+
+			const playerInHider = fnPlayerInArea(h);
+			const tileInHider = fnTileInArea(h);
+
+			if (playerInHider) {
+				if (interior && !tileInHider) {
+					foundHiddenLayer = layer;
+
+					return;
+				}
+			} else if (tileInHider && !discovered) {
+				foundHiddenLayer = layer;
+
+				return;
+			} else if (tileInHider && discovered) {
+				foundVisibleLayer = layer;
+
+				return;
+			}
+
+			if (!tileInHider)
+				return;
+
+			foundVisibleLayer = layer;
+		});
+
+		//We compare hider layers to cater for hiders inside hiders
+		return (
+			foundHiddenLayer > foundVisibleLayer ||
+			(
+				foundHiddenLayer === 0 &&
+				foundVisibleLayer === null
+			)
+		);
+	},
+
+	update () {
+		effects.render();
+	},
+
+	updateCamera () {
+		let time = +new Date();
+
+		if (this.moveTo) {
+			let deltaX = this.moveTo.x - this.pos.x;
+			let deltaY = this.moveTo.y - this.pos.y;
+
+			if (deltaX !== 0 || deltaY !== 0) {
+				let distance = Math.max(Math.abs(deltaX), Math.abs(deltaY));
+
+				let moveSpeedMax = this.moveSpeedMax;
+				if (this.moveSpeed < moveSpeedMax)
+					this.moveSpeed += this.moveSpeedInc;
+
+				let moveSpeed = this.moveSpeed;
+
+				if (moveSpeedMax < 1.6)
+					moveSpeed *= 1 + (distance / 200);
+
+				let elapsed = time - this.lastTick;
+				moveSpeed *= (elapsed / 15);
+
+				if (moveSpeed > distance)
+					moveSpeed = distance;
+
+				deltaX = (deltaX / distance) * moveSpeed;
+				deltaY = (deltaY / distance) * moveSpeed;
+
+				this.pos.x = this.pos.x + deltaX;
+				this.pos.y = this.pos.y + deltaY;
+			} else {
+				this.moveSpeed = 0;
+				this.moveTo = null;
+			}
+
+			const staticCamera = this.staticCamera || window.staticCamera;
+
+			let stage = this.app.stage;
+			if (staticCamera !== true) {
+				stage.x = -~~this.pos.x;
+				stage.y = -~~this.pos.y;
+			}
+
+			events.emit('onSceneMove');
+		}
+
+		this.lastTick = time;
+	},
+
+	buildContainer (obj) {
+		let container = new Container();
+		this.layers[obj.layerName || obj.sheetName].addChild(container);
+
+		return container;
+	},
+
+	buildRectangle (obj) {
+		let graphics = new Graphics()
+			.rect(0, 0, obj.w, obj.h);
+
+		graphics.fill({
+			color: obj.color,
+			alpha: obj.alpha ?? 1
+		});
+
+		if (obj.strokeColor) {
+			graphics.lineStyle({
+				width: scaleMult,
+				color: obj.strokeColor
+			});
+		}
+
+		(obj.parent || this.layers[obj.layerName || obj.sheetName]).addChild(graphics);
+
+		graphics.position.x = obj.x;
+		graphics.position.y = obj.y;
+
+		return graphics;
+	},
+
+	moveRectangle (obj) {
+		obj.sprite.position.x = obj.x;
+		obj.sprite.position.y = obj.y;
+		obj.sprite.width = obj.w;
+		obj.sprite.height = obj.h;
+	},
+
+	buildObject (obj) {
+		const { sheetName, parent: container, layerName, visible = true } = obj;
+
+		const sprite = new Sprite();
+
+		obj.sprite = sprite;
+
+		this.setSprite(obj);
+
+		sprite.visible = visible;
+
+		const spriteContainer = container || this.layers[layerName || sheetName] || this.layers.objects;
+		spriteContainer.addChild(sprite);
+
+		obj.w = sprite.width;
+		obj.h = sprite.height;
+
+		return sprite;
+	},
+
+	addFilter (sprite, config) {
+		let filter;
+
+		if (config.type === 'outline')
+			filter = new OutlineFilter(config);
+		else
+			filter = new OutlineFilter(config);
+
+		if (!sprite.filters)
+			sprite.filters = [filter];
+		else
+			sprite.filters.push(filter);
+
+		return filter;
+	},
+
+	removeFilter (sprite, filterToRemove) {
+		if (!filterToRemove) {
+			sprite.filters = [];
+
+			return;
+		}
+
+		const newFilters = (sprite.filters || []).filter(f => f !== filterToRemove);
+		sprite.filters = newFilters.length ? newFilters : null;
+	},
+
+	buildText (obj) {
+		const { text, visible, x, y, parent: spriteParent, layerName } = obj;
+		const { fontSize = 14, color = 0xF2F5F5 } = obj;
+
+		const textSprite = new PixiText({
+			text,
+			style: {
+				fontFamily: 'bitty',
+				fontSize,
+				fill: color,
+				stroke: {
+					color: '#2d2136',
+					width: 4
+				}
+			}
+		});
+
+		if (visible === false)
+			textSprite.visible = false;
+
+		textSprite.x = x - (textSprite.width / 2);
+		textSprite.y = y;
+
+		const parentSprite = spriteParent ?? this.layers[layerName];
+		parentSprite.addChild(textSprite);
+
+		return textSprite;
+	},
+
+	buildEmitter (config) {
+		const { layerName = 'particles' } = config;
+		const particleEngine = particleEngines[layerName];
+
+		return particleEngine.buildEmitter(config);
+	},
+
+	destroyEmitter (emitter) {
+		const particleEngine = emitter.particleEngine;
+
+		particleEngine.destroyEmitter(emitter);
+	},
+
+	setSprite (obj) {
+		const { sprite, sheetName, cell } = obj;
+
+		const bigSheets = globals.clientConfig.bigTextures;
+		const isBigSheet = bigSheets.includes(sheetName);
+
+		const newSize = isBigSheet ? 24 : 8;
+
+		obj.w = newSize * scaleMult;
+		obj.h = obj.w;
+
+		sprite.width = obj.w;
+		sprite.height = obj.h;
+		sprite.texture = this.getTexture(sheetName, cell, newSize);
+
+		if (newSize !== sprite.size) {
+			sprite.size = newSize;
+			this.setSpritePosition(obj);
+		}
+	},
+
+	setSpritePosition (obj) {
+		const { sprite, x, y, flipX, offsetX = 0, offsetY = 0 } = obj;
+
+		sprite.x = (x * scale) + (flipX ? scale : 0) + offsetX;
+		const oldY = sprite.y;
+		sprite.y = (y * scale) + offsetY;
+
+		if (sprite.width > scale) {
+			if (flipX)
+				sprite.x += scale;
+			else
+				sprite.x -= scale;
+
+			sprite.y -= (scale * 2);
+		}
+
+		if (oldY !== sprite.y)
+			this.reorder();
+
+		sprite.scale.x = flipX ? -scaleMult : scaleMult;
+	},
+
+	reorder () {
+		this.layers.mobs.children.sort((a, b) => b.y - a.y);
+	},
+
+	destroyObject (obj) {
+		if (obj.sprite.parent)
+			obj.sprite.parent.removeChild(obj.sprite);
+	},
+
+	//Changes the moveSpeedMax and moveSpeedInc variables
+	// moveSpeed changes when mounting and unmounting
+	// moveSpeed: 0		|	moveSpeedMax: 1.5		|		moveSpeedInc: 0.5
+	// moveSpeed: 200	|	moveSpeedMax: 5.5		|		moveSpeedInc: 0.2
+	//  Between these values we should follow an exponential curve for moveSpeedInc since
+	//   a higher chance will proc more often, meaning the buildup in distance becomes greater
+	adaptCameraMoveSpeed (moveSpeed) {
+		const factor = Math.sqrt(moveSpeed);
+		const maxValue = Math.sqrt(200);
+
+		this.moveSpeedMax = 1.5 + ((moveSpeed / 200) * 3.5);
+		this.moveSpeedInc = 0.2 + (((maxValue - factor) / maxValue) * 0.3);
+	},
+
+	updateMapAtPosition (x, y, mapCellString) {
+		const { map, sprites, layers: { tileSprites: container } } = this;
+
+		const row = sprites[x];
+		if (!row)
+			return;
+
+		const cell = row[y];
+		if (!cell)
+			return;
+
+		cell.forEach(c => {
+			c.alpha = 0;
+			spritePool.store(c);
+		});
+
+		cell.length = 0;
+
+		map[x][y] = mapCellString.split(',');
+
+		map[x][y].forEach(m => {
+			m--;
+
+			const tile = buildParticle(m, x, y);
+			container.addParticle(tile);
+
+			cell.push(tile);
+			cell.visible = true;
+		});
+	},
+
+	updateMapRows (rows) {
+		const { map, sprites, layers: { tileSprites: container } } = this;
+
+		rows.forEach(({ rowNumber: x, cols }) => {
+			const row = sprites[x];
+
+			cols.forEach(({ colNumber: y, cells }) => {
+				const cellSprites = row[y];
+
+				cellSprites.forEach(c => {
+					c.alpha = 0;
+					spritePool.store(c);
+				});
+
+				cellSprites.length = 0;
+
+				map[x][y] = cells;
+
+				cells.forEach((m, k) => {
+					m--;
+
+					let flipped = '';
+					if (tileOpacity.canFlip(m)) {
+						if (mRandom() < 0.5)
+							flipped = 'flip';
+					}
+
+					let tile = spritePool.getSprite(flipped + m);
+					if (!tile) {
+						tile = buildParticle(m, x, y, flipped === 'flip');
+						container.addParticle(tile);
+						tile = this.buildTile(m, x, y);
+						tile.type = m;
+					} else {
+						tile.position.x = x * scale;
+						tile.position.y = y * scale;
+						tile.visible = true;
+					}
+
+					tile.z = k;
+
+					cellSprites.push(tile);
+					cellSprites.visible = true;
+				});
+			});
+		});
+
+		container.children.sort((a, b) => a.z - b.z);
+	}
+};
+
+export default renderer;

@@ -1,0 +1,230 @@
+@import "../../../../public/css/colors.less";
+
+.uiOptions {
+	display: none;
+	background-color: @blackC;
+	border: 5px solid @blackB;
+	flex-direction: column;
+
+	> .heading {
+		color: @blueA;
+		width: 100%;
+		height: 36px;
+		background-color: @blackB;
+		position: relative;
+		text-align: center;
+
+		.heading-text {
+			padding-top: 8px;
+			margin: auto;
+		}
+
+	}
+
+	.content {
+		width: 100%;
+		height: calc(100% - 36px);
+		background-color: @blackC;
+		display: flex;
+		flex-direction: column;
+
+		.tabs {
+			width: 100%;
+			height: 40px;
+			padding: 5px;
+			display: flex;
+			gap: 5px;
+
+			.tab {
+				cursor: pointer;
+				background-color: @blackB;
+				color: @white;
+				float: left;
+				display: flex;
+				padding: 5px 10px;
+				justify-content: center;
+				align-items: center;
+
+				&:hover {
+					background-color: @blackA;
+				}
+
+				&.selected {
+					background-color: @blackA;
+					color: @blueA;
+				}
+
+				&:last-child {
+					margin-right: 0px;
+				}
+
+			}
+
+		}
+
+		.options-content {
+			height: 100%;
+			overflow-y: auto;
+
+			.options-list {
+				display: flex;
+				flex-direction: column;
+				gap: 5px;
+				padding: 0px 5px 5px 5px;
+
+				.item {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+					padding: 5px 10px;
+
+					&:hover {
+						color: @blueA;
+						background-color: @blackB;
+
+						.name {
+							color: @blueA;
+						}
+
+					}
+
+					.name {
+						color: @blueB;
+						flex: 1;
+						height: 100%;
+						display: flex;
+						align-items: center;
+						margin-right: 10px;
+						cursor: pointer;
+						height: 100%;
+					}
+
+					.value {
+						color: @white;
+						display: flex;
+						align-items: center;
+						justify-content: flex-end;
+					}
+
+					&.volume,
+					&.range {
+						display: flex;
+						flex-wrap: wrap;
+						gap: 10px;
+						height: unset;
+
+						.name {
+							pointer-events: none;
+							width: 100%;
+							height: 20px;
+							color: #3fa7dd;
+							display: flex;
+							align-items: center;
+						}
+
+						.controls {
+							display: flex;
+							align-items: center;
+							justify-content: space-between;
+							flex-direction: row;
+							width: 100%;
+							gap: 10px;
+							position: relative;
+
+							.btn {
+								width: 30px;
+								height: 30px;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+								color: #fcfcfc;
+								background-color: #69696e;
+								cursor: pointer;
+
+								&:hover {
+									background-color: #505360;
+								}
+
+							}
+
+							.value-container {
+								display: flex;
+								height: 30px;
+								flex: 1;
+								flex-direction: column-reverse;
+								justify-content: space-between;
+								align-items: center;
+								padding: 0px 10px;
+
+								.value {
+									color: #fcfcfc;
+									font-size: 14px;
+									pointer-events: none;
+								}
+
+								.progress-container {
+									width: 100%;
+									height: 10px;
+									background-color: @blueD;
+									position: relative;
+									overflow: hidden;
+
+									.progress-bar {
+										height: 100%;
+										background-color: @blueA;
+										width: 0%;
+										transition: width 0.1s ease;
+									}
+
+								}
+
+							}
+
+						}
+
+					}
+
+				}
+
+			}
+
+		}
+
+	}
+
+	&.mobile {
+		max-height: 100%;
+		width: 100%;
+		height: 100%;
+		left: 0px !important;
+		top: 0px !important;
+		box-shadow: unset;
+
+		.content {
+			.tabs {
+				width: 100%;
+				padding: 0px;
+				display: flex;
+
+				.tab {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					flex: 1;
+					width: unset;
+					margin-right: 0px;
+				}
+
+			}
+
+			.options-content {
+				padding: 0px;
+				flex: 1;
+				overflow: hidden;
+			}
+
+		}
+
+	}
+
+}
