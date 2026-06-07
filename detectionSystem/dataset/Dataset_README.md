@@ -64,7 +64,7 @@ this file the dynamic detectors silently skip the project.
 
 **Locally:**
 
-```bash
+```
 # Install Syft (Linux/macOS):
 curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
   | sh -s -- -b /usr/local/bin
