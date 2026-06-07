@@ -1,0 +1,52 @@
+{
+  "type": "DinoparcUser",
+  "server": "dinoparc.com",
+  "id": "1",
+  "archived_at": "2021-01-01T00:00:00.000Z",
+  "username": "alice",
+  "coins": {
+    "latest": {
+      "period": {
+        "start": "2021-01-01T00:00:00.000Z",
+        "end": null
+      },
+      "retrieved": {
+        "latest": "2021-01-01T00:00:00.000Z"
+      },
+      "value": 10000
+    }
+  },
+  "dinoz": {
+    "latest": {
+      "period": {
+        "start": "2021-01-01T00:00:00.000Z",
+        "end": null
+      },
+      "retrieved": {
+        "latest": "2021-01-01T00:00:00.000Z"
+      },
+      "value": [
+        {
+          "type": "DinoparcDinoz",
+          "server": "dinoparc.com",
+          "id": "2"
+        }
+      ]
+    }
+  },
+  "inventory": {
+    "latest": {
+      "period": {
+        "start": "2021-01-01T00:00:00.000Z",
+        "end": null
+      },
+      "retrieved": {
+        "latest": "2021-01-01T00:00:00.000Z"
+      },
+      "value": {
+        "4": 10
+      }
+    }
+  },
+  "collection": null
+}

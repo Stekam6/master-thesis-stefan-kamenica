@@ -1,0 +1,29 @@
+[package]
+name = "eternaltwin_client"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Eternaltwin client implementations"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["http", "mem"]
+http = ["reqwest"]
+mem = []
+
+[dependencies]
+async-trait = "0.1.89"
+auto_impl = "1.3.0"
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["serde"] }
+reqwest = { workspace = true, optional = true, default-features = false, features = ["cookies", "json", "rustls-tls"] }
+thiserror = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["serde"] }

@@ -1,0 +1,2163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template" target-language="de-DE">
+    <body>
+      <trans-unit id="app.menu.toggle" datatype="html">
+        <source>Menu</source>
+        <target state="new">Menu</target>
+        <note priority="1" from="description">Button to toggle the main menu</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.nexus" datatype="html">
+        <source>Nexus</source>
+        <target state="new">Nexus</target>
+        <note priority="1" from="description">Menu link to the nexus (feed) page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.games" datatype="html">
+        <source>Games</source>
+        <target state="new">Games</target>
+        <note priority="1" from="description">Menu link to the games page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.news" datatype="html">
+        <source>News</source>
+        <target state="new">News</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+        <note priority="1" from="description">Menu link to the games page</note>
+      </trans-unit>
+      <trans-unit id="app.menu.forum" datatype="html">
+        <source>Forum</source>
+        <target state="new">Forum</target>
+        <note priority="1" from="description">Menu link to the forum page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.groups" datatype="html">
+        <source>Groups</source>
+        <target state="new">Groups</target>
+        <note priority="1" from="description">Menu link to the groups page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.donate" datatype="html">
+        <source>Contribute</source>
+        <target state="translated">Beitrag</target>
+        <note priority="1" from="description">Menu link to the donation page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.docs" datatype="html">
+        <source>Docs</source>
+        <target state="new">Docs</target>
+        <note priority="1" from="description">Menu link to the docs page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.archive" datatype="html">
+        <source>Archive</source>
+        <target state="new">Archive</target>
+        <note priority="1" from="description">Menu link to the archive</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.dinorpg" datatype="html">
+        <source>Mandragore, a hero and adventurer who has travelled the length and breadth of all DinoRPG lands !</source>
+        <target state="translated">Mandragore, ein Held und Abenteurer, der alle Länder des DinoRPGs durchquert hat!</target>
+        <note priority="1" from="description">Text of the DinoRPG npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.mybrute" datatype="html">
+        <source>My Brute never forgives!</source>
+        <target state="translated">My Brute verzeiht nie!</target>
+        <note priority="1" from="description">Text of the MyBrute npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.hordes" datatype="html">
+        <source>A zombie, much like ones that haunt the glacial nights of MyHordes...</source>
+        <target state="translated">Ein Zombie, ähnlich denen, die die eisigen Nächte von Die2Nite heimsuchen...</target>
+        <note priority="1" from="description">Text of the Hordes npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.alphabounce" datatype="html">
+        <source>Zonkerians come from all over the universe and will always provide you with their overpriced items !</source>
+        <target state="translated">Einer der Charaktere von Alphabounce!</target>
+        <note priority="1" from="description">Text of the Alphabounce npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.fever" datatype="html">
+        <source>Pousty, the last hero battling infamous Bakelites to save his world !</source>
+        <target state="translated">Pousty, der Held von Fever!</target>
+        <note priority="1" from="description">Text of the Fever npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.intrusion" datatype="html">
+        <source>Agent S is keeping an eye on you... He knows when you last showered... And he is appalled !</source>
+        <target state="translated">Agent S hat ein Auge auf dich... Er weiß, wann du zuletzt geduscht hast... Und er ist entsetzt!</target>
+        <note priority="1" from="description">Text of the Intrusion npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.kingdom" datatype="html">
+        <source>Be a good King in life, and in death they will sing your name !</source>
+        <target state="translated">Sei ein guter König im Leben, und im Tod werden sie deinen Namen singen!</target>
+        <note priority="1" from="description">Text of the Kingdom npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.majority" datatype="html">
+        <source>Baaaaaa...</source>
+        <target state="translated">Määäääääh...</target>
+        <note priority="1" from="description">Text of the Majority npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.mush" datatype="html">
+        <source>Mushhhhhh...</source>
+        <target state="translated">Mushhhhhh...</target>
+        <note priority="1" from="description">Text of the Mush npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.quiz" datatype="html">
+        <source>"My name is Norray. James Norray".</source>
+        <target state="translated">„Mein Name ist Norray. James Norray.“</target>
+        <note priority="1" from="description">Text of the StudioQuiz npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.npc.snake" datatype="html">
+        <source>Glorp... glorp... glorp... glopErk... Splash !</source>
+        <target state="translated">Schluck... schluck... schluck... schluck... platsch!</target>
+        <note priority="1" from="description">Text of the Snake npc</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/main-layout.component.html</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.pagination.first" datatype="html">
+        <source>First</source>
+        <target state="new">First</target>
+        <note priority="1" from="description">Pagination link to the first page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/pagination.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.pagination.previous" datatype="html">
+        <source>Previous</source>
+        <target state="new">Previous</target>
+        <note priority="1" from="description">Pagination link to the previous page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/pagination.component.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.pagination.current" datatype="html">
+        <source>Page <x id="INTERPOLATION" equiv-text="{{page1}}"/> / <x id="INTERPOLATION_1" equiv-text="{{pageCount}}"/></source>
+        <target state="new">Page <x id="INTERPOLATION" equiv-text="{{page1}}"/> / <x id="INTERPOLATION_1" equiv-text="{{pageCount}}"/></target>
+        <note priority="1" from="description">Current page label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/pagination.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.pagination.next" datatype="html">
+        <source>Next</source>
+        <target state="new">Next</target>
+        <note priority="1" from="description">Pagination link to the next page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/pagination.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.pagination.last" datatype="html">
+        <source>Last</source>
+        <target state="new">Last</target>
+        <note priority="1" from="description">Pagination link to the last page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/pagination.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.unlinkButton.submit" datatype="html">
+        <source>Unlink</source>
+        <target state="new">Unlink</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/unlink-dinoparc-button.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/unlink-hammerfest-button.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/unlink-twinoid-button.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.unlinkDinoparc.unknownError" datatype="html">
+        <source> Unlink error (unknown reason). </source>
+        <target state="new"> Unlink error (unknown reason). </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/unlink-dinoparc-button.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.unlinkHammerfest.unknownError" datatype="html">
+        <source> Unlink error (unknown reason). </source>
+        <target state="new"> Unlink error (unknown reason). </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/unlink-hammerfest-button.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.unlinkTwinoid.unknownError" datatype="html">
+        <source> Unlink error (unknown reason). </source>
+        <target state="new"> Unlink error (unknown reason). </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/unlink-twinoid-button.component.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="support.title" datatype="html">
+        <source>Support</source>
+        <target state="new">Support</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/support/support-view.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+        <note priority="1" from="description">Title of the support page</note>
+      </trans-unit>
+      <trans-unit id="support.intro" datatype="html">
+        <source>Eternaltwin support is available either through Discord or by email.</source>
+        <target state="new">Eternaltwin support is available either through Discord or by email.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/support/support-view.component.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+        <note priority="1" from="description">Support intro</note>
+      </trans-unit>
+      <trans-unit id="support.discord" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://discord.gg/ERc3svy&quot; alt=&quot;Eternaltwin Discord&quot;>"/>Discord server<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>, use the <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong>"/>#support<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong>"/> channel</source>
+        <target state="new"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://discord.gg/ERc3svy&quot; alt=&quot;Eternaltwin Discord&quot;>"/>Discord server<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>, use the <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong>"/>#support<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong>"/> channel </target>
+        <note priority="1" from="description">Discord support</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/support/support-view.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="support.email" datatype="html">
+        <source>Contact us at <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;mailto:support@eternaltwin.org&quot; alt=&quot;Eternaltwin support email&quot;>"/>support@eternaltwin.org<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/></source>
+        <target state="new">Contact us at <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;mailto:support@eternaltwin.org&quot; alt=&quot;Eternaltwin support email&quot;>"/>support@eternaltwin.org<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/support/support-view.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">Email support</note>
+      </trans-unit>
+      <trans-unit id="userprofile.title" datatype="html">
+        <source><x id="TAG_IMG" ctype="image" equiv-text="&lt;img src=&quot;assets/icons/dinoparc.png&quot;>"/> This is a very generic title</source>
+        <target state="translated"><x id="TAG_IMG" ctype="image" equiv-text="&lt;img src=&quot;assets/icons/dinoparc.png&quot;>"/> Das ist ein sehr generischer Titel.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+        <note priority="1" from="description">Placeholder user title</note>
+      </trans-unit>
+      <trans-unit id="userprofile.thoughts.bubble" datatype="html">
+        <source>« Personal thoughts are not available yet. This feature is still a placeholder at the moment and will be improved in the future. »</source>
+        <target state="translated">« Persönliche Überlegungen sind noch nicht verfügbar. Dieses Feature ist momentan noch ein Platzhalter und wird in Zukunft verbessert werden. »</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">20,24</context>
+        </context-group>
+        <note priority="1" from="description">Placeholder for user personal thoughts bubble</note>
+      </trans-unit>
+      <trans-unit id="userprofile.description" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Personal descriptions are not available yet. This feature is still a placeholder at the moment and will be improved in the future.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></source>
+        <target state="translated"><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Persönliche Beschreibungen sind noch nicht verfügbar. Dieses Feature ist momentan noch ein Platzhalter und wird in Zukunft verbessert werden.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">25,28</context>
+        </context-group>
+        <note priority="1" from="description">Placeholder for user personal description</note>
+      </trans-unit>
+      <trans-unit id="userprofile.linked" datatype="html">
+        <source>Linked archives</source>
+        <target state="new">Verlinkte Archive</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+        <note priority="1" from="description">Title of the user's linked profile archives, ie Twinoid id</note>
+      </trans-unit>
+      <trans-unit id="register.username.heading" datatype="html">
+        <source> Eternaltwin registration </source>
+        <target state="new"> Eternal-Twin registration </target>
+        <note priority="1" from="description">Registration page heading (with a username)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.loginNav" datatype="html">
+        <source>Sign in</source>
+        <target state="translated">Anmelden</target>
+        <note priority="1" from="description">Top-bar button to the login page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-bar.component.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="footer.description" datatype="html">
+        <source> Eternaltwin is a non-commercial website operate by hobbyists. Its the goal to archive Motion-Twin's games. This means we want to ensure they remain available even if the official website closes.<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong>"/> We are not related to Motion-Twin<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong>"/>.</source>
+        <target state="translated">
+          Eternal-Twin ist eine nicht-kommerzielle Webseite betrieben von Bastlern. Ihr Ziel ist es Motion-Twin-Spiele zu archivieren. Das
+          bedeutet, wir möchten sicherstellen das die Spiele erreichbar bleiben selbst wenn die offizielle Webseite schließt. Wir gehören nicht zu<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong>"/>
+          Motion-Twin<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong>"/>.
+        </target>
+        <note priority="1" from="description">Eternal-Twin description in the footer</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-footer.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.heading" datatype="html">
+        <source> Eternaltwin registration </source>
+        <target state="new">
+      Register with Eternal-Twin
+    </target>
+        <note priority="1" from="description">Registration page heading</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.efWarning" datatype="html">
+        <source> If you played on Eternalfest, your account was imported automatically and you should <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/login&quot; [queryParams]=&quot;{method: 'hammerfest'}&quot;>"/>sign-in with Hammerfest<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>. </source>
+        <target state="new">
+      If you played on Eternalfest, your account was imported automatically and you should <x id="START_LINK" ctype="x-a" equiv-text="&lt;a>"/>sign-in with Hammerfest<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>.
+    </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.selectMethod" datatype="html">
+        <source>Select your preferred authentication method</source>
+        <target state="new">Select your preferred authentication method</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.method.username" datatype="html">
+        <source>Pick a username</source>
+        <target state="new">Pick a username</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register.component.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.method.email" datatype="html">
+        <source>Use my email address (Soon)</source>
+        <target state="new">Use my email address (Soon)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.loginLink" datatype="html">
+        <source>Already have an account? Sign-in</source>
+        <target state="new">Already have an account? Sign-in</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="label.emailAddress" datatype="html">
+        <source>Email address</source>
+        <target state="new">Email address</target>
+        <note priority="1" from="description">Email address field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-email.component.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.email.submit" datatype="html">
+        <source>Register (Soon)</source>
+        <target state="new">Register (Soon)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-email.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.backToMethodSelection" datatype="html">
+        <source>Back</source>
+        <target state="new">Back</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-email.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.editableProfileInfo" datatype="html">
+        <source>Don't worry: you'll be able to edit all the values below in your profile if you ever want to.</source>
+        <target state="new">Don't worry: you'll be able to edit all the values below in your profile if you ever want to.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="label.username" datatype="html">
+        <source>Username</source>
+        <target state="new">Username</target>
+        <note priority="1" from="description">Username field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.usernameInfo" datatype="html">
+        <source>The identifier you want to use to sign-in. It must be a unique name containing only "a-z", "0-9" or "_".</source>
+        <target state="new">The identifier you want to use to sign-in. It must be a unique name containing only "a-z", "0-9" or "_".</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.usernameRequired" datatype="html">
+        <source> The username is required. </source>
+        <target state="new">
+              The username is required.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.usernameMinLength" datatype="html">
+        <source> The username must be at least <x id="INTERPOLATION" equiv-text="{{$RawUsername.minLength}}"/> characters long. </source>
+        <target state="new">
+              The username must be at least <x id="INTERPOLATION" equiv-text="{{$RawUsername.minLength}}"/> characters long.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.usernameMaxLength" datatype="html">
+        <source> The username must be at most <x id="INTERPOLATION" equiv-text="{{$RawUsername.maxLength}}"/> characters long. </source>
+        <target state="new">
+              The username must be at most <x id="INTERPOLATION" equiv-text="{{$RawUsername.maxLength}}"/> characters long.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.usernamePattern" datatype="html">
+        <source> The username can only use the lowercase english letters "a-z" and digits "0-9" (it must start with a letter). </source>
+        <target state="new">
+              The username can only use the lowercase english letters "a-z" and digits "0-9" (it must start with a
+              letter).
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="displayName" datatype="html">
+        <source>Display name</source>
+        <target state="new">Display name</target>
+        <note priority="1" from="description">Display name field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.displayNameInfo" datatype="html">
+        <source>How your name should be displayed to other players. You can use any letter, spaces and parenthesis.</source>
+        <target state="new">How your name should be displayed to other players. You can use any letter, spaces and parenthesis.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.displayNameMinLength" datatype="html">
+        <source> The display name must be at least <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.minLength}}"/> characters long. </source>
+        <target state="new">
+            The display name must be at least <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.minLength}}"/> characters long.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.displayNameMaxLength" datatype="html">
+        <source> The display name must be at most <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.maxLength}}"/> characters long. </source>
+        <target state="new">
+            The display name must be at most <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.maxLength}}"/> characters long.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.displayNamePattern" datatype="html">
+        <source> The display name can only use letters, spaces or parenthesis. </source>
+        <target state="new">
+            The display name can only use letters, spaces or parenthesis.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="label.password" datatype="html">
+        <source>Password</source>
+        <target state="new">Password</target>
+        <note priority="1" from="description">Password field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.passwordRequired" datatype="html">
+        <source> The password is required. </source>
+        <target state="new">
+            The password is required.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.passwordMinLength" datatype="html">
+        <source> The password must be at least <x id="INTERPOLATION" equiv-text="{{PASSWORD_LEN}}"/> characters long. </source>
+        <target state="new">
+            The password must be at least <x id="INTERPOLATION" equiv-text="{{PASSWORD_LEN}}"/> characters long.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="label.passwordConfirmation" datatype="html">
+        <source>Password confirmation</source>
+        <target state="new">Password confirmation</target>
+        <note priority="1" from="description">Password field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.passwordConfirmationRequired" datatype="html">
+        <source> The password confirmation is required. </source>
+        <target state="new">
+            The password confirmation is required.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.passwordConfirmationMatch" datatype="html">
+        <source> The password confirmation does not match the password. </source>
+        <target state="new">
+            The password confirmation does not match the password.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.username.submit" datatype="html">
+        <source>Register</source>
+        <target state="new">Register</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.username.unknownError" datatype="html">
+        <source> Registration error: the username is invalid or already used, please report this error if it persists. </source>
+        <target state="new">
+        Registration error: the username is invalid or already used, please report this error if it persists.
+      </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-username.component.html</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.email.heading" datatype="html">
+        <source> Eternaltwin registration </source>
+        <target state="new"> Eternal-Twin registration </target>
+        <note priority="1" from="description">Registration page heading (with an email)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/register/register-email.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.presentation" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/> On March 27th 2020, Motion-Twin published <x id="START_LINK" ctype="x-a" equiv-text="&lt;a
+      href=&quot;https://twinoid.com/fr/article-fr/6437/twinoid-et-les-jeux-web-de-motion-twin-evoluent&quot;>"/>a message<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> on its platform Twinoid about the end of Flash by the end of 2020. Their games will be gradually closed based on how the player-base dwindles. <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/> Faced with the situation, a few players decided to start a project to save those games: the project Eternaltwin. Their goal is to keep the corresponding online communities alive and avoid losing this part of video-gaming history. <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/> This project is lead by Demurgos and Patate404, for the technical and organizational side respectively. We also want to thank MrPapy for helping to start the project. Anyone is free to join and help. <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/> Useful links: <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_UNORDERED_LIST" ctype="x-ul" equiv-text="&lt;ul>"/><x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li>"/><x id="START_LINK_1" equiv-text="&lt;a href=&quot;https://discord.gg/ERc3svy&quot;>"/>Eternaltwin Discord server<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>: Main communication channel<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li>"/><x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li>"/><x id="START_LINK_2" equiv-text="&lt;a href=&quot;https://wiki.eternal-twin.net/&quot;>"/>Eternal Twinpedia<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>: Wiki for the Motion-Twin games<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li>"/><x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li>"/><x id="START_LINK_3" equiv-text="&lt;a href=&quot;https://gitlab.com/eternal-twin&quot;>"/>Eternaltwin Gitlab organization<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>: All our source-code<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li>"/><x id="CLOSE_UNORDERED_LIST" ctype="x-ul" equiv-text="&lt;/ul>"/></source>
+        <target state="translated"><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>
+      Am 27. März hat Motion Twin <x id="START_LINK" ctype="x-a" equiv-text="&lt;a>"/>eine Mitteilung<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> auf ihrer
+      Plattform Twinoid bezüglich des Endes von Flash Ende 2020 gepostet. Ihre Spiele werden schrittweise eingestellt basierend auf dem Rückgang der Spielerzahlen.
+    <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>
+      Mit dieser Situation konfrontiert, haben sich einige Spieler dazu entschieden, ein Projekt ins Leben zu rufen, um die Spiele zu retten: Das Projekt Eternal-Twin.
+      Das Ziel ist die jeweiligen Online Communities am Leben zu erhalten und zu verhindern, diesen Teil des gemeinsamen Videospielerbes zu verlieren.
+    <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>
+          This project is lead by Demurgos and Patate404, for the technical and organizational side respectively. We also
+          want to thank MrPapy for helping to start the project.
+          Anyone is free to join and help.
+          <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>
+      Nützliche Links:
+    <x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_UNORDERED_LIST" ctype="x-ul" equiv-text="&lt;ul>"/><x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li>"/><x id="START_LINK_1" ctype="x-a" equiv-text="&lt;a>"/>Eternal-Twin Discordserver<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>: Hauptkommunikationskanal<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li>"/><x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li>"/><x id="START_LINK_2" ctype="x-a" equiv-text="&lt;a>"/>Eternal Twinpedia<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>: Wiki für Motion-Twin Spiele<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li>"/><x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li>"/><x id="START_LINK_3" ctype="x-a" equiv-text="&lt;a>"/>Eternal-Twin Gitlab organization<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/>: Unser ganzer Sourcecode<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li>"/><x id="CLOSE_UNORDERED_LIST" ctype="x-ul" equiv-text="&lt;/ul>"/></target>
+        <note priority="1" from="description">Presentation of the Eternal-Twin project</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.generalTitle" datatype="html">
+        <source> General informations </source>
+        <target state="translated">
+    Allgemeine Informationen
+  </target>
+        <note priority="1" from="description">Title of the general informations section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.generalWhoAreWe" datatype="html">
+        <source> Eternaltwin is a non-commercial website operate by hobbyists. Its the goal to archive Motion-Twin's games. This means we want to ensure they remain available even if the official website closes. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong>"/>We are not related to Motion-Twin<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong>"/>. </source>
+        <target state="translated">
+    Eternal-Twin ist eine nicht-kommerzielle Webseite betrieben von Bastlern. Ihr Ziel ist es Motion-Twin-Spiele zu archivieren. Das
+    bedeutet, wir möchten sicherstellen das die Spiele erreichbar bleiben selbst wenn die offizielle Webseite schließt. Wir gehören nicht zu<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong>"/>
+    Motion-Twin<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong>"/>.
+  </target>
+        <note priority="1" from="description">Section describing who we are</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.generalNoCheating" datatype="html">
+        <source> We reverse engineered some of the games: this is done with the sole purpose of archiving them. We oppose anyone using information we found in order to gain an unfair advantage in any game (even single-player games). We base our judgement on the expectation of the community, not on what is technically possible or not: something may be possible while still being considered cheating. </source>
+        <target state="translated">    Wir haben einige der Spiele rekonstruiert: dies geschieht ausschließlich mit dem Zweck, sie zu archivieren. Wir sind gegen jede
+    Verwendung von Informationen, die wir gefunden haben, um einen unfairen Vorteil in jedem Spiel (auch Einzelspieler-Spiele) zu erlangen. Wir gründen unsere
+    Beurteilung der Erwartung der Gemeinschaft, nicht über das, was technisch möglich ist oder nicht: etwas kann möglich sein
+    während es immer noch als Betrug betrachtet werden kann.</target>
+        <note priority="1" from="description">Section explaining we're against cheating</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legalLink" datatype="html">
+        <source>Legal notices</source>
+        <target state="translated">Rechtliche Hinweise</target>
+        <note priority="1" from="description">Link to legal notices</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.title" datatype="html">
+        <source>Contribute to the Eternaltwin project</source>
+        <target state="translated">Hilf dem Eternal-Twin-Projekt</target>
+        <note priority="1" from="description">Title of the donation section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.introduction" datatype="html">
+        <source>If you are interested by the project and wish to contribute to it, several choices are offered to you :</source>
+        <target state="translated">Wenn du dich für das Projekt interessierst und dazu beitragen möchtest, stehen dir mehrere Möglichkeiten zur Verfügung :</target>
+        <note priority="1" from="description">Introduction to the donation section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.team.title" datatype="html">
+        <source>Enter the team</source>
+        <target state="translated">Tritt dem Team bei</target>
+        <note priority="1" from="description">Title of the Integrate the team item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.team.content" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>The Eternaltwin team is formed by enthusiasts who wish to see their favorite games persist despite the discontinuation of Flash technology.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Join our Discord server if you also want to get into the adventure, we are always happy to welcome you !<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></source>
+        <target state="translated">
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Das Eternal-Twin-Team besteht aus Enthusiasten, die sich wünschen, dass ihre Lieblingsspiele trotz des Auslaufens der Flash-Technologie weiterbestehen.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Besuche unseren Discord-Server, wenn du dich auch in das Abenteuer stürzen willst, wir freuen uns immer über deinen Besuch !<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+      </target>
+        <note priority="1" from="description">Content of the Integrate the team item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.team.button" datatype="html">
+        <source>Join the Discord</source>
+        <target state="translated">Dem Discord-Server beitreten</target>
+        <note priority="1" from="description">Button of the Integrate the team item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.dev.title" datatype="html">
+        <source>Support the development</source>
+        <target state="translated">Unterstütze die Entwicklung</target>
+        <note priority="1" from="description">Title of the Help development item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.dev.content" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>As Eternaltwin is an ambitious project, all help for developing is welcome.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>If you are interested in browser games and have web develpment skills, feel free to contact our devs and read the documentation !<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></source>
+        <target state="translated">
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Da Eternal-Twin ein ehrgeiziges Projekt ist, ist jede Hilfe bei der Entwicklung willkommen.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Wenn du dich für Browserspiele interessierst und über Webentwicklungskenntnisse verfügst, wende dich an unsere Devs und lese die Dokumentation !<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+      </target>
+        <note priority="1" from="description">Content of the Help development item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.dev.button" datatype="html">
+        <source>Read the documentation</source>
+        <target state="translated">Lies die Dokumentation</target>
+        <note priority="1" from="description">Button of the Help development item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.cheer.title" datatype="html">
+        <source>Encourage us</source>
+        <target state="translated">Ermutige uns</target>
+        <note priority="1" from="description">Title of the Encourage item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.cheer.content" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Small actions are sometimes the best ! The community is the core element of Eternaltwin, which is why your feedback, your opinions and your encouragements are so important to us.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Create an account and take part to the forum's activity !<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></source>
+        <target state="translated">
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Kleine Aktionen sind manchmal die besten! Die Community ist das Kernelement von Eternal-Twin, deshalb sind dein Feedback, deine Meinungen und deine Ermutigungen so wichtig für uns.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Erstelle ein Konto und nimm an der Aktivität im Forums teil !<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+      </target>
+        <note priority="1" from="description">Content of the Encourage item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.cheer.button" datatype="html">
+        <source>Visit the forum</source>
+        <target state="translated">Besuche das Forum</target>
+        <note priority="1" from="description">Button of the Encourage item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.donate.title" datatype="html">
+        <source>Fund us</source>
+        <target state="translated">Fördere uns</target>
+        <note priority="1" from="description">Title of the Donate item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.donate.content" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>All Eternaltwin games are entirely free, we depend entirely on your donations for our financial sustainability. We do not seek profit, so the money donated to the project will be used to maintain the required servers and services. Please note that donations are voluntary and do not bring any in-game benefits.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>For the sake of transparency, we have opted to use <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://opencollective.com/eternaltwin&quot;>"/>OpenCollective<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> for donations and expenses management. OpenCollective is a reliable platform that lets you know exactly where your money is going.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Our current objective is 50 € per month. This amount will be split as follows : 20 € for servers, 15 € for email service, 10 € for backups, 5 to 10 € for domain names. The extra funds will be used to either provide better servers or saved for future expenses.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></source>
+        <target state="translated">
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Alle Eternal-Twin-Spiele sind völlig kostenlos, wir sind für unsere finanzielle Nachhaltigkeit vollständig auf deine Spenden angewiesen. Wir streben keinen Profit an, daher wird das gespendete Geld für die Aufrechterhaltung der benötigten Server und Dienste verwendet. Bitte beachte, dass Spenden freiwillig sind und keine In-Game-Vorteile bringen.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Aus Gründen der Transparenz haben wir uns entschieden, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a>"/>OpenCollective<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> für das Spenden- und Ausgabenmanagement zu nutzen. OpenCollective ist eine zuverlässige Plattform, die dich genau wissen lässt, wohin dein Geld fließt.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Unser derzeitiges Ziel sind 50 € pro Monat. Dieser Betrag wird wie folgt aufgeteilt: 20 € für Server, 15 € für E-Mail-Service, 10 € für Backups, 5 € bis 10 € für Domainnamen. Die zusätzlichen Mittel werden entweder für die Bereitstellung besserer Server verwendet oder für zukünftige Ausgaben gespart.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/>
+      </target>
+        <note priority="1" from="description">Content of the Donate item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="donate.donate.button" datatype="html">
+        <source>Donate</source>
+        <target state="translated">Spende</target>
+        <note priority="1" from="description">Button of the Donate item</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/donate/donate.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="archive.home.dinoparcLink" datatype="html">
+        <source>Dinoparc</source>
+        <target state="translated">Dinoparc</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/archive-home.view.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+        <note priority="1" from="description">Link to the Dinoparc archive</note>
+      </trans-unit>
+      <trans-unit id="archive.home.hammerfestLink" datatype="html">
+        <source>Hammerfest</source>
+        <target state="translated">Hammmerfest</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/archive-home.view.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <note priority="1" from="description">Link to the Hammerfest archive</note>
+      </trans-unit>
+      <trans-unit id="archive.home.twinoidLink" datatype="html">
+        <source>Twinoid</source>
+        <target state="translated">Twinoid</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/archive-home.view.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <note priority="1" from="description">Link to the Twinoid archive</note>
+      </trans-unit>
+      <trans-unit id="archive.dinoparc.error.dinozNotFound" datatype="html">
+        <source>Dinoparc dinoz not found</source>
+        <target state="new">Dinoparc dinoz not found</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/dinoparc/dinoparc-dinoz.view.html</context>
+          <context context-type="linenumber">8,13</context>
+        </context-group>
+        <note priority="1" from="description">Dinoparc dinoz not found error message</note>
+      </trans-unit>
+      <trans-unit id="archive.dinoparc.password" datatype="html">
+        <source>Dinoparc password</source>
+        <target state="new">Dinoparc password</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/dinoparc/dinoparc-user.component.html</context>
+          <context context-type="linenumber">12,15</context>
+        </context-group>
+        <note priority="1" from="description">Dinoparc password (archive Dinoparc)</note>
+      </trans-unit>
+      <trans-unit id="archive.dinoparc.submit" datatype="html">
+        <source>Request archive</source>
+        <target state="new">Request archive</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/dinoparc/dinoparc-user.component.html</context>
+          <context context-type="linenumber">16,23</context>
+        </context-group>
+        <note priority="1" from="description">Request an archive for Dinoparc user</note>
+      </trans-unit>
+      <trans-unit id="archive.dinoparc.error.userNotFound" datatype="html">
+        <source>Dinoparc user not found</source>
+        <target state="new">Dinoparc user not found</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/dinoparc/dinoparc-user.view.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <note priority="1" from="description">Dinoparc user not found error message</note>
+      </trans-unit>
+      <trans-unit id="archive.hammerfest.password" datatype="html">
+        <source>Hammerfest password</source>
+        <target state="new">Hammerfest password</target>
+        <note priority="1" from="description">Hammerfest password (archive Hammerfest)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/hammerfest/hammerfest-user.component.html</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="archive.hammerfest.submit" datatype="html">
+        <source>Request archive</source>
+        <target state="new">Request archive</target>
+        <note priority="1" from="description">Request an archive for Hammerfest user</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/hammerfest/hammerfest-user.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="archive.hammerfest.error.userNotFound" datatype="html">
+        <source>Hammerfest user not found</source>
+        <target state="new">Hammerfest user not found</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/hammerfest/hammerfest-user.view.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <note priority="1" from="description">Hammerfest user not found error message</note>
+      </trans-unit>
+      <trans-unit id="archive.twinoid.error.userNotFound" datatype="html">
+        <source>Twinoid user not found</source>
+        <target state="new">Twinoid user not found</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/archive/twinoid/twinoid-user.view.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <note priority="1" from="description">Twinoid user not found error message</note>
+      </trans-unit>
+      <trans-unit id="app.settingsNav" datatype="html">
+        <source>Settings</source>
+        <target state="new">Settings</target>
+        <note priority="1" from="description">Top-bar link to the user settings page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-bar.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.registrationLink" datatype="html">
+        <source>Need an account? Register</source>
+        <target state="new">Need an account? Register</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.method.etwin" datatype="html">
+        <source>Sign in with Eternaltwin</source>
+        <target state="translated">Anmelden mit Eternal-Twin</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.passwordRequired" datatype="html">
+        <source> The password is required. </source>
+        <target state="new">
+        The password is required.
+      </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.etwin.submit" datatype="html">
+        <source>Sign in</source>
+        <target state="new">Sign in</target>
+        <note priority="1" from="description">Submit the Eternal-Twin login form label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.etwin.unknownError" datatype="html">
+        <source> Failed to authenticate: please check your credentials. </source>
+        <target state="new">
+    Failed to authenticate: please check your credentials.
+  </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/create-job.component.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.signOut" datatype="html">
+        <source>Sign out</source>
+        <target state="new">Sign out</target>
+        <note priority="1" from="description">Label of the sign out button</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-bar.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.signOut.title" datatype="html">
+        <source>Sign out</source>
+        <target state="new">Sign out</target>
+        <note priority="1" from="description">Title of the sign out button</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-bar.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.registerNav" datatype="html">
+        <source>Register</source>
+        <target state="new">Register</target>
+        <note priority="1" from="description">Top-bar button to the login page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-bar.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.usernameOrEmail" datatype="html">
+        <source>Username</source>
+        <target state="new">Username</target>
+        <note priority="1" from="description">Username field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login.etwin.password" datatype="html">
+        <source>Password</source>
+        <target state="new">Password</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <note priority="1" from="description">Password field label</note>
+      </trans-unit>
+      <trans-unit id="login.usernameOrEmailRequired" datatype="html">
+        <source> The username is required. </source>
+        <target state="new">
+        The username is required.
+      </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/login/login-etwin.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.title" datatype="html">
+        <source>Legal notices</source>
+        <target state="translated">Rechtliche Hinweise</target>
+        <note priority="1" from="description">Title of the legal notices section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.hostingTitle" datatype="html">
+        <source>Web Hosting Provider</source>
+        <target state="translated">Webhosting-Anbieter</target>
+        <note priority="1" from="description">Title of the web hosting provider section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.hostingIntro" datatype="html">
+        <source>Eternaltwin is hosted by OVH. These are their contact details:</source>
+        <target state="translated">Eternal-Twin wird gehostet von
+    OVH. Dies sind ihre Kontaktdetails:</target>
+        <note priority="1" from="description">Introduction paragraph of the web hosting provider section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.hostingNameLabel" datatype="html">
+        <source>Name</source>
+        <target state="translated">Name</target>
+        <note priority="1" from="description">Label for the hosting provider name</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.hostingAddressLabel" datatype="html">
+        <source>Address</source>
+        <target state="translated">Adresse</target>
+        <note priority="1" from="description">Label for the hosting provider address</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.cookiesTitle" datatype="html">
+        <source>Cookies</source>
+        <target state="translated">Cookies</target>
+        <note priority="1" from="description">Title of the section on cookies</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.cookiesBody" datatype="html">
+        <source><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Eternaltwin avoids any non-necessary cookies.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;h3>"/>Necessary cookies<x id="CLOSE_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;/h3>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Eternaltwin uses cookies to support authentication and remember the user's preferred language. Those are first-party cookies required for the website to work. You may still disable them in your browser settings, but this may prevent the website from working.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;h3>"/>Other cookies<x id="CLOSE_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;/h3>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>There are no other cookies: no tracking, no analytics, no advertisement.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></source>
+        <target state="translated"><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Eternal-Twin verzichtet auf alle unwichtigen Cookies.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;h3>"/>Erforderliche Cookies<x id="CLOSE_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;/h3>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Eternal-Twin benutzt Cookies um Authentifizierung und bevorzugte Sprache des Users zu speichern. Diese
+      Cookies von Erstanbietern werden benötigt damit die Webseite richtig funktioniert. Ihr könnt diese immer noch in eurem Browser deaktivieren, aber
+      dies
+      verhindert vielleicht, dass die Webseite richtig funktioniert.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/><x id="START_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;h3>"/>Andere Cookies<x id="CLOSE_HEADING_LEVEL3" ctype="x-h3" equiv-text="&lt;/h3>"/><x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p>"/>Keine anderen Cookies sind vorhanden. Keine Rückverfolgung, keine Analysen, keine Werbung.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p>"/></target>
+        <note priority="1" from="description">Body of the section on cookies</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.personalDataTitle" datatype="html">
+        <source>Personal data</source>
+        <target state="translated">Persönliche Daten</target>
+        <note priority="1" from="description">Title of the personal data section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legal.personalDataBody" datatype="html">
+        <source>Eternaltwin stores user emails for authentication (sign-in and password recovery). No other personal data is stored. We do not share, sell or analyze any kind of personal data.</source>
+        <target state="translated">Eternalfest speichert E-Mail-Adressen für Authentifizierung
+    (Anmeldung und Password-Wiederherstellung). Keine anderen personenbezogenen Daten werden
+    gespeichert. Wir veröffentlichen, verkaufen oder analysieren KEINE personenbezogenen Daten.</target>
+        <note priority="1" from="description">Body of the personal data section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-view.component.html</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.createJob.kind" datatype="html">
+        <source>Task kind</source>
+        <target state="new">Task kind</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/create-job.component.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+        <note priority="1" from="description">Task kind</note>
+      </trans-unit>
+      <trans-unit id="settings.createJob.state" datatype="html">
+        <source>Task state</source>
+        <target state="new">Task state</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/create-job.component.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+        <note priority="1" from="description">Task state</note>
+      </trans-unit>
+      <trans-unit id="settings.createJob.submit" datatype="html">
+        <source>Create job</source>
+        <target state="new">Create job</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/create-job.component.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+        <note priority="1" from="description">Create job</note>
+      </trans-unit>
+      <trans-unit id="games.title" datatype="html">
+        <source>Games</source>
+        <target state="new">Games</target>
+        <note priority="1" from="description">Title of the games section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.eternalfestTitle" datatype="html">
+        <source>Eternalfest</source>
+        <target state="new">Eternalfest</target>
+        <note priority="1" from="description">Title of the Eternalfest game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.eternalfestDescription" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://eternalfest.net/&quot;>"/>Eternalfest<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> is a reimplementation of <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Hammerfest<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/>. It has both the official levels, and new content!</source>
+        <target state="new">
+    <x id="START_LINK" ctype="x-a" equiv-text="&lt;a>"/>Eternalfest<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> is a reimplementation of <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Hammerfest<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/>. It has both the
+    official levels, and new content!</target>
+        <note priority="1" from="description">Description of the Eternalfest game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.eternalfestButton" datatype="html">
+        <source>Play now!</source>
+        <target state="translated">Jetzt spielen !</target>
+        <note priority="1" from="description">Button to access the Eternalfest game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.myhordesTitle" datatype="html">
+        <source>MyHordes</source>
+        <target state="translated">MyHordes</target>
+        <note priority="1" from="description">Title of the MyHordes game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.myhordesDescription" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://myhordes.eu/&quot;>"/>MyHordes<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> is an open implementation of the browser game "Die2Nite" and its other versions by MotionTwin and developed by the community.</source>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a>"/>MyHordes<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> ist eine von der Community entwickelte offene Implementierung des Browser-Spiels "Die Verdammten" und seine anderen Versionen von MotionTwin.</target>
+        <note priority="1" from="description">Description of the MyHordes game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.myhordesStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is still in development.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel befindet sich derzeit noch in der Entwicklung.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the MyHordes game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.myhordesButton" datatype="html">
+        <source>Play now!</source>
+        <target state="translated">Jetzt spielen !</target>
+        <note priority="1" from="description">Button to access the MyHordes game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.directquizTitle" datatype="html">
+        <source>Directquiz</source>
+        <target state="translated">Directquiz</target>
+        <note priority="1" from="description">Title of the Directquiz game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.directquizDescription" datatype="html">
+        <source>Jeu de quiz : votre culture mise à rude épreuve !</source>
+        <target state="new">Jeu de quiz : votre culture mise à rude épreuve !</target>
+        <note priority="1" from="description">Description of the Directquiz game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.directquizStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is available in french only.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel ist nur auf französisch verfügbar.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the Directquiz game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.directquizButton" datatype="html">
+        <source>Play now!</source>
+        <target state="translated">Jetzt spielen !</target>
+        <note priority="1" from="description">Button to access the Directquiz game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.epopotamoTitle" datatype="html">
+        <source>ePopotamo</source>
+        <target state="translated">ePopotamo</target>
+        <note priority="1" from="description">Title of the ePopotamo game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.epopotamoStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is available in french only.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel ist nur auf französisch verfügbar.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the ePopotamo game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.epopotamoButton" datatype="html">
+        <source>Test the alpha!</source>
+        <target state="translated">Teste die Alpha !</target>
+        <note priority="1" from="description">Button to access the ePopotamo game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.dinorpgTitle" datatype="html">
+        <source>DinoRPG</source>
+        <target state="translated">DinoRPG</target>
+        <note priority="1" from="description">Title of the DinoRPG game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.dinorpgDescription" datatype="html">
+        <source>Train your dinoz and set off on an extraordinary adventure...</source>
+        <target state="translated">Entdecke mit deinen Dinoz die einzigartige Welt von Dinoland!</target>
+        <note priority="1" from="description">Description of the DinoRPG game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.dinorpgStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is still in development.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel befindet sich derzeit noch in der Entwicklung.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the DinoRPG game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.dinorpgButton" datatype="html">
+        <target state="translated">Teste die Alpha !</target>
+        <target state="translated">Demnächst...</target>
+        <note priority="1" from="description">Button to access the DinoRPG game</note>
+        <source>Test the alpha!</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.kingdom" datatype="html">
+        <source>EternalKingdom</source>
+        <target state="translated">EternalKingdom</target>
+        <note priority="1" from="description">Title of the Kingdom game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.kingdomDescription" datatype="html">
+        <source>Expand your domain and become emperor!</source>
+        <target state="translated">Erweitere dein Gebiet und werde Kaiser!</target>
+        <note priority="1" from="description">Description of the Kingdom game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.kingdomStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is still in development.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel befindet sich derzeit noch in der Entwicklung.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the Kingdom game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.kingdomButton" datatype="html">
+        <source>Play the alpha!</source>
+        <target state="translated">Teste die Alpha !</target>
+        <note priority="1" from="description">Button to access the Kingdom game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.cafejeuxTitle" datatype="html">
+        <source>CaféJeux</source>
+        <target state="translated">CaféJeux</target>
+        <note priority="1" from="description">Title of the CafeJeux game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.cafejeuxDescription" datatype="html">
+        <source>Jeux multi-joueurs, bonne humeur et défis entre amis !</source>
+        <target state="new">Jeux multi-joueurs, bonne humeur et défis entre amis !</target>
+        <note priority="1" from="description">Description of the CafeJeux game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.cafejeuxStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is still in development.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel befindet sich derzeit noch in der Entwicklung.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the CafeJeux game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.cafejeuxButton" datatype="html">
+        <source>Coming soon...</source>
+        <target state="translated">Demnächst...</target>
+        <note priority="1" from="description">Button to access the CafeJeux game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.emushTitle" datatype="html">
+        <source>eMush</source>
+        <target state="translated">eMush</target>
+        <note priority="1" from="description">Title of the eMush game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.emushDescription" datatype="html">
+        <source>Co-operative multiplayer space survival and escape game</source>
+        <target state="new">Co-operative multiplayer space survival and escape game</target>
+        <note priority="1" from="description">Description of the eMush game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.emushStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is still in development.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel befindet sich derzeit noch in der Entwicklung.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the eMush game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.emushButton" datatype="html">
+        <source>Test the alpha!</source>
+        <target state="translated">Teste die Alpha !</target>
+        <note priority="1" from="description">Button to access the eMush game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.neoparcTitle" datatype="html">
+        <source>Neoparc</source>
+        <target state="translated">Neoparc</target>
+        <note priority="1" from="description">Title of the Neoparc game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.neoparcDescription" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://neoparc.eternaltwin.org/&quot;>"/>Neoparc<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> is a fresh implementation of <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dinoparc<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/>. Raise your Dinoz in this improved version!</source>
+        <target state="translated"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://neoparc.eternaltwin.org/&quot;>"/>Neoparc<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a>"/> ist eine neue Implementierung von <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dinoparc<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/>. Erziehe deine Dinoz in dieser verbesserten Version!</target>
+        <note priority="1" from="description">Description of the Neoparc game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.neoparcButton" datatype="html">
+        <source>Play now!</source>
+        <target state="translated">Jetzt spielen !</target>
+        <note priority="1" from="description">Button to access the Neoparc game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.labruteTitle" datatype="html">
+        <source>My Brute</source>
+        <target state="translated">Mein Brutalo</target>
+        <note priority="1" from="description">Title of the Labrute game description</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.labruteDescription" datatype="html">
+        <source>A free combat game: Create the most brutal fighter ever!</source>
+        <target state="new">A free combat game: Create the most brutal fighter ever!</target>
+        <note priority="1" from="description">Description of the Labrute game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.labruteStatus" datatype="html">
+        <source><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>This game is still in development.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="translated"><x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/>Dieses Spiel befindet sich derzeit noch in der Entwicklung.<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Current status of the Labrute game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.labruteButton" datatype="html">
+        <source>Play now!</source>
+        <target state="translated">Jetzt spielen !</target>
+        <note priority="1" from="description">Button to access the Labrute game</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.moreTitle" datatype="html">
+        <source>More to come</source>
+        <target state="translated">More to come</target>
+        <note priority="1" from="description">Title of the "more games" section</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="games.moreDescription" datatype="html">
+        <source>This section will be expanded as new games are published online.</source>
+        <target state="new">This section will be expanded
+    as new games are published online.</target>
+        <note priority="1" from="description">Explanation that more games will be added to the list</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/games/games.component.html</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.addModerator.userLabel" datatype="html">
+        <source>New moderator</source>
+        <target state="new">New moderator</target>
+        <note priority="1" from="description">Label for the new moderator user selection</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/add-moderator.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.addModerator.submit" datatype="html">
+        <source>Add moderator</source>
+        <target state="new">Add moderator</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/add-moderator.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.addModerator.unknownError" datatype="html">
+        <source>Moderator addition failure: unknown server error.</source>
+        <target state="new">
+    Moderator addition failure: unknown server error.
+  </target>
+        <note priority="1" from="description">Error message displayed when the server rejects the moderator addition</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/add-moderator.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.deleteModerator.submit" datatype="html">
+        <source>Delete moderator</source>
+        <target state="new">Delete moderator</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/delete-moderator.component.html</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.deleteModerator.unknownError" datatype="html">
+        <source> Moderator deletion failure: unknown server error. </source>
+        <target state="new">
+    Moderator deletion failure: unknown server error.
+  </target>
+        <note priority="1" from="description">Error message displayed when the server rejects the moderator deletion</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/delete-moderator.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.homeTitle" datatype="html">
+        <source> Forum </source>
+        <target state="new">
+    Forum
+  </target>
+        <note priority="1" from="description">Title of the main page of the forum</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-home.component.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newPostLink" datatype="html">
+        <source>Reply</source>
+        <target state="new">Reply</target>
+        <note priority="1" from="description">Link to the thread reply (new post) page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-thread.component.html</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newPostLink.guest" datatype="html">
+        <source>Sign in to reply</source>
+        <target state="new">Sign in to reply</target>
+        <note priority="1" from="description">Link to the thread reply (new post) page for guests (redirect through login)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-thread.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.error.threadNotFound" datatype="html">
+        <source>Forum thread not found</source>
+        <target state="new">Forum thread not found</target>
+        <note priority="1" from="description">Forum thread not found error message</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-post.component.html</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-thread.component.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThreadLink" datatype="html">
+        <source>New thread</source>
+        <target state="new">New thread</target>
+        <note priority="1" from="description">Link to the thread creation page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-section.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThreadLink.guest" datatype="html">
+        <source>Sign in to create a new thread</source>
+        <target state="new">Sign in to create a new thread</target>
+        <note priority="1" from="description">Link to the thread creation page for guests (redirect through login)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-section.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.moderatorsTitle" datatype="html">
+        <source>Moderators</source>
+        <target state="new">Moderators</target>
+        <note priority="1" from="description">Title of the moderator list section (on a section page)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-section.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.noModerators" datatype="html">
+        <source> There are no users with elevated privilege on this forum section. Only administrators can manage this section. </source>
+        <target state="new">
+          There are no users with elevated privilege on this forum section. Only administrators can manage this section.
+        </target>
+        <note priority="1" from="description">Message indicating that the thread section moderator list is empty</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-section.component.html</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.error.sectionNotFound" datatype="html">
+        <source>Forum section not found</source>
+        <target state="new">Forum section not found</target>
+        <note priority="1" from="description">Forum section not found error message</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/forum-section.component.html</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newPost.title" datatype="html">
+        <source>Post a reply for <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/><x id="INTERPOLATION" equiv-text="{{thread.title}}"/><x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="new">Post a reply for <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/><x id="INTERPOLATION" equiv-text="{{thread.title}}"/><x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Title for the thread reply (new post) form</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-post.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newPost.content" datatype="html">
+        <source>Body</source>
+        <target state="new">Body</target>
+        <note priority="1" from="description">Content of the thread reply (new post)</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-post.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newPost.submit" datatype="html">
+        <source>Post the reply</source>
+        <target state="new">Post the reply</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-post.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newPost.unknownError" datatype="html">
+        <source> Post creation failure: unknown server error on reply. </source>
+        <target state="new">
+            Post creation failure: unknown server error on reply.
+          </target>
+        <note priority="1" from="description">Error message displayed when the server rejects the new post</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-post.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.title" datatype="html">
+        <source>New thread in <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/><x id="INTERPOLATION" equiv-text="{{section.displayName}}"/><x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></source>
+        <target state="new">New thread in <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em>"/><x id="INTERPOLATION" equiv-text="{{section.displayName}}"/><x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em>"/></target>
+        <note priority="1" from="description">Title for the thread creation form</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.titleLabel" datatype="html">
+        <source>Thread title</source>
+        <target state="new">Thread title</target>
+        <note priority="1" from="description">Title of the new thread</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.titleRequired" datatype="html">
+        <source> The title is required. </source>
+        <target state="new">
+                The title is required.
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.titleMinLength" datatype="html">
+        <source> The title must be at least <x id="INTERPOLATION" equiv-text="{{$ForumThreadTitle.minLength}}"/> characters long. </source>
+        <target state="new">
+                The title must be at least <x id="INTERPOLATION" equiv-text="{{$ForumThreadTitle.minLength}}"/> characters long.
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.titleMaxLength" datatype="html">
+        <source> The title must be at most <x id="INTERPOLATION" equiv-text="{{$ForumThreadTitle.maxLength}}"/> characters long. </source>
+        <target state="new">
+                The title must be at most <x id="INTERPOLATION" equiv-text="{{$ForumThreadTitle.maxLength}}"/> characters long.
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.content" datatype="html">
+        <source>Body</source>
+        <target state="new">Body</target>
+        <note priority="1" from="description">Content of the first post of the new thread</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.submit" datatype="html">
+        <source>Create a new thread</source>
+        <target state="new">Create a new thread</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.newThread.unknownError" datatype="html">
+        <source> Thread creation error: unknown server error on creation. </source>
+        <target state="new">
+            Thread creation error: unknown server error on creation.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/new-forum-thread.component.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.post.editLink" datatype="html">
+        <source>Edit</source>
+        <target state="new">Edit</target>
+        <note priority="1" from="description">Link to the post edition page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/short-post/short-forum-post.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.post.deleted" datatype="html">
+        <source>Deleted post</source>
+        <target state="new">Deleted post</target>
+        <note priority="1" from="description">Message replacing the content of a deleted post</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/short-post/short-forum-post.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.post.title" datatype="html">
+        <source>Update post in <x id="INTERPOLATION" equiv-text="{{post.thread.title}}"/>, by <x id="START_TAG_ETWIN_FORUM_ACTOR" ctype="x-etwin_forum_actor" equiv-text="&lt;etwin-forum-actor [actor]=&quot;post.author&quot;>"/><x id="CLOSE_TAG_ETWIN_FORUM_ACTOR" ctype="x-etwin_forum_actor" equiv-text="&lt;/etwin-forum-actor>"/>, at <x id="INTERPOLATION_1" equiv-text="{{post.ctime | date : &quot;short&quot;}}"/></source>
+        <target state="new">Update post in <x id="INTERPOLATION" equiv-text="{{post.thread.title}}"/>, by <x id="START_TAG_ETWIN-FORUM-ACTOR" ctype="x-etwin-forum-actor" equiv-text="&lt;etwin-forum-actor>"/><x id="CLOSE_TAG_ETWIN-FORUM-ACTOR" ctype="x-etwin-forum-actor" equiv-text="&lt;/etwin-forum-actor>"/>, at <x id="INTERPOLATION_1" equiv-text="{{post.ctime | date : &quot;short&quot;}}"/></target>
+        <note priority="1" from="description">Title for the post details and edition page</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/update-forum-post.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.updatePost.hideContent" datatype="html">
+        <source>Hide message content</source>
+        <target state="new">Hide message content</target>
+        <note priority="1" from="description">Label for the checkbox to update the forum post and hide (soft remove) its content</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/update-forum-post.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.updatePost.moderation" datatype="html">
+        <source>Moderation warning</source>
+        <target state="new">Moderation warning</target>
+        <note priority="1" from="description">Label to update the moderation warning linked to a post</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/update-forum-post.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.updatePost.comment" datatype="html">
+        <source>Comment describing the reason of the update</source>
+        <target state="new">Comment describing the reason of the update</target>
+        <note priority="1" from="description">Label for the comment explaining why a post was updated</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/update-forum-post.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.updatePost.submit" datatype="html">
+        <source>Update post</source>
+        <target state="new">Update post</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/update-forum-post.component.html</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forum.updatePost.unknownError" datatype="html">
+        <source> Post update failure: unknown server error. </source>
+        <target state="new"> Post update failure: unknown server error. </target>
+        <note priority="1" from="description">Error message displayed when the server rejects the post update</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/forum/update-forum-post.component.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.label" datatype="html">
+        <source>New display name</source>
+        <target state="new">New display name</target>
+        <note priority="1" from="description">New display name field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.info" datatype="html">
+        <source>You can change your display name once every 30 days. You can use any letter, spaces and parenthesis. Your current name is: <x id="INTERPOLATION" equiv-text="{{user.displayName.current.value}}"/>. </source>
+        <target state="new">You can change your display name once every 30 days. You can use any letter, spaces and parenthesis. Your current name is: <x id="INTERPOLATION" equiv-text="{{user.displayName.current.value}}"/>. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.minLength" datatype="html">
+        <source> The display name must be at least <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.minLength}}"/> characters long. </source>
+        <target state="new"> The display name must be at least <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.minLength}}"/> characters long. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.maxLength" datatype="html">
+        <source> The display name must be at most <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.maxLength}}"/> characters long. </source>
+        <target state="new"> The display name must be at most <x id="INTERPOLATION" equiv-text="{{$UserDisplayName.maxLength}}"/> characters long. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.pattern" datatype="html">
+        <source> The display name can only use letters, spaces or parenthesis. </source>
+        <target state="new"> The display name can only use letters, spaces or parenthesis. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.submit" datatype="html">
+        <source>Update my display name</source>
+        <target state="new">Update my display name</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.displayName.unknownError" datatype="html">
+        <source> Update error: the display name is invalid or was changed too recently. </source>
+        <target state="new"> Update error: the display name is invalid or was changed too recently. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.label" datatype="html">
+        <source>New username</source>
+        <target state="new">New username</target>
+        <note priority="1" from="description">New username field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.info" datatype="html">
+        <source>You can change your username once every 10 days. You can only use the letters a-z and digits. Your current username is: <x id="INTERPOLATION" equiv-text="{{username}}"/>.</source>
+        <target state="new">You can change your username once every 10 days. You can only use the letters a-z and digits. Your current username is: <x id="INTERPOLATION" equiv-text="{{username}}"/>.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.nousername" datatype="html">
+        <source>You do not have any username currently. You can only use the letters a-z and digits.</source>
+        <target state="new">You do not have any username currently. You can only use the letters a-z and digits.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.minLength" datatype="html">
+        <source> The username must be at least <x id="INTERPOLATION" equiv-text="{{$RawUsername.minLength}}"/> characters long. </source>
+        <target state="new"> The username must be at least <x id="INTERPOLATION" equiv-text="{{$RawUsername.minLength}}"/> characters long. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.maxLength" datatype="html">
+        <source> The username must be at most <x id="INTERPOLATION" equiv-text="{{$RawUsername.maxLength}}"/> characters long. </source>
+        <target state="new"> The username must be at most <x id="INTERPOLATION" equiv-text="{{$RawUsername.maxLength}}"/> characters long. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.pattern" datatype="html">
+        <source> The username can only use the lowercase english letters "a-z" and digits "0-9" (it must start with a letter). </source>
+        <target state="new"> The username can only use the lowercase english letters "a-z" and digits "0-9" (it must start with a letter). </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.submit" datatype="html">
+        <source>Update my username</source>
+        <target state="new">Update my username</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.username.unknownError" datatype="html">
+        <source> Update error: the username is invalid, was changed too recently or is already used. </source>
+        <target state="new"> Update error: the username is invalid, was changed too recently or is already used. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.password.label" datatype="html">
+        <source>New password</source>
+        <target state="new">New password</target>
+        <note priority="1" from="description">New password field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">92</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.passwordConfirmation.label" datatype="html">
+        <source>New password confirmation</source>
+        <target state="new">New password confirmation</target>
+        <note priority="1" from="description">Password confirmation field label</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.passwordConfirmation.required" datatype="html">
+        <source> The password confirmation is required. </source>
+        <target state="new"> The password confirmation is required. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.passwordConfirmation.match" datatype="html">
+        <source> The password confirmation does not match the password. </source>
+        <target state="new"> The password confirmation does not match the password. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.password.submit" datatype="html">
+        <source>Update my password</source>
+        <target state="new">Update my password</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="settings.password.unknownError" datatype="html">
+        <source> Update error: the password is invalid or was changed too recently (10 minutes). </source>
+        <target state="new"> Update error: the password is invalid or was changed too recently (10 minutes). </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/settings/settings-view.component.html</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/users/user-view.component.html</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.deleteUser.submit" datatype="html">
+        <source>Delete user</source>
+        <target state="new">Delete user</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/delete-user-button.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="shared.deleteUser.unknownError" datatype="html">
+        <source> Delete error (unknown reason). </source>
+        <target state="new"> Delete error (unknown reason). </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/delete-user-button.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.menu.shouldCompleteProfile" datatype="html">
+        <source> Missing Eternaltwin username or password: you risk losing your account! Configure them in the settings. </source>
+        <target state="new"> You need to fill in your login details in order for it to be available after the MT games have stopped. </target>
+        <note priority="1" from="description">Text of the shouldCompleteProfile</note>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/etwin-bar.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="socials.modMessageHeader" datatype="html">
+        <source><x id="TAG_IMG" ctype="image" equiv-text="&lt;img src=&quot;assets/icons/warning.png&quot;>"/>Message from a moderator</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/socials/flag-style/flag-style.component.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+        <note from="description" priority="1">Header for the Moderation flag message</note>
+      </trans-unit>
+      <trans-unit id="socials.adminMessageHeader" datatype="html">
+        <source><x id="TAG_IMG" ctype="image" equiv-text="&lt;img src=&quot;assets/icons/adminAnnounce.png&quot;>"/>Official message from an administrator</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/socials/flag-style/flag-style.component.html</context>
+          <context context-type="linenumber">4,31</context>
+        </context-group>
+        <note from="description" priority="1">Header for the Admin flag message</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

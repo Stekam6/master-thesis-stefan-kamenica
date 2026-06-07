@@ -1,0 +1,908 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "www.dinorpg.com",
+      "id": "649496",
+      "display_name": "todo"
+    }
+  },
+  "dinoz": [
+    {
+      "name": "Napou",
+      "level": 42,
+      "skin_check": "89VGdo1T3kJv4000",
+      "elements": {
+        "fire": 5,
+        "wood": 9,
+        "water": 24,
+        "thunder": 0,
+        "air": 5
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "SangChaud",
+        "Sauvagerie",
+        "Endurance",
+        "Croissance",
+        "RenfortsKorgon",
+        "Acrobate",
+        "Cocon",
+        "Perception",
+        "CanonAEau",
+        "Mutation",
+        "CoupsSournois",
+        "PocheVentrale",
+        "Gel",
+        "KarateSousMarin",
+        "DoucheEcossaise",
+        "Sumo",
+        "ZeroAbsolu",
+        "GriffesEmpoisonnes",
+        "CloneAqueux",
+        "EntrainementSousMarin",
+        "Petrification",
+        "RayonKaarSher",
+        "Agilite",
+        "Strategie",
+        "Cueillette",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Psyko-rock",
+      "level": 29,
+      "skin_check": "59pZCUnxrCv12000",
+      "elements": {
+        "fire": 7,
+        "wood": 5,
+        "water": 2,
+        "thunder": 14,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "CouleeDeLave",
+        "Sauvagerie",
+        "Endurance",
+        "Croissance",
+        "CanonAEau",
+        "Mutation",
+        "Focus",
+        "Celerite",
+        "CoupDouble",
+        "AttaqueEclair",
+        "Regenerescence",
+        "DanseFoudroyante",
+        "Foudre",
+        "PlanDeCarriere",
+        "AuraHermetique",
+        "Agilite",
+        "Rock"
+      ]
+    },
+    {
+      "name": "Banana",
+      "level": 17,
+      "skin_check": "A94oddK4ZcoPV000",
+      "elements": {
+        "fire": 3,
+        "wood": 11,
+        "water": 2,
+        "thunder": 1,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "Endurance",
+        "Sauvagerie",
+        "Fouille",
+        "ExpertEnFouille",
+        "Detective",
+        "Archeologue",
+        "Mutation",
+        "Intelligence",
+        "Agilite"
+      ]
+    },
+    {
+      "name": "Surf",
+      "level": 29,
+      "skin_check": "89494piY2JWCv000",
+      "elements": {
+        "fire": 6,
+        "wood": 5,
+        "water": 16,
+        "thunder": 1,
+        "air": 2
+      },
+      "skills": [
+        "Colere",
+        "SangChaud",
+        "Furie",
+        "CoeurArdent",
+        "Endurance",
+        "Croissance",
+        "Fouille",
+        "CanonAEau",
+        "Mutation",
+        "PocheVentrale",
+        "Gel",
+        "KarateSousMarin",
+        "DoucheEcossaise",
+        "Sumo",
+        "GriffesEmpoisonnes",
+        "CloneAqueux",
+        "SangAcide",
+        "Celerite",
+        "Strategie"
+      ]
+    },
+    {
+      "name": "Flamme",
+      "level": 23,
+      "skin_check": "89zkT8PTIavXh000",
+      "elements": {
+        "fire": 1,
+        "wood": 3,
+        "water": 12,
+        "thunder": 5,
+        "air": 3
+      },
+      "skills": [
+        "Colere",
+        "Endurance",
+        "Fouille",
+        "Perception",
+        "CanonAEau",
+        "Mutation",
+        "ApprentiPecheur",
+        "KarateSousMarin",
+        "PecheurConfirme",
+        "MaitrePecheur",
+        "Celerite",
+        "CoupDouble",
+        "PlanDeCarriere",
+        "Strategie",
+        "Cueillette"
+      ]
+    },
+    {
+      "name": "Soleil",
+      "level": 11,
+      "skin_check": "59RU5O2RePoE8000",
+      "elements": {
+        "fire": 4,
+        "wood": 2,
+        "water": 1,
+        "thunder": 3,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "Endurance",
+        "Mutation",
+        "Intelligence",
+        "Agilite",
+        "Rock"
+      ]
+    },
+    {
+      "name": "Bulle",
+      "level": 15,
+      "skin_check": "89uExPfeMlUH3000",
+      "elements": {
+        "fire": 1,
+        "wood": 3,
+        "water": 10,
+        "thunder": 2,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "Vignes",
+        "Mutation",
+        "PocheVentrale",
+        "KarateSousMarin",
+        "GriffesEmpoisonnes",
+        "Sumo",
+        "CloneAqueux",
+        "Celerite"
+      ]
+    },
+    {
+      "name": "Mahamutic",
+      "level": 80,
+      "skin_check": "F9VGaxQrB9lMG000",
+      "elements": {
+        "fire": 2,
+        "wood": 38,
+        "water": 48,
+        "thunder": 8,
+        "air": 4
+      },
+      "skills": [
+        "Colere",
+        "ProteinesDinozienne",
+        "Carapace",
+        "Sauvagerie",
+        "Endurance",
+        "Vignes",
+        "RenfortsKorgon",
+        "Sympathique",
+        "Tenacite",
+        "Croissance",
+        "EtatPrimal",
+        "InstinctSauvage",
+        "LargeMachoire",
+        "Acrobate",
+        "HeritageFaroe",
+        "Charisme",
+        "EspritGorilloz",
+        "Ingenieur",
+        "OxygenationMusculaire",
+        "Vert",
+        "SourceDeVie",
+        "AcideLactique",
+        "BouclierDinoz",
+        "ForceControl",
+        "LancerDeRoche",
+        "PeauDeFer",
+        "RiviereDeVie",
+        "ReceptacleAqueux",
+        "CanonAEau",
+        "Mutation",
+        "Perception",
+        "KarateSousMarin",
+        "PocheVentrale",
+        "ApprentiPecheur",
+        "CoupsSournois",
+        "Gel",
+        "DoucheEcossaise",
+        "GriffesEmpoisonnes",
+        "EntrainementSousMarin",
+        "Acupuncture",
+        "Sapeur",
+        "ZeroAbsolu",
+        "SansPitie",
+        "Petrification",
+        "Sumo",
+        "CloneAqueux",
+        "PecheurConfirme",
+        "SangAcide",
+        "RayonKaarSher",
+        "EntrainementSousMarinAvance",
+        "MaitreNageur",
+        "EauDivine",
+        "Bleu",
+        "DieteChromatique",
+        "Abysse",
+        "BanniDesDieux",
+        "VitaliteMarine",
+        "Celerite",
+        "CoupDouble",
+        "SoutienMoral",
+        "StimulationCardiaque",
+        "Mistral",
+        "Invocateur",
+        "Ecrasement",
+        "LimiteBrisee"
+      ]
+    },
+    {
+      "name": "napou",
+      "level": 29,
+      "skin_check": "895Wm1sUl7gs8000",
+      "elements": {
+        "fire": 6,
+        "wood": 2,
+        "water": 18,
+        "thunder": 2,
+        "air": 2
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "SangChaud",
+        "CoeurArdent",
+        "Carapace",
+        "Perception",
+        "CanonAEau",
+        "Mutation",
+        "CoupsSournois",
+        "PocheVentrale",
+        "Gel",
+        "KarateSousMarin",
+        "DoucheEcossaise",
+        "Sumo",
+        "GriffesEmpoisonnes",
+        "CloneAqueux",
+        "EntrainementSousMarin",
+        "Petrification",
+        "Celerite",
+        "Agilite"
+      ]
+    },
+    {
+      "name": "Bubulle",
+      "level": 43,
+      "skin_check": "89tiIsiv22dV6000",
+      "elements": {
+        "fire": 4,
+        "wood": 3,
+        "water": 30,
+        "thunder": 5,
+        "air": 7
+      },
+      "skills": [
+        "Colere",
+        "SangChaud",
+        "Furie",
+        "Carapace",
+        "Vignes",
+        "CanonAEau",
+        "Perception",
+        "Mutation",
+        "CoupsSournois",
+        "Gel",
+        "KarateSousMarin",
+        "PocheVentrale",
+        "DoucheEcossaise",
+        "GriffesEmpoisonnes",
+        "EntrainementSousMarin",
+        "Petrification",
+        "Acupuncture",
+        "Sumo",
+        "Sapeur",
+        "ZeroAbsolu",
+        "CloneAqueux",
+        "RayonKaarSher",
+        "EntrainementSousMarinAvance",
+        "MaitreNageur",
+        "Celerite",
+        "CoupDouble",
+        "PlanDeCarriere",
+        "Mistral",
+        "Tornade",
+        "VentVif",
+        "FormeVaporeuse"
+      ]
+    },
+    {
+      "name": "Bloup",
+      "level": 43,
+      "skin_check": "89E7szCwyb2Ng000",
+      "elements": {
+        "fire": 8,
+        "wood": 5,
+        "water": 25,
+        "thunder": 4,
+        "air": 4
+      },
+      "skills": [
+        "Colere",
+        "SangChaud",
+        "Furie",
+        "AuraIncandescente",
+        "Carapace",
+        "Vignes",
+        "EtatPrimal",
+        "CanonAEau",
+        "Perception",
+        "Mutation",
+        "CoupsSournois",
+        "Gel",
+        "KarateSousMarin",
+        "PocheVentrale",
+        "ApprentiPecheur",
+        "DoucheEcossaise",
+        "GriffesEmpoisonnes",
+        "EntrainementSousMarin",
+        "Petrification",
+        "Acupuncture",
+        "Sumo",
+        "Sapeur",
+        "ZeroAbsolu",
+        "CloneAqueux",
+        "RayonKaarSher",
+        "EntrainementSousMarinAvance",
+        "Celerite",
+        "CoupDouble",
+        "Mistral",
+        "Tornade"
+      ]
+    },
+    {
+      "name": "Grouhmpf",
+      "level": 43,
+      "skin_check": "19awUBqAlDu78000",
+      "elements": {
+        "fire": 42,
+        "wood": 5,
+        "water": 2,
+        "thunder": 3,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "Force",
+        "SouffleArdent",
+        "Charge",
+        "SangChaud",
+        "Furie",
+        "ChasseurDeGoupignon",
+        "ArtsMartiaux",
+        "Sieste",
+        "Kamikaze",
+        "ChasseurDeGeant",
+        "Vigilance",
+        "BouleDeFeu",
+        "Waikikido",
+        "AuraIncandescente",
+        "CoeurArdent",
+        "CouleeDeLave",
+        "Vengeance",
+        "Combustion",
+        "PaumeChalumeau",
+        "SelfControl",
+        "ChasseurDeDragon",
+        "Meteores",
+        "ChefDeGuerre",
+        "Belier",
+        "Torche",
+        "Brave",
+        "Carapace",
+        "Vignes",
+        "Sympathique",
+        "Mutation",
+        "Celerite",
+        "CoupDouble",
+        "ChargeCornue"
+      ]
+    },
+    {
+      "name": "TID I",
+      "level": 4,
+      "skin_check": "83n74CnF6mMN8000",
+      "elements": {
+        "fire": 0,
+        "wood": 1,
+        "water": 3,
+        "thunder": 1,
+        "air": 0
+      },
+      "skills": [
+        "Carapace",
+        "Mutation",
+        "Celerite"
+      ]
+    },
+    {
+      "name": "TID II",
+      "level": 4,
+      "skin_check": "83YFgNrLTwgmt000",
+      "elements": {
+        "fire": 0,
+        "wood": 1,
+        "water": 4,
+        "thunder": 0,
+        "air": 0
+      },
+      "skills": [
+        "Carapace",
+        "Mutation"
+      ]
+    },
+    {
+      "name": "Cumulonimbus",
+      "level": 13,
+      "skin_check": "79tkCfjOfTrFA000",
+      "elements": {
+        "fire": 2,
+        "wood": 1,
+        "water": 7,
+        "thunder": 3,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "CanonAEau",
+        "Mutation",
+        "Perception",
+        "PocheVentrale",
+        "KarateSousMarin",
+        "Celerite",
+        "Intelligence"
+      ]
+    },
+    {
+      "name": "Prof",
+      "level": 15,
+      "skin_check": "690Z5ITykYqjb000",
+      "elements": {
+        "fire": 6,
+        "wood": 1,
+        "water": 1,
+        "thunder": 2,
+        "air": 7
+      },
+      "skills": [
+        "Colere",
+        "SangChaud",
+        "Sieste",
+        "CoeurArdent",
+        "Carapace",
+        "Mutation",
+        "Celerite",
+        "Intelligence",
+        "Mistral",
+        "TaiChi",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "TID I",
+      "level": 7,
+      "skin_check": "965xiDc4QURTq000",
+      "elements": {
+        "fire": 4,
+        "wood": 1,
+        "water": 1,
+        "thunder": 3,
+        "air": 2
+      },
+      "skills": [
+        "Force",
+        "Colere",
+        "GriffesEnflammees",
+        "Celerite",
+        "Strategie"
+      ]
+    },
+    {
+      "name": "TID II",
+      "level": 5,
+      "skin_check": "941S9N7qymdP7000",
+      "elements": {
+        "fire": 2,
+        "wood": 3,
+        "water": 2,
+        "thunder": 1,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "Sauvagerie",
+        "Mutation"
+      ]
+    },
+    {
+      "name": "Terreur",
+      "level": 16,
+      "skin_check": "19vnqtVC2uAKy000",
+      "elements": {
+        "fire": 16,
+        "wood": 2,
+        "water": 1,
+        "thunder": 0,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "SouffleArdent",
+        "SangChaud",
+        "Furie",
+        "BouleDeFeu",
+        "AuraIncandescente",
+        "CoeurArdent",
+        "CouleeDeLave",
+        "Carapace",
+        "Mutation",
+        "ChargeCornue"
+      ]
+    },
+    {
+      "name": "Horreur",
+      "level": 16,
+      "skin_check": "19McxrIDZUn4l000",
+      "elements": {
+        "fire": 14,
+        "wood": 3,
+        "water": 2,
+        "thunder": 0,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "SouffleArdent",
+        "SangChaud",
+        "Furie",
+        "AuraIncandescente",
+        "CoeurArdent",
+        "Carapace",
+        "Vignes",
+        "Mutation",
+        "ChargeCornue"
+      ]
+    },
+    {
+      "name": "Destruction",
+      "level": 16,
+      "skin_check": "19kmIgGGobCtD000",
+      "elements": {
+        "fire": 7,
+        "wood": 4,
+        "water": 1,
+        "thunder": 2,
+        "air": 3
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "SouffleArdent",
+        "SangChaud",
+        "Carapace",
+        "Vignes",
+        "Sympathique",
+        "Mutation",
+        "Celerite",
+        "Agilite",
+        "Esquive",
+        "ChargeCornue"
+      ]
+    },
+    {
+      "name": "Mister fission",
+      "level": 21,
+      "skin_check": "59UD1SYmW8qXw000",
+      "elements": {
+        "fire": 3,
+        "wood": 0,
+        "water": 0,
+        "thunder": 17,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "Force",
+        "Focus",
+        "Intelligence",
+        "Celerite",
+        "Paratonnerre",
+        "CoupDouble",
+        "Concentration",
+        "AttaqueEclair",
+        "PremiersSoins",
+        "Medecine",
+        "FissionElementaire",
+        "Adrenaline",
+        "CrocsDiamant",
+        "Marchand",
+        "Agilite",
+        "Rock"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 5,
+      "skin_check": "34qnlAItRzLAv000",
+      "elements": {
+        "fire": 0,
+        "wood": 0,
+        "water": 1,
+        "thunder": 5,
+        "air": 0
+      },
+      "skills": [
+        "Mutation",
+        "Celerite",
+        "Focus",
+        "Intelligence"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 7,
+      "skin_check": "56IZOdfXwagsk000",
+      "elements": {
+        "fire": 2,
+        "wood": 0,
+        "water": 0,
+        "thunder": 5,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "Celerite",
+        "Focus",
+        "Intelligence",
+        "Rock"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85vVkYiwibD2P000",
+      "elements": {
+        "fire": 0,
+        "wood": 0,
+        "water": 5,
+        "thunder": 1,
+        "air": 1
+      },
+      "skills": [
+        "CanonAEau",
+        "Mutation",
+        "Perception",
+        "Intelligence",
+        "Agilite"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85jU7W88BsGr3000",
+      "elements": {
+        "fire": 0,
+        "wood": 2,
+        "water": 4,
+        "thunder": 1,
+        "air": 0
+      },
+      "skills": [
+        "Carapace",
+        "CanonAEau",
+        "Mutation",
+        "Intelligence"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85OSmsVECuiNJ000",
+      "elements": {
+        "fire": 0,
+        "wood": 1,
+        "water": 4,
+        "thunder": 1,
+        "air": 1
+      },
+      "skills": [
+        "Carapace",
+        "CanonAEau",
+        "Mutation",
+        "Intelligence",
+        "Agilite"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85NLjxDF9USpO000",
+      "elements": {
+        "fire": 0,
+        "wood": 0,
+        "water": 5,
+        "thunder": 1,
+        "air": 1
+      },
+      "skills": [
+        "CanonAEau",
+        "Mutation",
+        "Perception",
+        "Intelligence",
+        "Agilite"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 7,
+      "skin_check": "86oElmmseTFRg000",
+      "elements": {
+        "fire": 1,
+        "wood": 2,
+        "water": 4,
+        "thunder": 0,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "Sauvagerie",
+        "CanonAEau",
+        "Mutation",
+        "Agilite"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85FGMh0pF9N4k000",
+      "elements": {
+        "fire": 4,
+        "wood": 0,
+        "water": 2,
+        "thunder": 1,
+        "air": 0
+      },
+      "skills": [
+        "Force",
+        "Colere",
+        "GriffesEnflammees",
+        "Intelligence"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85IRmleXrusYD000",
+      "elements": {
+        "fire": 0,
+        "wood": 3,
+        "water": 3,
+        "thunder": 1,
+        "air": 0
+      },
+      "skills": [
+        "Carapace",
+        "Endurance",
+        "Sauvagerie",
+        "CanonAEau",
+        "Intelligence"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 7,
+      "skin_check": "86chY2JkzhOZU000",
+      "elements": {
+        "fire": 0,
+        "wood": 0,
+        "water": 6,
+        "thunder": 1,
+        "air": 1
+      },
+      "skills": [
+        "CanonAEau",
+        "Mutation",
+        "Perception",
+        "Intelligence",
+        "Mistral"
+      ]
+    },
+    {
+      "name": "Sacrifice",
+      "level": 6,
+      "skin_check": "85BYUxXs2jnwr000",
+      "elements": {
+        "fire": 3,
+        "wood": 0,
+        "water": 4,
+        "thunder": 0,
+        "air": 0
+      },
+      "skills": [
+        "Force",
+        "Colere",
+        "GriffesEnflammees",
+        "Mutation",
+        "Perception"
+      ]
+    }
+  ]
+}

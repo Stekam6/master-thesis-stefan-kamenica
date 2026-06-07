@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "en.dinorpg.com",
+      "id": "788229",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "1150246",
+  "skills": [
+    "Colere",
+    "SangChaud",
+    "Sieste",
+    "SelfControl",
+    "Carapace",
+    "Sauvagerie",
+    "Vignes",
+    "RenfortsKorgon",
+    "Sympathique",
+    "Acrobate",
+    "EtatPrimal",
+    "InstinctSauvage",
+    "Choc",
+    "RiviereDeVie",
+    "Mutation",
+    "PocheVentrale",
+    "Sumo",
+    "Focus",
+    "Intelligence",
+    "Celerite",
+    "Concentration",
+    "CoupDouble",
+    "AttaqueEclair",
+    "PremiersSoins",
+    "Foudre",
+    "Adrenaline",
+    "VoieDeGaia",
+    "VoieDeKaos",
+    "DanseFoudroyante",
+    "Embuche",
+    "PlanDeCarriere",
+    "CrepusculeFlambloyant",
+    "Surcharge",
+    "AubeFeuillue",
+    "Agilite",
+    "Saut",
+    "Esquive",
+    "Elasticite",
+    "CompetenceDouble"
+  ]
+}

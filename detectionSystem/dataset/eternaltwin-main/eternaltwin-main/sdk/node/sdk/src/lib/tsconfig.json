@@ -1,0 +1,25 @@
+{
+  "extends": "../../../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "strictFunctionTypes": true,
+    "rootDir": ".",
+    "outDir": "../../lib"
+  },
+  "include": [
+    "./**/*.mts"
+  ],
+  "exclude": [],
+  "references": [
+    {
+      "path": "../../../client/src/lib"
+    },
+    {
+      "path": "../../../../../packages/core/src/lib"
+    },
+    {
+      "path": "../../../../../packages/oauth-client-http/src/lib"
+    }
+  ]
+}

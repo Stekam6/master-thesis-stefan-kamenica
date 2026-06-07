@@ -1,0 +1,16 @@
+[package]
+name = "composer_metadata_minifier"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "composer/metadata-minifier port to Rust"
+documentation = "https://github.com/eternaltwin/eternaltwin"
+homepage = "https://github.com/eternaltwin/eternaltwin"
+repository = "https://github.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["php", "packagist", "api"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json = { version = "1.0.143", features = ["preserve_order"] }

@@ -1,0 +1,283 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "www.dinorpg.com",
+      "id": "1250064",
+      "display_name": "todo"
+    }
+  },
+  "dinoz": [
+    {
+      "name": "Tiny",
+      "level": 29,
+      "skin_check": "79gYT2nfoFQDu000",
+      "elements": {
+        "fire": 2,
+        "wood": 4,
+        "water": 9,
+        "thunder": 7,
+        "air": 8
+      },
+      "skills": [
+        "Colere",
+        "Force",
+        "Carapace",
+        "Sauvagerie",
+        "RenfortsKorgon",
+        "Perception",
+        "Mutation",
+        "ApprentiPecheur",
+        "Marecage",
+        "PecheurConfirme",
+        "MaitrePecheur",
+        "Intelligence",
+        "Paratonnerre",
+        "FissionElementaire",
+        "CrocsDiamant",
+        "Mistral",
+        "Agilite",
+        "Envol",
+        "Esquive",
+        "TaiChi",
+        "Tornade",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Ronin",
+      "level": 30,
+      "skin_check": "B97XQWSuJ6CGW000",
+      "elements": {
+        "fire": 7,
+        "wood": 10,
+        "water": 2,
+        "thunder": 7,
+        "air": 5
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "Force",
+        "SangChaud",
+        "ArtsMartiaux",
+        "Carapace",
+        "Sauvagerie",
+        "Endurance",
+        "Vignes",
+        "Tenacite",
+        "RenfortsKorgon",
+        "Acrobate",
+        "Perception",
+        "Mutation",
+        "Focus",
+        "Intelligence",
+        "Celerite",
+        "CoupDouble",
+        "AttaqueEclair",
+        "Strategie",
+        "Cueillette",
+        "NuageToxique"
+      ]
+    },
+    {
+      "name": "Mamadou",
+      "level": 34,
+      "skin_check": "A9QOBZuR8fVBu000",
+      "elements": {
+        "fire": 7,
+        "wood": 13,
+        "water": 1,
+        "thunder": 11,
+        "air": 3
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "Force",
+        "SouffleArdent",
+        "Charge",
+        "ArtsMartiaux",
+        "Carapace",
+        "Sauvagerie",
+        "Endurance",
+        "Croissance",
+        "Vignes",
+        "RenfortsKorgon",
+        "Acrobate",
+        "PrintempsPrecoce",
+        "LargeMachoire",
+        "Perception",
+        "Focus",
+        "Intelligence",
+        "Celerite",
+        "CoupDouble",
+        "Concentration",
+        "PremiersSoins",
+        "Medecine",
+        "Adrenaline",
+        "Mistral",
+        "Agilite",
+        "Strategie",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Psyco Lapin",
+      "level": 34,
+      "skin_check": "89nDu8BSQkNgR000",
+      "elements": {
+        "fire": 5,
+        "wood": 3,
+        "water": 22,
+        "thunder": 4,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "Force",
+        "ArtsMartiaux",
+        "Carapace",
+        "Sauvagerie",
+        "Endurance",
+        "Perception",
+        "CanonAEau",
+        "Mutation",
+        "CoupsSournois",
+        "PocheVentrale",
+        "ApprentiPecheur",
+        "Gel",
+        "KarateSousMarin",
+        "DoucheEcossaise",
+        "Acupuncture",
+        "Sapeur",
+        "ZeroAbsolu",
+        "GriffesEmpoisonnes",
+        "Petrification",
+        "PecheurConfirme",
+        "RayonKaarSher",
+        "Intelligence",
+        "Celerite",
+        "PremiersSoins",
+        "Mistral",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Jerry",
+      "level": 30,
+      "skin_check": "396cdmgpZ5m1Q000",
+      "elements": {
+        "fire": 1,
+        "wood": 1,
+        "water": 4,
+        "thunder": 17,
+        "air": 8
+      },
+      "skills": [
+        "GriffesEnflammees",
+        "Carapace",
+        "Perception",
+        "CanonAEau",
+        "Mutation",
+        "Focus",
+        "Intelligence",
+        "Celerite",
+        "CoupDouble",
+        "Concentration",
+        "AttaqueEclair",
+        "Regenerescence",
+        "PremiersSoins",
+        "DanseFoudroyante",
+        "Foudre",
+        "PlanDeCarriere",
+        "AuraHermetique",
+        "Mistral",
+        "Agilite",
+        "Envol",
+        "Esquive",
+        "Tornade",
+        "Saut",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Champi",
+      "level": 3,
+      "skin_check": "72KXmpoQ2q7c3000",
+      "elements": {
+        "fire": 1,
+        "wood": 0,
+        "water": 0,
+        "thunder": 2,
+        "air": 1
+      },
+      "skills": [
+        "Colere",
+        "Intelligence"
+      ]
+    },
+    {
+      "name": "Fantome",
+      "level": 23,
+      "skin_check": "79Pd9w7fQI7eh000",
+      "elements": {
+        "fire": 1,
+        "wood": 0,
+        "water": 12,
+        "thunder": 6,
+        "air": 5
+      },
+      "skills": [
+        "Colere",
+        "CanonAEau",
+        "Mutation",
+        "PocheVentrale",
+        "Gel",
+        "KarateSousMarin",
+        "DoucheEcossaise",
+        "Sumo",
+        "GriffesEmpoisonnes",
+        "Petrification",
+        "Celerite",
+        "CoupDouble",
+        "Foudre",
+        "Agilite",
+        "Envol",
+        "Esquive",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Spectre",
+      "level": 23,
+      "skin_check": "7961YpTb0V94s000",
+      "elements": {
+        "fire": 0,
+        "wood": 0,
+        "water": 4,
+        "thunder": 11,
+        "air": 9
+      },
+      "skills": [
+        "CanonAEau",
+        "Mutation",
+        "PocheVentrale",
+        "Focus",
+        "Celerite",
+        "CoupDouble",
+        "AttaqueEclair",
+        "Foudre",
+        "Embuche",
+        "PlanDeCarriere",
+        "Mistral",
+        "TaiChi",
+        "Eveil",
+        "Professeur",
+        "MeditationSolitaire",
+        "Invocateur"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "city": null,
+  "desc": null,
+  "like": {
+    "likes": 7,
+    "url": "http://twinoid.com/user/19"
+  },
+  "name": "titine",
+  "locale": "fr",
+  "picture": null,
+  "sites": [
+    {
+      "link": "http://twinoid.com/user/19",
+      "site": {
+        "id": 1
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 19,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://www.dinorpg.com/user/206",
+      "site": {
+        "id": 2
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 206,
+      "stats": [
+        {
+          "icon": {
+            "url": "http://www.dinorpg.com/img/icons/r_plume.gif"
+          },
+          "name": "Eleveur",
+          "rare": 2,
+          "description": "Nombre de jours de présence sur le site",
+          "score": 2,
+          "id": "pdays",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "http://kingdom.muxxu.com/user/9478",
+      "site": {
+        "id": 9
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 9478,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/titine_9478",
+      "site": {
+        "id": 10
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 9478
+    },
+    {
+      "link": "http://kube.muxxu.com/user/9478",
+      "site": {
+        "id": 18
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 9478,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://kube.en.muxxu.com/user/9478",
+      "site": {
+        "id": 20
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 9478,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://hotel.de.muxxu.com/visit/9478",
+      "site": {
+        "id": 62
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 9478,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://galaxy55.com/user/19",
+      "site": {
+        "id": 66
+      },
+      "points": null,
+      "realId": 19
+    }
+  ],
+  "oldNames": [],
+  "id": 19,
+  "status": null,
+  "title": null,
+  "birthday": null,
+  "country": null,
+  "gender": null
+}

@@ -1,0 +1,19 @@
+{
+  "session_user": {
+    "user": "demurgos",
+    "coins": 3250,
+    "dinoz": [
+      {
+        "type": "DinoparcDinoz",
+        "server": "en.dinoparc.com",
+        "id": "765440",
+        "name": "Gator",
+        "location": "4"
+      }
+    ]
+  },
+  "inventory": {
+    "1": 3,
+    "3": 2
+  }
+}

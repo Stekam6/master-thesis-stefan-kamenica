@@ -1,0 +1,442 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz": [
+    {
+      "name": "luky",
+      "level": 31,
+      "skin_check": "89l0FgGZTN8jb000",
+      "elements": {
+        "fire": 5,
+        "wood": 3,
+        "water": 21,
+        "thunder": 3,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "SouffleArdent",
+        "Carapace",
+        "Sympathique",
+        "Perception",
+        "CanonAEau",
+        "Mutation",
+        "PocheVentrale",
+        "ApprentiPecheur",
+        "Gel",
+        "KarateSousMarin",
+        "DoucheEcossaise",
+        "Marecage",
+        "GriffesEmpoisonnes",
+        "CloneAqueux",
+        "Petrification",
+        "SangAcide",
+        "Focus",
+        "Celerite"
+      ]
+    },
+    {
+      "name": "azulfle",
+      "level": 27,
+      "skin_check": "09cN2bn2KsCLu000",
+      "elements": {
+        "fire": 16,
+        "wood": 8,
+        "water": 3,
+        "thunder": 3,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "SouffleArdent",
+        "SangChaud",
+        "Furie",
+        "BouleDeFeu",
+        "CouleeDeLave",
+        "Combustion",
+        "Torche",
+        "Sauvagerie",
+        "RenfortsKorgon",
+        "Acrobate",
+        "InstinctSauvage",
+        "Perception",
+        "CanonAEau",
+        "Intelligence",
+        "Celerite"
+      ]
+    },
+    {
+      "name": "aerodactyl",
+      "level": 25,
+      "skin_check": "69OnalJb85IEQ000",
+      "elements": {
+        "fire": 8,
+        "wood": 4,
+        "water": 1,
+        "thunder": 4,
+        "air": 10
+      },
+      "skills": [
+        "Colere",
+        "Force",
+        "SangChaud",
+        "Furie",
+        "Sieste",
+        "CoeurArdent",
+        "Endurance",
+        "Croissance",
+        "Fouille",
+        "Mutation",
+        "Celerite",
+        "CoupDouble",
+        "Mistral",
+        "Strategie",
+        "Envol",
+        "Cueillette",
+        "Tornade"
+      ]
+    },
+    {
+      "name": "Dragon",
+      "level": 31,
+      "skin_check": "69pqsjGCXazj7000",
+      "elements": {
+        "fire": 19,
+        "wood": 3,
+        "water": 1,
+        "thunder": 5,
+        "air": 7
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "SouffleArdent",
+        "SangChaud",
+        "Furie",
+        "ChasseurDeGeant",
+        "BouleDeFeu",
+        "CoeurArdent",
+        "CouleeDeLave",
+        "AuraIncandescente",
+        "ChasseurDeDragon",
+        "Endurance",
+        "Croissance",
+        "Mutation",
+        "Focus",
+        "Celerite",
+        "Regenerescence",
+        "Mistral",
+        "Agilite",
+        "Envol"
+      ]
+    },
+    {
+      "name": "Cometa",
+      "level": 24,
+      "skin_check": "B9dWv9DanKz7R000",
+      "elements": {
+        "fire": 5,
+        "wood": 8,
+        "water": 0,
+        "thunder": 9,
+        "air": 3
+      },
+      "skills": [
+        "GriffesEnflammees",
+        "SouffleArdent",
+        "BouleDeFeu",
+        "Carapace",
+        "Vignes",
+        "Sympathique",
+        "PrintempsPrecoce",
+        "HeritageFaroe",
+        "Celerite",
+        "CoupDouble",
+        "AttaqueEclair",
+        "DanseFoudroyante",
+        "Foudre",
+        "PlanDeCarriere",
+        "Strategie",
+        "Analyse"
+      ]
+    },
+    {
+      "name": "Fugaz",
+      "level": 21,
+      "skin_check": "89qG7jyGfWavX000",
+      "elements": {
+        "fire": 6,
+        "wood": 3,
+        "water": 8,
+        "thunder": 2,
+        "air": 3
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "SangChaud",
+        "Carapace",
+        "Sauvagerie",
+        "Perception",
+        "CoupsSournois",
+        "EntrainementSousMarin",
+        "Focus",
+        "Agilite",
+        "Esquive"
+      ]
+    },
+    {
+      "name": "Tornado",
+      "level": 27,
+      "skin_check": "19IYvHVDajf0q000",
+      "elements": {
+        "fire": 21,
+        "wood": 2,
+        "water": 4,
+        "thunder": 3,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "GriffesEnflammees",
+        "ChasseurDeGoupignon",
+        "SouffleArdent",
+        "SangChaud",
+        "Furie",
+        "Sieste",
+        "BouleDeFeu",
+        "CoeurArdent",
+        "CouleeDeLave",
+        "AuraIncandescente",
+        "Meteores",
+        "Carapace",
+        "Mutation",
+        "KarateSousMarin",
+        "Celerite",
+        "CoupDouble",
+        "ChargeCornue"
+      ]
+    },
+    {
+      "name": "Relampago",
+      "level": 26,
+      "skin_check": "3981M5v5msiMu000",
+      "elements": {
+        "fire": 1,
+        "wood": 1,
+        "water": 4,
+        "thunder": 17,
+        "air": 4
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "Mutation",
+        "KarateSousMarin",
+        "Focus",
+        "Intelligence",
+        "Celerite",
+        "Paratonnerre",
+        "CoupDouble",
+        "Concentration",
+        "AttaqueEclair",
+        "PremiersSoins",
+        "DanseFoudroyante",
+        "Foudre",
+        "Embuche",
+        "PlanDeCarriere",
+        "Agilite",
+        "Strategie",
+        "Envol"
+      ]
+    },
+    {
+      "name": "Acuoso",
+      "level": 24,
+      "skin_check": "29JmUUTGtnHhZ000",
+      "elements": {
+        "fire": 2,
+        "wood": 1,
+        "water": 8,
+        "thunder": 8,
+        "air": 6
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "CanonAEau",
+        "Mutation",
+        "Gel",
+        "ZeroAbsolu",
+        "Petrification",
+        "Celerite",
+        "CoupDouble",
+        "AttaqueEclair",
+        "Foudre",
+        "PlanDeCarriere",
+        "Agilite",
+        "Esquive",
+        "DisqueVacuum",
+        "Coque"
+      ]
+    },
+    {
+      "name": "Planeador",
+      "level": 24,
+      "skin_check": "39XCX7xpvrdjV000",
+      "elements": {
+        "fire": 3,
+        "wood": 0,
+        "water": 4,
+        "thunder": 12,
+        "air": 6
+      },
+      "skills": [
+        "Colere",
+        "SangChaud",
+        "Mutation",
+        "PocheVentrale",
+        "Focus",
+        "Celerite",
+        "Concentration",
+        "VoieDeGaia",
+        "VoieDeKaos",
+        "CrepusculeFlambloyant",
+        "AubeFeuillue",
+        "Agilite",
+        "Envol",
+        "Esquive",
+        "DisqueVacuum",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "Roko",
+      "level": 27,
+      "skin_check": "59yWou826VpY9000",
+      "elements": {
+        "fire": 9,
+        "wood": 3,
+        "water": 2,
+        "thunder": 13,
+        "air": 0
+      },
+      "skills": [
+        "Colere",
+        "Force",
+        "Charge",
+        "SangChaud",
+        "Furie",
+        "Sieste",
+        "Kamikaze",
+        "Carapace",
+        "Vignes",
+        "Mutation",
+        "Focus",
+        "Intelligence",
+        "Celerite",
+        "CoupDouble",
+        "Concentration",
+        "AttaqueEclair",
+        "Foudre",
+        "VoieDeGaia",
+        "Embuche",
+        "PlanDeCarriere",
+        "Rock"
+      ]
+    },
+    {
+      "name": "Aqua",
+      "level": 12,
+      "skin_check": "29ZbwWNB74PvU000",
+      "elements": {
+        "fire": 0,
+        "wood": 1,
+        "water": 4,
+        "thunder": 8,
+        "air": 0
+      },
+      "skills": [
+        "Carapace",
+        "CanonAEau",
+        "Mutation",
+        "Celerite",
+        "Focus",
+        "CoupDouble",
+        "Concentration",
+        "AttaqueEclair",
+        "Coque"
+      ]
+    },
+    {
+      "name": "Lince",
+      "level": 29,
+      "skin_check": "79I1OIGElv1Qw000",
+      "elements": {
+        "fire": 1,
+        "wood": 1,
+        "water": 6,
+        "thunder": 9,
+        "air": 13
+      },
+      "skills": [
+        "Colere",
+        "Carapace",
+        "Mutation",
+        "PocheVentrale",
+        "KarateSousMarin",
+        "Sumo",
+        "Intelligence",
+        "Celerite",
+        "Paratonnerre",
+        "CoupDouble",
+        "FissionElementaire",
+        "Mistral",
+        "Strategie",
+        "Envol",
+        "Analyse",
+        "TaiChi",
+        "Cueillette",
+        "OeilDeLynx",
+        "NuageToxique",
+        "HalineFetive",
+        "Invocateur"
+      ]
+    },
+    {
+      "name": "LiNcE",
+      "level": 17,
+      "skin_check": "B9rykxUqThuUw000",
+      "elements": {
+        "fire": 3,
+        "wood": 2,
+        "water": 2,
+        "thunder": 8,
+        "air": 3
+      },
+      "skills": [
+        "Force",
+        "Colere",
+        "Carapace",
+        "Mutation",
+        "Celerite",
+        "Focus",
+        "CoupDouble",
+        "Foudre",
+        "PlanDeCarriere",
+        "Mistral",
+        "Tornade"
+      ]
+    }
+  ]
+}

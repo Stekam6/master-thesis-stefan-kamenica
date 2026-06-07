@@ -1,0 +1,115 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hfest.net",
+      "id": "205769",
+      "username": "Demurgos"
+    },
+    "tokens": 50
+  },
+  "page": {
+    "theme": {
+      "server": "hfest.net",
+      "id": "3",
+      "name": "Tuber's secrets",
+      "is_public": true
+    },
+    "thread": {
+      "server": "hfest.net",
+      "id": "43465",
+      "name": "",
+      "is_closed": false
+    },
+    "posts": {
+      "page1": 1,
+      "pages": 1,
+      "items": [
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "183556",
+            "username": "fabianh",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": null,
+            "role": "Moderator"
+          },
+          "ctime": {
+            "month": 9,
+            "day": 5,
+            "weekday": 5,
+            "hour": 1,
+            "minute": 19
+          },
+          "content": ""
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "32276",
+            "username": "30191",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 9,
+            "day": 5,
+            "weekday": 5,
+            "hour": 11,
+            "minute": 49
+          },
+          "content": "I have seen it too a few days ago. But as much as I would prefer one of the other 100 players in the rankings to reach the HoF (and there are only about 100 left!), I don't think there is much to be done.<br><br>Also, you can view it as a challenge for the others. dragomir982, who reached HoF recently when the multiaccounter paused for a week, scored about 2.4M while our friend usually stands around 3M. So if you are able to score over 3M you can beat him. And that makes reaching the HoF still easier than a few years ago. (I did it with 2.8M before the Parallel Dimensions update - a huge success at that time for me and with PDs my score could certainly have been over 3M back then). I think someone like dragomir982 could have beaten him in a few weeks.<br><br>What I want to say: Our friend proves that reaching the HoF has become (relatively) easy and creates a new challenge for all others. Is this a nice kind of behaviour? Not at all! But does it damage the game? There is nothing to be damaged... I don't like what he does, but I somehow like the effect on the ranking..."
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "203814",
+            "username": "321vini123",
+            "has_carrot": false,
+            "ladder_level": 1,
+            "rank": 132,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 9,
+            "day": 6,
+            "weekday": 6,
+            "hour": 21,
+            "minute": 35
+          },
+          "content": "Believe me that the Hall of Fame of Spanish tene server also several multi-accounts, in short, is a basket case, I say that this forum is equal to ours. <br><br>Anyway, my best score is 2.7  and m will be easy pantheon now, just wait till I get the game of the day and I'll be first. hopefully well be.<br><br><br><img src=\"/img/items/1221.gif\" alt=\"1221\"> <img src=\"/img/items/1222.gif\" alt=\"1222\"> <img src=\"/img/items/1223.gif\" alt=\"1223\"> <img src=\"/img/items/1224.gif\" alt=\"1224\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "183556",
+            "username": "fabianh",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": null,
+            "role": "Moderator"
+          },
+          "ctime": {
+            "month": 9,
+            "day": 7,
+            "weekday": 7,
+            "hour": 11,
+            "minute": 28
+          },
+          "content": "I've never been on the Spanish server, but souns like the same problem. But anyways, good luck <img src=\"/img/forum/icon_wink.gif\" alt=\";)\"><br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://kaesekiller33.myminicity.com%2F\"><img src=\"/img/items/102.gif\" alt=\"102\"></a>"
+        }
+      ]
+    }
+  }
+}

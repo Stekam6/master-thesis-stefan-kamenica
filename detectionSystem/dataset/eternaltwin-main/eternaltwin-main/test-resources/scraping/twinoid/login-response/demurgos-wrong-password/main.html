@@ -1,0 +1,291 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/>
+		
+		<title>Twinoid</title>
+		<link rel="stylesheet" type="text/css" href="//data.twinoid.com/css/401/style.css"/>
+		<link rel="stylesheet" type="text/css" href="//data.twinoid.com/css/397/bar.css"/>
+		<script type="text/javascript" src="//data.twinoid.com/js/259/std.js"></script>
+		<script type="text/javascript" src="//data.twinoid.com/js/399/app.js"></script>
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+		
+	</head>
+
+	<body id="frame" style="background:transparent">
+	<script type="text/javascript">_.addBodyClass();</script>
+	<script> _.initFrame('twinoid.com','https:');</script>
+	
+	<div id="frameCenter">
+		<div id="frameContent" class="login">
+			<div id="frameBg">
+				
+
+
+
+
+
+
+
+	<div class="spanel formPanel">
+		<h1>Login</h1>
+
+		
+	<form class="form" action="/user/login" method="POST" id="logger">
+		<div class="row">
+			<label><strong>E-mail address</strong></label> <input type="text" autocorrect="off" autocapitalize="off" class="field" name="login" onfocus="_.loginOnFocusEmail($(this));" value="demurgos@demurgos.net"/>
+		</div>
+		<div class="row">
+			<label>Password</label> <input class="field" type="password" name="pass"/>
+			<div class="error">
+				Login or password incorrect.
+				<a href="#" onclick="_.showPopUpPanel('.spanel.support'); return false">Having problems logging in?</a>
+			</div>
+			
+		</div>
+		<div class="rowSingle">
+			<label>
+				<input type="checkbox" name="keepSession" onchange="_.storeKeepSession(this.checked);"/>
+				Keep my session active
+			</label>
+		</div>
+		<div class="rowSingle">
+					<input id="loginButton" class="button off" type="submit" name="submit" value="Login"/>
+				</div>
+		<div id="loadingMid"><img src="//data.twinoid.com/img/loading.gif" alt="Loading"/> Loading...</div>
+
+		<script type="text/javascript">
+			function onMID(mid,chk) {
+				if( mid != null && chk != null )
+					$("input[name=mid]").val(mid+"@"+chk);
+				if( !$("#loginButton").hasClass("off") )
+					return;
+				$("#loginButton").removeClass("off");
+				$("#loadingMid").remove();
+				$("#logger").unbind("submit.mid");
+				$("#logger").bind("submit.blur",function(){
+					$('input').blur();
+				});
+				$("#initBug").hide();
+			}
+			$("#logger").bind( "submit.mid", function() {return false;} );
+			$("input[name=login]").focus();
+			if( true )
+				onMID();
+			else
+				_.delay(function(){ onMID(); },3000);
+			if( _.storeKeepSession() )
+				$('input[name=keepSession]')[0].checked = true;
+		</script>
+		
+		<div id="swf_mid" class="swf" style="width : 2px; height : 2px"></div>
+		<script type="text/javascript">
+		(function(){
+			var so = _.newSWFObject("//twinoid.com/swf/mid.swf?v=","mid",2,2,9,"#E4E2E0");
+			so.addParam("AllowScriptAccess","always");
+			so.addParam("FlashVars","chk=C32053");
+			so.addParam("menu","false");
+			so.addParam("scale","noScale");
+			
+			so.write("swf_mid");
+		})();
+		</script>
+	
+	</form>
+
+
+		<div class="smallLinks">
+			<div><a class="addHidden" href="/user/create">Don't have a Twinoid account? Make one now!</a></div>
+			<div><a href="#" onclick="_.showPopUpPanel('.spanel.support'); return false">Forgotten password</a></div>
+		</div>
+
+		
+
+		
+
+		<div class="separator"></div>
+		<div class="oauth">
+			<div class="label">Log in with:</div>
+			<div class="services">
+				
+		
+			<a href="/user/oauthLogin?service=fb" class="service oauthBtn addHidden fb checkOAuthWarning odd major" target="_parent">
+				<span class="placeholder"></span>
+				<span class="name">
+					<img src="//data.twinoid.com/img/icons/oauth_fb.png" alt="fb" title=""/>
+					<span>Facebook</span>
+				</span>
+			</a>
+		
+			<a href="/user/oauthLogin?service=gp" class="service oauthBtn addHidden gp checkOAuthWarning major" target="_parent">
+				<span class="placeholder"></span>
+				<span class="name">
+					<img src="//data.twinoid.com/img/icons/oauth_gp.png" alt="gp" title=""/>
+					<span>Google</span>
+				</span>
+			</a>
+		
+			<a href="/user/oauthLogin?service=li" class="service oauthBtn addHidden li checkOAuthWarning odd" target="_parent">
+				<span class="placeholder"></span>
+				<span class="name">
+					<img src="//data.twinoid.com/img/icons/oauth_li.png" alt="li" title=""/>
+					<span>Live</span>
+				</span>
+			</a>
+		
+			<a href="/user/oauthLogin?service=az" class="service oauthBtn addHidden az checkOAuthWarning" target="_parent">
+				<span class="placeholder"></span>
+				<span class="name">
+					<img src="//data.twinoid.com/img/icons/oauth_az.png" alt="az" title=""/>
+					<span>Amazon</span>
+				</span>
+			</a>
+		
+	
+				<a href="#" style="display:none" class="more" onclick="$('.oauth .services .minor').toggle(120); $(this).hide(120); return false;">...</a>
+				<div class="minor" style="display:none"></div>
+			</div>
+			<script>
+			//<![CDATA[
+				(function(){
+					var a = $('.oauth .services a.service');
+					if( a.length <= 3 )
+						return;
+					$('.oauth .services .minor').append( a.slice(2).detach() );
+					a.eq(1).after( $('.oauth .services a.more').detach().css({display: ''}) );
+				})();
+			//]]>
+			</script>
+		</div>
+		
+		<div class="cguInfos">
+			
+			By signing in,
+						
+			you agree to accept our <a href="//twinoid.com/support/cgu" target="_blank">Conditions of Use</a>
+		</div>
+	
+	</div>
+
+
+
+<div class="spanel oldLogin">
+		<h1>Old login(</h1>
+		<p>
+			From now on, to log in to this game, you should use <strong>your new private
+			<span class="twinoid">Twin<span>o</span>id</span> login</strong> and password!
+		</p>
+		<p>
+			Your new login looks a little like:
+		</p>
+		<code>null</code>
+		<a class="button" href="#" onclick="_.showPopUpPanel('.spanel.formPanel'); return false">Ah ok, thanks :)</a>
+		<div class="smallLinks">
+			<a href="/user/forgetPass" class="addHidden">I've forgotten my password</a>
+		</div>
+	</div>
+	
+<div class="spanel oauthWarning">
+	<h1>Are you sure</h1>
+
+	<p>
+		Are you sure you no longer login via <span class="oauthName">XX</span>? It seems you already have a Twinoid account.
+	</p>
+	<p>
+		If no Twinoid account is already linked to your <span class="oauthName">XX</span> account, a new Twinoid
+		account will be created!
+	</p>
+	<a class="button continueOAuth" href="#">Continue with <span class="oauthName">XX</span></a>
+	<a class="button dark" href="#" onclick="_.showPopUpPanel('.spanel.formPanel'); return false">login with my existing Twinoid account</a>
+</div>
+	
+<div class="spanel aboutPanel">
+		<h1>Twinoid Accounts</h1>
+		<h2>Do I really need one?</h2>
+		<p>
+			You have to create a <span class="twinoid">Twin<span>o</span>id</span> account and link it to your Twinoid account to be able to play.
+		</p>
+		<p>
+			You will only have to do this once, it is <strong>free</strong> and
+			<strong>you will lose no possessions or progress in any of your games by doing it</strong>. :)
+		</p>
+		<h2>What's the point?</h2>
+		<p>
+			Your <span class="twinoid">Twin<span>o</span>id</span> account will let you play the majority of games made by Motion Twin
+			using the same nickname, email and password regardless of which site you're on.
+		</p>
+		<div class="smallLinks">		
+			<a href="#" onclick="_.showPopUpPanel('.spanel.formPanel'); return false">&lt;&lt; Back</a>
+		</div>
+	</div>
+	
+<div class="spanel support">
+		<h1>To the rescue!</h1>		
+		<p>Have you created a Twinoid account, but can't log in any more?</p>
+		<ul>
+			<li><strong>Step 1:</strong> Is it possible you mis-typed your email address? <strong>Try again with alternative spellings.</strong></li>
+			<li>
+				<strong>Step 2:</strong> Use the <a href="/user/forgetPass" class="addHidden">forgotten password utility</a>.
+				<p>
+				If you don't receive a password reminder email, check your spam (or blocked messages) folder. 
+				</p>
+				<p>
+				If the message is not in your spam folder, try adding "noreply@twinoid.com" to your mail contacts and repeat the forgotten password process
+				</p>
+			</li>		
+			<li><strong>Step 3:</strong> If nothing seems to work, contact <a href="http://twinoid.com/support/twinoid-help" target="_blank">technical support</a>.</li>
+		</ul>		
+		<div class="smallLinks">
+			<a href="#" onclick="_.showPopUpPanel('.spanel.formPanel'); return false">&lt;&lt; Back</a>
+		</div>
+	</div>
+
+
+
+<div id="hiddenVars">
+	
+		<input type="hidden" name="host" value="twinoid.com"/>
+		<input type="hidden" name="sid" value="9f9o1NK4TRU1eYPT7oQKNoJfAGQviBDY"/>
+		<input type="hidden" name="ref" value=""/>
+		<input type="hidden" name="refid" value=""/>
+		<input type="hidden" name="url" value="/"/>
+		<input type="hidden" name="mode" value=""/>
+		<input type="hidden" name="proto" value="https:"/>
+		
+		
+		
+	
+	<input type="hidden" name="mid"/>
+	<input type="hidden" name="fver"/>
+</div>
+<script>
+try {
+	var fv = deconcept.SWFObjectUtil.getPlayerVersion();
+	if( fv!=null && fv.major != null && fv.major != 0 )
+		$("input[name=fver]").val(fv.major + "." + fv.minor + "." + fv.rev);
+}catch (e){	
+}
+</script>
+
+
+<script type="text/javascript">
+	_.initHiddenVars();
+	
+		_.showPopUpPanel('.spanel.formPanel');
+	
+	_.restoreLastLogin();
+</script>
+
+
+			</div>
+			
+			
+		</div>
+	</div>
+	
+		
+	</body>
+</html>
+
+

@@ -1,0 +1,21 @@
+[package]
+name = "eternaltwin_config"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Config crate for Eternal-Twin"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["serde"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = { version = "1.0.143" }
+thiserror = { workspace = true }
+toml = { workspace = true, features = ["parse", "serde"] }
+url = { version = "2.5.7", features = ["serde"] }

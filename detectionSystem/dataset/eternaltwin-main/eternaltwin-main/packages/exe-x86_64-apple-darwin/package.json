@@ -1,0 +1,41 @@
+{
+  "name": "@eternaltwin/exe-x86_64-apple-darwin",
+  "version": "0.16.4",
+  "description": "Precompiled Eternaltwin executable for x86_64-apple-darwin",
+  "licenses": [
+    {
+      "type": "AGPL-3.0-or-later",
+      "url": "https://spdx.org/licenses/AGPL-3.0-or-later.html"
+    }
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "eternaltwin-x86_64-apple-darwin": "./eternaltwin"
+  },
+  "scripts": {
+    "build": "cargo xtask precompile x86_64-apple-darwin && cp ../../dist/x86_64-apple-darwin/eternaltwin ./eternaltwin",
+    "prepack": "yarn run build"
+  },
+  "files": [
+    "./eternaltwin",
+    "./index.mjs",
+    "./index.d.mts",
+    "./package.json",
+    "./README.md"
+  ],
+  "preferUnplugged": true
+}

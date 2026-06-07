@@ -1,0 +1,39 @@
+{
+  "name": "eternaltwin/cli",
+  "version": "0.16.4",
+  "type": "library",
+  "description": "Eternaltwin CLI as a PHP package",
+  "license": "AGPL-3.0-or-later",
+  "authors": [
+    {
+      "name": "Eternaltwin",
+      "email": "contact@eternaltwin.org"
+    }
+  ],
+  "minimum-stability": "stable",
+  "scripts": {
+    "publish": "scripts/publish.sh"
+  },
+  "require": {
+    "eternaltwin/exe": "^0.16.4",
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Eternaltwin\\": "src/"
+    }
+  },
+  "bin": [
+    "./eternaltwin"
+  ],
+  "config": {
+    "allow-plugins": {
+      "civicrm/composer-compile-plugin": true
+    }
+  },
+  "extra": {
+    "compile-whitelist": [
+      "eternaltwin/exe"
+    ]
+  }
+}

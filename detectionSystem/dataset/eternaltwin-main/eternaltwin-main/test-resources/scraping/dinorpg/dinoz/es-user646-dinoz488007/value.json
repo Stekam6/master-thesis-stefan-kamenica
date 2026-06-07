@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "488007",
+  "skills": [
+    "Colere",
+    "SangChaud",
+    "CoeurArdent",
+    "Carapace",
+    "Mutation",
+    "PocheVentrale",
+    "KarateSousMarin",
+    "Intelligence",
+    "Celerite",
+    "Paratonnerre",
+    "CoupDouble",
+    "AttaqueEclair",
+    "DanseFoudroyante",
+    "Foudre",
+    "FissionElementaire",
+    "Embuche",
+    "PlanDeCarriere",
+    "Marchand",
+    "Strategie",
+    "Analyse",
+    "Rock"
+  ]
+}

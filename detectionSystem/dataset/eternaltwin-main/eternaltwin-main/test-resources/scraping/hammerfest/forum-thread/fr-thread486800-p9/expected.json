@@ -1,0 +1,241 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.fr",
+      "id": "12837",
+      "username": "arounet"
+    },
+    "tokens": 730
+  },
+  "page": {
+    "theme": {
+      "server": "hammerfest.fr",
+      "id": "3",
+      "name": "Les secrets de Tuberculoz",
+      "is_public": true
+    },
+    "thread": {
+      "server": "hammerfest.fr",
+      "id": "486800",
+      "name": "Hammerfast !",
+      "is_closed": false
+    },
+    "posts": {
+      "page1": 9,
+      "pages": 10,
+      "items": [
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "117493",
+            "username": "gollumsk8",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 7,
+            "day": 7,
+            "weekday": 5,
+            "hour": 15,
+            "minute": 56
+          },
+          "content": "superbe runs max ! <br>oui a la base le no ww/rng cetait juste le \"no item\"  bref<br><br>t'es a a peine 4seconde derrière moi a la mort de tubz <img src=\"/img/forum/icon_razz.gif\" alt=\":P\"> et pourtant je crois que tu arrive au 100 en avance !<br>l'any% très impressionnant la maitrise en instable ^^<br>c'est pas passé loin vers la fin du fight contre tubz lol<br><br>j'ai pas eu le temps de jouer récemment mais j'espere faire quelque runs la semaine prochaine =)<br><br><img src=\"/img/items/108.gif\" alt=\"108\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 7,
+            "day": 7,
+            "weekday": 5,
+            "hour": 18,
+            "minute": 43
+          },
+          "content": "Je t'en prie, de toute façon je vais devoir délaisser temporairement les speedruns (cf. réactions du jour) <img src=\"/img/forum/icon_sad.gif\" alt=\":(\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 8,
+            "day": 28,
+            "weekday": 1,
+            "hour": 23,
+            "minute": 3
+          },
+          "content": "Petite partie random. Pas exceptionnelle mais c'est une amélioration de 45 secondes donc voilà.<br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DgYZhVBJm8q8\"><strong>Speedrun Snow Bomb run 23:46</strong></a>"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 8,
+            "day": 31,
+            "weekday": 4,
+            "hour": 17,
+            "minute": 37
+          },
+          "content": "Amélioration de plus de trois minutes, le fruit de mon immense talent et pas du tout d'une chance énorme bien sûr.<br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D_gF6t-LlxSA\"><strong>Speedrun 7 Controllers run 37:28</strong></a>"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 9,
+            "day": 14,
+            "weekday": 4,
+            "hour": 4,
+            "minute": 57
+          },
+          "content": "Run <img src=\"/img/items/1237.gif\" alt=\"1237\"> qui aurait pu être une superbe amélioration, et à la place j'ai juste amélioré de <a target=\"popup\" href=\"/forum.html/redirect?url=http://imgur.com%2Fa%2FFVfIT\">5 secondes</a>. J'ai même pas envie de poster la vidéo tellement j'en veux au jeu là <img src=\"/img/forum/icon_dontcare.gif\" alt=\":dontcare:\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 9,
+            "day": 29,
+            "weekday": 5,
+            "hour": 9,
+            "minute": 32
+          },
+          "content": "Après avoir été poussé par Kaeldori à soumettre ma candidature à <a target=\"popup\" href=\"/forum.html/redirect?url=http://bourglarun.fr\">Bourg-la-run</a>, il m'a été demandé de refaire des runs avec la musique et le son (les pauvres, ils ne sont pas conscients de la calamité qui les attend).<br><br>L'un de ces runs m'a permis de battre mon record de vitesse contre Tubz d'environ 2.5 secondes. Et j'ai aussi eu droit à un petit cadeau.<br><br>Speedrun Tuber fight 1:47<br><strong>Edit Rollerfou  : un petit oubli du règlement ? : <cite>Il est interdit de dévoiler les secrets des niveaux 100, 101, 102 et 103. Tout procédé expliquant et/ou montrant ces niveaux doit être inséré dans un lien (avec un intitulé précis) par respect envers quiconque souhaitant découvrir ces niveaux par lui même. Toute publication publique sera supprimée, et son auteur sanctionné. </cite><br></strong><br>Et en plus de ça, j'ai relancé une tentative de <img src=\"/img/items/1237.gif\" alt=\"1237\"> après avoir uploadé ces runs, et j'ai juste eu droit à la partie la plus chanceuse de la décennie <img src=\"/img/forum/icon_lol.gif\" alt=\":lol:\"> <br><br>Record battu de plus de trois minutes <img src=\"/img/forum/icon_lol.gif\" alt=\":lol:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3Dfsf5L3au-ZI\"><strong>Speedrun Snow Bomb run 20:30</strong></a><br><br>Après une partie pareille, je ne pense pas refaire beaucoup de tentatives dans cette catégorie, puisque je suis obligé d'avoir une chance incroyable pour juste avoir la possibilité d'améliorer le score."
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 12,
+            "weekday": 4,
+            "hour": 11,
+            "minute": 41
+          },
+          "content": "Je viens de remarquer que certains liens ont été supprimés pour non-respect du point du règlement qui dit qu'il faut avertir si on montre Tubz (même ceux qui s'appellent littéralement \"Tuber fight\", parce qu'apparemment \"combat contre Tubz\" précédé d'une mention expliquant que j'ai battu mon record sur le combat contre Tubz est pas une indication suffisante que ça va montrer le combat contre Tubz). Je me permets donc de reposter ces runs avec des avertissements plus explicites.<br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D1dNBDYTMxa4\">Speedrun any% 14:37</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DZQy7f8fMFuU\">Speedrun any% 8:38</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DZX04GZmhro8\">Speedrun any%noww 25:30</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3Dd4zoXQWnbO4\">Speedrun any%noww 25:12</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D4_WcFsVEAPQ\">Speedrun Tuber fight 1:49.64</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DM3DMaazBYyo\">Speedrun any%noww/rng 26:17</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DYwj3H2ARHMA\">Speedrun any% 7:47</a><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <strong>ATTENTION : LE LIEN SUIVANT MÈNE VERS UNE VIDEO YOUTUBE DÉVOILANT PARTIELLEMENT OU ENTIÈREMENT LES NIVEAUX 100 À 103. NE CLIQUEZ DESSUS QUE SI VOUS CONNAISSEZ DÉJÀ CES NIVEAUX ET PAS SI VOUS NE VOULEZ PAS RISQUER D'ÊTRE SPOILÉ.</strong> <img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D2zR-V6z4eUE\">Speedrun Tuber fight 1:47.06</a><br><br>Voilà qui devrait être suffisant. Je prie mes nombreux lecteurs de pardonner ma distraction et j'espère que je n'ai pas complètement gâché leur expérience Hammerfest <img src=\"/img/forum/icon_confused.gif\" alt=\":?\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 15,
+            "weekday": 7,
+            "hour": 11,
+            "minute": 39
+          },
+          "content": "Encore une nouvelle amélioration du combat contre Tubz. Ca se passait assez bien jusqu'au dernier coup où j'ai perdu énormément de temps <img src=\"/img/forum/icon_sad.gif\" alt=\":(\"> <br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D1gwheJNZHeA\"><strong>Speedrun Tuber fight 1:45.33</strong></a><br><br>J'aimerais bien descendre sous les 1:40, voire les 1:35."
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "383128",
+            "username": "philippe1",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 16,
+            "weekday": 1,
+            "hour": 20,
+            "minute": 11
+          },
+          "content": "Fichtre, Rollerfou joue toujours !<br><br>Bientot le déblocage d'un coef 6?"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 18,
+            "weekday": 3,
+            "hour": 16,
+            "minute": 17
+          },
+          "content": "Tentative de any%noww vite fait.<br><br>J'ai amélioré mon record de 30 secondes, mais ça aurait pu être bien mieux : vers la fin de partie j'ai commencé à trembler à cause du stress (cf. niveaux 87 et 88<strong></strong>), mais le pire, c'est le fiasco monumental contre Tubz. J'ai perdu une vie au 100 quoi.<br><br><a target=\"popup\" href=\"/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DeAv6fW27zVg\"><strong>Speedrun any%noww 24:44</strong></a> (Spoiler alert : Tubz)<br><br>Bon c'est toujours ça mais la fin de partie m'a un peu dégoûté quand même."
+        }
+      ]
+    }
+  }
+}

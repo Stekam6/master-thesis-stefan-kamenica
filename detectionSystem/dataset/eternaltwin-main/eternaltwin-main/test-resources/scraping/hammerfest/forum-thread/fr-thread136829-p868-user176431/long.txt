@@ -1,0 +1,548 @@
+Dans le doute, je poste la MàJ intégrale ici. Un modérateur pourra donc facilement la copier/coller. :)
+
+[g]Bonjour,
+
+Ce post rassemble (enfin !) presque toutes les vidéos réalisées par des Hammerfestians autour de[s] 2 rubriques[/s] :[/g]
+
+[s][g] :item1017: les vidéos « TECHNIQUES » [/s][/g]: vidéos de parties dont la réussite mérite d’être montrée. Elle se compose de vidéos de :
+:fleche: [s]défis  dans le puits[/s] : fin du jeu avec différents modes, classées par ordre alphabétique.
+:fleche: [s]parties à points[/s], classées par score.
+:fleche: [s]parties Enfers[/s] : classées selon les différentes réussites (ou non-réussites) puis par ordre alphabétique.
+:fleche: [s]soccerfest[/s], classées par ordre alphabétique.
+:fleche: [s]techniques[/s], classées par thème.
+
+[s] :item1017: [g]les vidéos « ARTISTIQUES »[/g][/s] : montage de parties dans le but d’en faire une vidéo amusante, impressionnante etc. Elle se compose de :
+:fleche: [s]montages[/s], classées d’abord entre solo et multi-solo puis par ordre alphabétique.
+:fleche: [s]bonus[/s] : vidéos en rapport avec Hammerfest ne montrant pas des parties, classées par ordre alphabétique.
+:fleche: [s]clins d’œil[/s] : vidéos très courtes pour redonner le sourire, classées plus ou moins par ordre chronologique.
+
+----------------------------------------
+
+Le caractère spécial d’une vidéo (sagas, modes de jeu), est annoté à-côté de celle-ci, [i]en italique[/i].
+Les vidéos qui ont connu un très bon succès à leur sortie sont suivies du smiley :o.
+
+----------------------------------------
+
+ATTENTION : Les vidéos postées sur le forum mais non présentes dans cette liste le sont pour l’une des raisons suivantes :
+- le lien ne fonctionne plus (vidéo effacée ou déplacée)
+- le lien n’est pas visible facilement (technique perverse du « cache-lien dans un item »)
+- la vidéo a été postée ailleurs que sur ce topic dédié
+- la vidéo n’est que la suite logique de niveaux sans recherche esthétique ([s]ex[/s] : montage, générique, ...) ni intérêt particulier ([s]ex[/s] : ordres, techniques, bugs, ...)
+- la vidéo n’avait qu’un intérêt éphémère, au moment où elle a été postée ([s]ex[/s] : tests, recherche d’explication, ...)
+- la vidéo a été « zappée » suite à une absence passagère du parcoureur de topic :D
+
+Dans tous les cas, si vous avec créé une vidéo qui, selon vous, devrait figurer dans cette liste, répondez sur ce topic en y insérant les liens, des MàJ seront faites de temps à autre. ;)
+
+
+[g]BON VISIONNAGE ![/g]
+
+
+:item1017: :item1017: :item1017: :item1017: :item1017: [g][s]VIDEOS "TECHNIQUES"[/s][/g] :item1017: :item1017: :item1017: :item1017: :item1017:
+
+
+:item1017: [g][s]DEFIS DANS LE PUITS[/s] :[/g]
+
+[g]:fleche: Crapaud21[/g]
+[lien=http://www.dailymotion.com/video/xi1h17_hammerfest-2nde-cle-des-cauchemars-commentee-partie-1_videogames]2de Clé des Cauchemars[/lien], [lien=http://www.dailymotion.com/video/xi9s5c_hammerfest-2nde-cle-des-cauchemars-commentee-partie-2_videogames]2/2[/lien]
+[lien=http://www.dailymotion.com/video/xlpzvr_hammerfest-multi-solo-4e-etoile-des-diables-jumeaux_videogames]Niveaux 0 à 99, mode multi solo[/lien], [i]4ème arrivée au lvl 103, commentée[/i]
+
+[g]:fleche: Destructeur[/g]
+[lien=http://www.dailymotion.com/video/xa20bm_niveau-1-a-99-sans-perdre-de-vie_videogames]Niveaux 0 à 99 en mode tornade[/lien] [i]sans perdre de vies[/i] :o
+[lien=http://www.dailymotion.com/video/xi07ya_cauchemar-0-99_videogames]Niveaux 0 à 99 en Cauchemar[/lien] [i]sans perdre de vies[/i] :o
+
+[g]:fleche: Diccy[/g]
+[lien=http://fr.youtube.com/watch?v=Q051DcCztts]niveaux 90+ dark[/lien]
+
+[g]:fleche: Etienne267[/g]
+[lien=http://www.dailymotion.com/video/xjpqne_ninjutsu-commente-0-a-50_videogames]Niveaux 0 à 100 en Ninjutsu[/lien], [lien=http://www.dailymotion.com/video/xjpqyi_ninjutsu-commente-51-a-100_videogames]2/2[/lien], [i]sans les bombes en l'air[/i]
+
+[g]:fleche: Galenus[/g]
+[lien=http://www.youtube.com/watch?v=M8-RF7M0l8s]Niveaux 0 à 99 en mode normal[/lien], [lien=http://www.youtube.com/watch?v=I9XmPUS9Yn0]2/6[/lien], [lien=http://www.youtube.com/watch?v=ZNSXFtZ5r8U]3/6[/lien], [lien=http://www.youtube.com/watch?v=15YBdJfAWtg]4/6[/lien], [lien=http://www.youtube.com/watch?v=a4FWFGKHuVs]5/6[/lien], [lien=http://www.youtube.com/watch?v=q3ibuphzVSA]6/6[/lien][i], sans livre des étoiles, commenté[/i]
+
+[g]:fleche: Gigusu[/g]
+[lien=http://www.dailymotion.com/user/darkgiggsxx/video/xaf4yq_hammerfest-multi-solo-0103-13_videogames]Niveaux 0 à 99, mode multi-solo[/lien], [lien=http://www.dailymotion.com/user/darkgiggsxx/video/xaf5rx_hammerfest-multi-solo-0103-23_videogames]2/3[/lien], [lien=http://www.dailymotion.com/user/darkgiggsxx/video/xaf60x_hammerfest-multi-solo-0103-33_videogames]3/3[/lien], [i]commentée[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbynww_ninjutsu-niveau-0-a-103-12_videogames]Niveaux 0 à 99, mode ninjutsu[/lien] [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbyo33_ninjutsu-niveau-0-a-103-22_videogames]2/2[/lien] [i]commentée[/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc0un6_hammerfest-lvl-0103-no-book-dark]Niveaux 0 à 99[/lien] [i]no book & dark, server anglais[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcuoih_multi-solo-record-de-vies_videogames]Niveaux 0 à 99, mode multi-solo[/lien], [i]arrivée au niveau 100 avec 15 vies ![/i] :o
+[lien=http://www.dailymotion.com/video/xgd9x8_hammerfest-pentamode-niveau-1-a-99-dimension-6_videogames]Niveaux 0 à 99 en pentamode[/lien], [i]en passant par le raccourci de la 6[/i] :o
+
+[g]:fleche: Gilgamesh[/g]
+[lien=http://www.dailymotion.com/video/xgujp6_multi-solo]Niveaux 0 à 99 en multi-solo[/lien] [i]arrivée avec les deux + aux vies ![/i]
+
+[g]:fleche: Globox62[/g]
+[lien=http://www.dailymotion.com/video/xb2s8h_lvl-0-a-103-cauchemar-part-1_videogames]Niveaux 0 à 99, mode cauchemar[/lien], [lien=http://www.dailymotion.com/video/xb2siz_lvl-0-a-103-cauchemar-part-2_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xb2tmw_0-a-103-cauchemar-part-3_videogames]3/3[/lien]
+[lien=http://www.dailymotion.com/video/xej6a9_lvl-0-a-106-explosif-instable_videogames]Niveaux 0 à 99, mode explosifs instables[/lien] :o
+
+[g]:fleche: Kenzafarah[/g]
+[lien=http://www.youtube.com/watch?v=OopErIEFwmA]2ème arrivée au niveau 103[/lien],  [lien=http://www.youtube.com/watch?v=N3gdvqJVjJE&feature=related]2/2[/lien], [i]sans livre des étoiles[/i]
+
+[g]:fleche: Krokodebil[/g]
+[lien=http://www.dailymotion.com/krokodebil/video/10399869] Ninjutsu + cauchemar + miroir [/lien] [i]= mort rapide...[/i]
+[lien=http://www.dailymotion.com/krokodebil/video/11234601] Ninjutsu + cauchemar + miroir n°2[/lien]
+[g]
+:fleche: Krumkrum23[/g]
+[lien=http://www.youtube.com/watch?v=O7JMA-XeBaM&feature=channel_video_title]Dimension 86 en Explosifs Instables[/lien]
+
+[g]:fleche: Psg9535[/g]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbh8bx_la-vie-dun-sans-etoiles_videogames]La vie d’un sans étoile[/lien],  [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbhagd_la-vie-dun-sans-etoile-2_videogames]2/2[/lien], [i]niveaux 0 à 94 sans livre ni lumière[/i]
+
+:fleche:[g] [lien=http://www.hammerfest.es/user.html/107811]SoKeT123[/lien][/g] (joueur ES)
+[lien=http://www.youtube.com/watch?v=b2bfB7zuGJg]Niveaux 0-99 à la première partie[/lien], [lien=http://www.youtube.com/watch?v=Mjg5HTgq4sQ]2/3[/lien], [lien=http://www.youtube.com/watch?v=hwPy51gC_-A]3/3[/lien][i], sans livre ni lumières[/i]
+[lien=http://www.youtube.com/watch?v=4hsD3HekXXY]Niveaux 0-99 en Explosifs Instables[/lien][i], via le raccourci de la 6[/i]
+[lien=http://www.youtube.com/watch?v=SVIdF6wyyKA]Niveaux 0-99 en mode Cauchemar[/lien]
+
+[g]:fleche: Xirty[/g]
+[lien=http://www.youtube.com/watch?v=vYLbZ0nI4-0]Partie a points[/lien], [i] mais pas dans le sens que vous croyez.[/i] :o
+[lien=http://www.youtube.com/watch?v=puwb3pVpfvE]L'anti-vidéo[/lien], [lien=http://www.youtube.com/watch?v=ffEnwBQtMk0]2/2[/lien], [i]pointage le plus bas[/i] :o
+
+:item1017: [g][s]PARTIES A POINTS[/s] :[/g]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbmugo_debut-de-partie-commente-partie-1_videogames]Début d’une bonne partie à point[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbmumg_debut-de-partie-commente-partie-2_videogames]2/2[/lien], [i]par Lokiwider, commentée[/i] :o
+[lien=http://www.dailymotion.com/video/xemhyg_partie-a-3m-joli-ordre_videogames]3.078.456[/lien], [lien=http://www.dailymotion.com/video/xemw9d_partie-a-3m-commente-2-3-joli-ordre_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xendn9_partie-a-3m-joli-ordre-3-3_videogames]3/3[/lien], [i]par Drakonman, commentée[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc4cjo_hammerfest-0-a-103-3600000-pts_videogames]3.672.045[/lien], [i]par Legolas85[/i]
+[lien=http://www.dailymotion.com/video/xemvm9_rof-zedor-3m7-partie-1-3-commentee_videogames]3.764.778[/lien], [lien=http://www.dailymotion.com/video/xen0a5_rof-zedor-3m7-partie-2-3-commentee_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xen0yf_rof-zedor-3m7-partie3-3-commentee_videogames]3/3[/lien], [i]par Rofzedor, commentée[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxe3ck6_hammerfest-4m_videogames]4.427.900[/lien]  [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxe3cun_hammerfest-4m_videogames]2/2[/lien], [i]partie laguée, mort dans la dimension 62, par Aloyyarena[/i]
+[lien=http://www.youtube.com/watch?v=CXFCohygrXE]5 millions[/lien], [lien=http://www.youtube.com/watch?v=1cyLBXYnNy8]2/3[/lien], [lien=http://www.youtube.com/watch?v=zkMmyKoGepA]3/3[/lien], [i]par Arounet[/i]
+[lien=http://www.dailymotion.com/YoshiX/video/x5n88t_hammerfest-finaldestination_videogames]5.006.820[/lien], [i]par Gaby666, [s]mode cauchemar[/s], boursée[/i]
+[lien=http://www.dailymotion.com/video/xghqxb_hammerfest-5m-partie-1_videogames]5.080.785[/lien], [lien=http://www.dailymotion.com/video/xghoe9_hammerfest-5m-partie-2_videogames]2/2[/lien], [i]par Crapaud21[/i]
+[lien=http://www.dailymotion.com/video/xmg2us_partie-a-points-sans-perdre-de-vies_videogames]Partie à points antokée du 2.1 à la dimension 51[/lien][i], par Midinou[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxnlxin_partie-retro-ninjutsu-5-5m_videogames]5.5 millions[/lien][i], mode ninjutsu, sans prendre de dimensions[/i]
+[lien=http://www.dailymotion.com/video/xgo11k_hammerfest-partie-a-5m7-1-3_videogames]5.774.234[/lien], [lien=http://www.dailymotion.com/video/xgo9hx_hammerfest-partie-a-5m7-2-3_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xgoydz_hammerfest-partie-a-5m7-3-3_videogames]3/3[/lien], [i]par Crapaud21, commentée[/i]
+[lien=http://www.dailymotion.com/video/xnbtya_lyokobis5-partie-a-6m4-1-sur-5_videogames]6.388.675[/lien], [lien=http://www.dailymotion.com/video/xnbumd_lyokobis5-partie-a-6m4-2-sur-5_videogames#]2/5[/lien], [lien=http://www.dailymotion.com/video/xnbven_lyokobis5-partie-a-6m4-3-sur-5_videogames#]3/5[/lien], [lien=http://www.dailymotion.com/video/xnbw2e_lyokobis5-partie-a-6m4-4-sur-5_videogames#]4/5[/lien], [lien=http://www.dailymotion.com/video/xnbx09_lyokobis5-partie-a-6m4-5-sur-5_videogames#]5/5[/lien][i], par Lyokobis5[/i]
+[lien=http://www.dailymotion.com/video/xilmr0_hammerfest-partie-a-6m4-partie-1-commentee_videogames]6.418.120[/lien], [lien=http://www.dailymotion.com/video/xitz74_hammerfest-6m4-commente-partie-2_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xjjz1e_hammerfest-6m4-commente-partie-3_videogames]3/3[/lien][i], par Crapaud21, commenté[/i]
+[lien=http://www.dailymotion.com/user/darkgiggsxx/video/xanblx_hammerfest-partie-a-7-millions-14_videogames]7 millions[/lien], [lien=http://www.dailymotion.com/user/darkgiggsxx/video/xanc5q_hammerfest-partie-a-7-millions-24_videogames]2/4[/lien], [lien=http://www.dailymotion.com/user/darkgiggsxx/video/xancgs_hammerfest-partie-a-7-millions-34_videogames]3/4[/lien], [lien=http://www.dailymotion.com/user/darkgiggsxx/video/xaneqq_partie-a-7-millions-4_videogames]4/4[/lien], [i]par Gigusu, commentée[/i]
+[lien=http://www.dailymotion.com/video/xk5fih_hammerfest-7-049-130-en-entier_videogames]7.049.130[/lien], [i]par Crapaud21[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdauyc_legolas85-7m-commentee-partie-1-5_videogames]7.071.155[/lien],  [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdav4f_legolas85-7m-commentee-partie-2-5_videogames] 2/5[/lien],  [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdavkd_legolas85-7m-commentee-partie-3-5_videogames] 3/5[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdavxo_legolas85-7m-commentee-partie-4-5_videogames] 4/5[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdaw9m_legolas85-7m-commentee-partie-5-5_videogames] 5/5[/lien], [i]par Legolas85, commentée[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc61sv_grosse-p%25C3%25A9-perle-7m100_videogames]7.118.315[/lien], [i]résumé de la partie par Krumkrum, avec la grosse peperle ![/i]
+[lien=http://www.dailymotion.com/video/xek2x1_7m7-commente-partie-1_videogames]7.7 millions[/lien],  [lien=http://www.dailymotion.com/video/xekal6_7m72_videogames]2/3[/lien], [i]par Lougarelou11, commentée[/i] [g]Où est la partie 3 ?[/g]
+[lien=http://www.dailymotion.com/video/xkvhd3_7-7m-retros-igors-1-2_videogames]7.722.786[/lien][i], , par Vaxos, [s]sans prendre de dimensions[/s] :o[/i]
+[lien=http://www.youtube.com/watch?v=S15gbJ9HqaM]7.860.750[/lien][i], par SoKeT123[/i][i], serveur espagnol[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcdej1_zmanalz-partie-points-8-147k-commen_videogames]8.147.371[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxce4xc_zmanalz-partie-points-8-147k-commen_videogames]2/3[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcebeb_zmanalz-partie-points-8-147k-commen_videogames]3/3[/lien], [i]par ZmanalZ, commentée[/i]
+[lien=http://www.dailymotion.com/video/xelufe_resume-d-une-partie-a-8m5_videogames]Résumé d’une partie à 8M5[/lien], [i]par Lougarelou11[/i]
+[lien=http://www.dailymotion.com/video/xeqrbi_8-5m-1ere-partie-commentee_videogames]8.5 millions[/lien], [lien=http://www.dailymotion.com/video/xeqsz3_8-5m-2eme-partie-commentee_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xeqnfu_8-5m-3eme-partie-commentee_videogames]3/3[/lien], [i]par Mrlaventure, commentée[/i]
+[lien=http://www.dailymotion.com/video/xkt1r5_hammerfest-8-597-063-commente-partie-1_videogames]8.597.063[/lien], [lien=http://www.dailymotion.com/video/xkt4oo_hammerfest-8-597-063-commente-partie-2_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xktdbb_hammerfest-8-597-063-commente-partie-3_videogames]3/3[/lien], [i]par Crapaud21, commentée[/i]
+[lien=http://www.dailymotion.com/video/xaylfv_partie-commentee-86m-partie-1_videogames]8.691.690[/lien], [lien=http://www.dailymotion.com/video/xaymk3_86m2]2/4[/lien], [lien=http://www.dailymotion.com/video/xaz7uz_86m3]3/4[/lien], [lien=http://www.dailymotion.com/video/xaz9g5_86m4]4/4[/lien], [i]par Fatal2412, commentée[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcm7vb_hammerfest-8m7-1-4_videogames]8.7 millions[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcm85p_hammerfest-8m7-2-4_videogames]2/4[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcm8gn_hammerfest-8m7-3-4_videogames]3/4[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcm8ri_hammerfest-8m7-4-4_videogames]4/4[/lien], [i]par Gigusu, commentée[/i]
+[lien=http://www.dailymotion.com/video/xg7dbq_8-750k-partie1_videogames]8.766.633[/lien], [lien=http://www.dailymotion.com/video/xg7eyf_8-750k-partie2_videogames]2/4[/lien], [lien=http://www.dailymotion.com/video/xg7gjq_8-750k-partie3_videogames]3/4[/lien], [lien=http://www.dailymotion.com/video/xg7l2a_8-750k-partie4_videogames]4/4[/lien], [i]par Mrlaventure[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DDNty8pmXb18]8.863.066[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com/watch?v=Bn7lH1nlg3Q&feature=related]2/6[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com/watch?v=g50GwdbmUfM&feature=related]3/6[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com/watch?v=q1NsOMFE_pw&feature=related]4/6[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com/watch?v=tGp4KCR2xqQ&feature=related]5/6[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com/watch?v=9lay5o1LxXQ&feature=related]6/6[/lien], [i]par Xirty, commentée[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd1sq1_hammerfest-9m2-1-4_videogames] 9.225.480 [/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd1t4p_hammerfest-9m2-2-4_videogames]2/4[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd1tkg_hammerfest-9m2-3-4_videogames]3/4[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd1tv0_hammerfest-9m2-4-4_videogames]4/4[/lien], [i]par Gigusu, commentée[/i]
+[lien=http://www.dailymotion.com/search/fardur/video/x7szu0_partie94mpart1_videogames]9.344.080[/lien], [lien=http://www.dailymotion.com/search/fardur/video/x7t083_partie94mpart2_videogames]2/3[/lien], [lien=http://www.dailymotion.com/search/fardur/video/x7t41e_hammerfest-partie-3-94m_videogames]3/3[/lien][i], par Fardur23, commentée[/i] :o
+[lien=http://www.dailymotion.com/user/fardur/video/x9l7xq_partie-a-94m-part13_videogames]9.443.880[/lien], [lien=http://www.dailymotion.com/user/fardur/video/x9l87m_partie-a-94m-part23_videogames?hmz=7461626d656d626572]2/3[/lien], [lien=http://www.dailymotion.com/user/fardur/video/x9l8ps_partie-a-94m-part33_videogames?hmz=7461626d656d626572]3/3[/lien][i], par Fardur23, commentée[/i] :o
+[lien=http://www.dailymotion.com/video/xgra32_hammerfest-9-5m-part1_videogames]9.527.903[/lien], [lien=http://www.dailymotion.com/video/xgradg_hammerfest-9-5m-part2_videogames]2/2[/lien], [i]par Guigui1001[/i]
+[lien=http://www.dailymotion.com/video/xitcrw_9m6-premiere-partie-jusqu-a-33]9.6 millions[/lien], [lien=http://www.dailymotion.com/video/xitct7_9m6-dexuieme-partie-metal]2/4[/lien], [lien=http://www.dailymotion.com/video/xite7a_9m6-troisieme-partie]3/4[/lien], [lien=http://www.dailymotion.com/video/xitfhs_9m6-quatrieme-partie]4/4[/lien][i], par Gilgamesh77[/i]
+[lien=http://www.dailymotion.com/Elagea/video/15921567]9.7 millions[/lien], [lien=http://www.dailymotion.com/Elagea/video/15921827]2/2[/lien], [i]par Elagea, en mode miroir[/i]
+[lien=http://www.dailymotion.com/video/xa7n30_partie-a-9m9-part-1_videogames]9.9 millions[/lien], [lien=http://www.dailymotion.com/video/xagkg6_partie-a-9m9-part-2_videogames]2/10[/lien], [lien=http://www.dailymotion.com/video/xajcds_partie-a-9m9-part-3_videogames]3/10[/lien], [lien=http://www.dailymotion.com/video/xd90da_partie-a-9m9-part-5_videogames]5/10[/lien], [i]par Tchoobaka, commentée[/i] [g]Il manque les autres parties...[/g]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd39wy_partie-a-points-9-9m-part-1_videogames]9.9 millions[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd3b7p_partie-a-points-9-9m-part-2_videogames]2/4[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd3ehj_partie-a-points-9-9m-part-3_videogames]3/4[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd3na9_partie-a-points-9-9m-part-4_videogames]4/4[/lien], [i]par Midinou, commentée[/i]
+[lien=http://www.dailymotion.com/user/Zryx/video/x6bcz8_hammerfest-99m-part-1_videogames]9.959.000[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x6bfnd_hammerfest-99m-part-2_videogames]2/7[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x6bq15_hammerfest-99m-part-3_videogames]3/7[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x6brpj_hammerfest-99m-part-4_videogames]4/7[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x6bwmg_hammerfest-99m-part-5_videogames]5/7[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x6c3kj_hammerfest-99m-part-6_videogames]6/7[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x6c4n8_hammerfest-99m-part-7_videogames]7/7[/lien], [i]par Zryxxx, commentée[/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd6pvn_10-209-707-points-1-3_videogames]10.209.707[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd6qic_10-209-707-points-2-3_videogames] 2/3[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd6qw1_10-209-707-points-3-3_videogames] 3/3[/lien], [i]par Bouboudial[/i]
+[lien=http://www.dailymotion.com/video/xgeo23_partie-1-10-7-by-aubinejouflu_videogames]10.747.721[/lien], [lien=http://www.dailymotion.com/video/xgeqtq_partie-2-10-7-m-aubinejouflu_videogames]2/3[/lien], [lien=http://www.dailymotion.com/video/xgeshk_partie-3-10-7-aubinejouflu_videogames]3/3[/lien], [i]par Aubinejouflu, commentée[/i]
+[lien=http://www.dailymotion.com/video/xkklgr_10m7-premiere-partie_videogames]10.7 millions[/lien], [lien=http://www.dailymotion.com/video/xkkn5s_10m7k-deuxieme-partie_videogames]2/4[/lien], [lien=http://www.dailymotion.com/video/xkko5a_10m7k-troisieme-partie_videogames]3/4[/lien], [lien=http://www.dailymotion.com/video/xkkvx6_10m7-quatrieme-parite_videogames]4/4[/lien], [i]par Gilgamesh77[/i]
+[lien=http://www.dailymotion.com/video/xfgav4_partie-10-8m-part-1_videogames]10.807.465[/lien], [lien=http://www.dailymotion.com/video/xfgbbb_partie-10-8m-part-2_videogames]2/4[/lien], [lien=http://www.dailymotion.com/video/xfgbtr_partie-10-8m-part-3_videogames]3/4[/lien], [lien=http://www.dailymotion.com/video/xfgcfm_partie-10-8m-part-4_videogames]4/4[/lien], [i]par Midinou, commentée[/i] :o
+[lien=http://www.youtube.com/watch?v=Qds1M-IayHc]11 millions[/lien][i], à partir du niveau 70, par Voodoo17.[/i]
+[lien=http://www.dailymotion.com/video/xncpec_11m7-partie-1_videogames]11.701.815[/lien], [lien=http://www.dailymotion.com/video/xnd0jb_11m7-partie-2_videogames#]2/4[/lien], [lien=http://www.dailymotion.com/video/xnd07k_11m7-partie-3_videogames#]3/4[/lien], [lien=http://www.dailymotion.com/video/xnd1v1_11m7-partie-4_videogames#]4/4[/lien][i], par Babast88[/i]
+[lien=http://www.dailymotion.com/video/xbg5qb_11m8-partie-1]11.785.016[/lien], [lien=http://www.dailymotion.com/video/xbg5au_partie-a-11m8-partie-2_videogames]2/2[/lien], [i]par Elagea, en mode miroir[/i]
+[lien=http://www.dailymotion.com/user/Zryx/video/x7ei05_zryx-119-millions-12_videogames]11.958.892[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x7ei6n_zryx-119-millions-22_videogames]2/2[/lien], [i]par Zryxxx, boursée, commentée[/i] :o
+[lien=http://www.dailymotion.com/gordock/video/15840477]12 millions[/lien], [lien=http://www.dailymotion.com/user/gordock/video/x9gw5q_2eme-partie-de-partie-a-12m_videogames?hmz=7461626d656d626572]2/2[/lien], [i]par Badboy67[/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxboiab_136m_videogames]13.6 millions[/lien], [i]par Badboy67 depuis le niveau 54, serveur espagnol[/i] :o
+[lien=http://www.dailymotion.com/video/xeflxu_partie-a-17-millions-1-4_videogames]17.398.506[/lien],  [lien=http://www.dailymotion.com/video/xefqrh_partie-a-17-millions-2-4_videogames]2/4[/lien], [lien=http://www.dailymotion.com/video/xefs4l_partie-a-17-millions-3-4_videogames]3/4[/lien], [lien=http://www.dailymotion.com/video/xefxzn_partie-a-17-millions-4-4_videogames]4/4[/lien], [i]par Vaxos[/i] :o :o
+
+:item1017:  [g][s]ENFERS[/s] :[/g]
+
+:item1128: [g][s]Excursions manquées dans les Enfers[/s] :[/g]
+
+[g]:fleche: Arounet [/g]
+[lien=http://www.youtube.com/watch?v=WASzKeETGF0]A un niveau du pad...[/lien]
+
+[g]:fleche: Galenus[/g]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x897tz_bouletissime-partie-cryptee_videogames]Bouletissime v1[/lien], [i]commentée[/i] :)
+[lien=http://www.dailymotion.com/user/Korky32506/video/x89eqw_bouletissime-partie-episode-3_videogames]Bouletissime v2[/lien], [i]commentée[/i] :)
+[lien=http://www.dailymotion.com/user/Korky32506/video/x8a6mw_bouletissime-partie-episode-4_videogames]Bouletissime v3[/lien], [i]commentée[/i] :)
+[lien=http://www.megavideo.com/?v=QOWDZJ9O]Partie infernale[/lien], [i] commentée[/i]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x87nse_crypte-commente_videogames]Partie Cryptée 1[/lien],[i] commentée.[/i]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x9tol7_reprise-de-la-crypte_videogames]Partie Cryptée 2[/lien]; [i] commentée [/i]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x8d41z_crypte-commente-niveau-15_videogames]Partie Cryptée 3[/lien], [i]commentée.[/i]
+[lien=http://www.dailymotion.com/video/xazl4p_video-ec-4-de-la-crypte-record_videogames]Partie Cryptée 4[/lien] [i]mode cauchemar[/i]
+
+[g]:fleche: Gary380[/g]
+[lien=http://www.dailymotion.com/user/gary381/video/x64haq_hammerfest-porte-des-enfers-9-faux_videogames]Découverte des Enfers[/lien], [i][s]no book & dark[/s][/i]
+[lien=http://www.dailymotion.com/gary381/video/x63g2m_hammerfest-porte-des-enfers-pass-py_videogames]Un peu plus loin[/lien], [i][s]no book & dark[/s][/i]
+
+[g]:fleche: iiiii[/g]
+[lien=http://www.dailymotion.com/iiiiithebest/video/x6o6lq_video-by-iiiii-nan-beurre-tous_videogames]Mort au 8 du métal[/lien]
+
+:fleche: [g]Jules93[/g]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc3lbg_enfers-fatigue-accumulee-moi-cette_videogames]Enfers + fatigue[/lien] [i]...[/i]
+
+:fleche: [g]Lougarelou11[/g]
+[lien=http://www.dailymotion.com/video/xipygi_13-du-tombeau-sans-lumieres-ni-book-une-partie-entiere-et-un-tombeau-seul_videogames]13 du Faux Tombeau[/lien][i], no book and dark[/i]
+
+:fleche: [g]Mrlaventure[/g]
+[lien=http://www.dailymotion.com/video/xidsgc_partie-ec-15-de-la-crypte_videogames
+] Presque la tombe…[/lien]
+
+[g]:fleche: Ohrim[/g]
+[lien=http://www.dailymotion.com/user/ohrim/video/xa0g14_mando-infernales_videogames]Jusqu’au 15 de la Crypte[/lien], [i]serveur espagnol[/i]
+
+[g]:fleche: Sasaki78[/g]
+[lien=http://www.dailymotion.com/video/xgqcpz_1re-entree-veritable-tombe-de-tub-z_videogames]Première entrée dans la Véritable Tombe de Tubz[/lien]
+
+[g]:fleche: Teraka[/g]
+[lien=http://www.dailymotion.com/teraka/video/x608u9_retour-aux-sources_videogames]Découverte des Enfers[/lien], [i]mode [s]cauchemar[/s][/i].
+
+[g]:fleche: Zryxxx et Fardur23[/g]
+[lien=http://www.dailymotion.com/relevance/search/enfers+hammerfest/video/x3jdho_enfers-hammerfest_videogames]Découverte des Enfers[/lien]
+
+[g]:fleche: Byakuya95 et Psg9535[/g]
+[lien=http://www.dailymotion.com/video/x6uy0t_enfers-hammerfest-faux-tombeau-en-m_videogames]Une partie dans les Enfers[/lien]
+
+[g]:fleche: Galenus et Tipi28[/g]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x8aykh_multi-cooperatif-video-1_videogames]Partie infenale v1, 1/2[/lien], [lien=http://www.dailymotion.com/user/Korky32506/video/x8az4y_multi-cooperatif-partie-2_videogames] 2/2[/lien], [i]commentée en direct[/i]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x8jalc_multi-coop-v2_videogames]Partie infernale v2[/lien]
+
+:item1238: [g][s]Pass Pyramide[/s] :[/g]
+[lien=http://www.dailymotion.com/video/xoagdp_2eme-pass-pyramide_videogames]6avalanche[/lien][i], 2e pass[/i]
+[lien=http://www.dailymotion.com/video/xigfnf_defi-pass-pyramide-handicap_videogames]Aubinejouflu[/lien], [i]sans lever de bombe[/i]
+[lien=http://www.dailymotion.com/user/betti291/video/x9tlvb_video-pass-pyramide0001_videogames]Betti291[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd5asy_hammerfest-pass-pyramide-commente_videogames]Bigtête[/lien], [i]5ème pass, commenté[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd7nav_pass-pyramide-10eme]Bigtête[/lien], [i]10ème pass, commenté[/i]
+[lien=http://www.dailymotion.com/video/xg834o_hammerfest-1er-pass-pyramide_videogames]Crapaud21[/lien], [i]1er pass, commenté[/i]
+[lien=http://www.youtube.com/watch?v=zGMwFqwOsjc]Crapaud21[/lien], [i]8e pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcmg8i_pass-pyramide-explosifs-instables_videogames]Destructeur[/lien] [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcmgwi_pass-pyramide-explosifs-instables-p_videogames]2/2[/lien][i], modes [s]explosifs instables[/s] et [s]cauchemar[/s] ![/i] :o
+[lien=http://www.dailymotion.com/video/xhn2pp_pass-pyramide-6_videogames]Emilounette[/lien][i], 6e pass[/i]
+[lien=http://www.dailymotion.com/video/xiec9x_4eme-pass-commente_videogames]Etienne267[/lien], [i]4e pass, sans livre des étoiles, commenté[/i]
+[lien=http://www.dailymotion.com/video/xigfnf_defi-pass-pyramide-handicap_videogames]Etienne267[/lien], [i]5e pass, sans livre des étoiles[/i]
+[lien=http://www.dailymotion.com/video/xkkkys_hammerfest-pass-part-1_videogames]Etienne267[/lien], [lien=http://www.dailymotion.com/video/xkkkyu_hammerfest-pass-part-2_videogames]2/2[/lien][i], no book and dark[/i]
+[lien=http://www.dailymotion.com/gary381/video/x64pbi_hammerfest-porte-des-enfers-faux-to_videogames]Gary380[/lien], [i][s]no book & dark[/s][/i]
+[lien=http://www.dailymotion.com/darkgiggsxx/video/16280240]Gigusu[/lien], [i]2ème pass, commenté[/i]
+[lien=http://www.dailymotion.com/video/xae2fz_6eme-pass]Gigusu[/lien], [i] 6ème pass, commenté[/i]
+[lien=http://www.dailymotion.com/video/xm7rdx_pass-sans-objets_videogames]Gilgamesh77[/lien][i], sans objets[/i]
+[lien=http://www.dailymotion.com/video/xal7vx_pass-pyramide-2]Globox62[/lien] [i]deuxième pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbsi6k_pass-pyramide-en-explosif-instable_videogames]Globox62[/lien] [i]mode [s]explosifs instables[/s] ![/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcfk5x_hevalamel-hammerfest-pass-pyramide_videogames]Hevalamel[/lien],  [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcfkct_pass-pyramide-5-2eme-partie_videogames]2/2[/lien],  [i]2ème pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcti6g_legolas85-premier-pass-pyramide-ham_videogames]Legolas[/lien] [i]1er pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd5t76_clip0027]Leisv[/lien], [i]5ème pass[/i]
+[lien=http://www.dailymotion.com/user/Lordgravel/video/xaooqq_video-de-mon-1er-pass-pyramide_videogames]Lordgravel[/lien][i], 1er pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdp9ua_premier-pass_videogames]Lougarelou11[/lien][i], 1er pass[/i]
+[lien=http://www.wat.tv/video/maxadona-premier-pass-pyramide-3nc3v_2r8nv_.html]Maxadona[/lien][i], 1er pass[/i]
+[lien=http://www.dailymotion.com/user/meijong/video/x9owhl_pass-pyramide-commente-meijong-hamm_videogames]Meijong[/lien], [i]5ème pass, commenté[/i]
+[lien=http://www.dailymotion.com/user/ohrim/video/x9lj90_ohrim-piramide_videogames]Ohrim[/lien], [i]1er pass, serveur espagnol[/i]
+[lien=http://www.dailymotion.com/video/xaz5h2_hammerfest-premier-pass-pyramide]Pakoupowaa[/lien], [i]1er pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcsoy5_2e-pass-pyramide_videogames]Sasaki78[/lien], [i]2ème pass, commenté[/i]
+[lien=http://www.youtube.com/watch?v=H38xOmBRnCY]SoKeT123[/lien][i], 2e pass , serveur espagnol[/i]
+[lien=http://www.youtube.com/watch?v=GnhLqo1pqUg]SoKeT123[/lien][i], sans objets, serveur anglais[/i]
+[lien=http://www.youtube.com/watch?v=IHfFRGlwhRs]SoKeT123[/lien][i], sans objets v2, serveur anglais[/i]
+[lien=http://www.dailymotion.com/teraka/video/x68hsk_enfers-cauchemardesques-suite-et-fi_videogames]Teraka[/lien], [i]mode [s]cauchemar[/s][/i]
+[lien=http://www.dailymotion.com/video/xb31gk_enfers-passpyramide_videogames]Vaxos[/lien], [i]8ème pass[/i] :o
+[lien=http://www.youtube.com/watch?v=-y6Af-jcnn8]Xirty[/lien], [i]3ème pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcg23k_yatta-pass-pyramide_videogames]Yatta[/lien] [i]1er pass[/i]
+[lien=http://www.dailymotion.com/relevance/search/Zryx/video/x3mly2_pass-pyramide-en-multi-enfers_videogames]Zryxxx et Fardur23[/lien], [i]obtention du pass[/i].
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fx9vwde_enfer-pass-pyramide-complet_videogames]Drakedog et « son frère »[/lien], [i]11ème pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcw6ew_zmanalz-ripexe-pass-pyramide_videogames]ZManaLZ et RIPeXe[/lien], [i]2ème pass[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3Dl0mJJaqgNvs]Seba52 et Chubacaa44[/lien], [i]serveur espagnol[/i]
+
+:item1202: [g][s]Pad Frusion[/s] 64 :[/g]
+[lien=http://www.dailymotion.com/video/xdxjjz_pad-frusion-64-dixieme-du-nom_videogames]Aubinejouflu[/lien], [i]10ème pad, entrée avec 6 vies dans les enfers ![/i]
+[lien=http://www.youtube.com/watch?feature=player_embedded&v=P5SfrfCsk80]Arounet[/lien][i], 1er pad, commentée[/i]
+[lien=http://www.dailymotion.com/video/xf719p_hammerfest-pad-frusion-64-commente_videogames]Bigtête[/lien], [i]6ème pad, commenté[/i]
+[lien=http://www.dailymotion.com/video/xfaqkz_hammerfest-10eme-pad-frusion-64_videogames]Bigtête[/lien], [i]10ème pad[/i]
+[lien=http://www.dailymotion.com/video/xare45_pad-solo]Byakuya95[/lien]
+[lien=http://www.dailymotion.com/video/xipkjk_hammerfest-1er-pad-frusion-64-commentee_videogames]Crapaud21[/lien], [i]1er pad, commenté [/i]
+[lien=http://www.dailymotion.com/video/xj86jx_hammerfest-2nd-pad-frusion-64-commente_videogames]Crapaud21[/lien], [i]2e pad, commenté[/i]
+[lien=http://www.youtube.com/watch?NR=1&v=RhpjonuJZjQ]Crapaud21[/lien], [i]16e pad, sans objets d'aide :o[/i]
+[lien=http://www.youtube.com/watch?v=SKuSyWr38L0]Crapaud21[/lien][i], 49e pad[/i]
+[lien=http://www.youtube.com/watch?v=mbaNLnVpIBg]Destructeur[/lien], [i]mode [s]explosifs instables[/s][/i] :o
+[lien=http://www.dailymotion.com/user/gary381/video/x727gf_hammerfest-enfers-crypte-pad-frusio_videogames]Gary380[/lien], [i][s]sans livre des étoiles[/s][/i]
+[lien=http://www.dailymotion.com/video/xaxwea_hammerfest-pad-frusion-64_videogames]Gigusu[/lien], [i]1er pad, commenté[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxddp0c_mon-deuxieme-pad-frusion-64_videogames]Gilgamesh77[/lien][i], deuxième pad[/i]
+[lien=http://www.youtube.com/watch?v=Uwg3io1Wp1Y]Guigui1001[/lien], [lien=http://www.youtube.com/watch?v=Ny1g14kHiNE&NR=1]2/2[/lien], [i]2ème pad[/i]
+[lien=http://www.youtube.com/watch?v=G9o__fKrhks]Kaaze[/lien][i], premier pad[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcmp2g_kretor-mando-infernales_videogames]Kretors[/lien], [i] serveur espagnol[/i]
+[lien=http://www.youtube.com/watch?v=_XT3EVP5rtY]Krumkrum[/lien], [i]10ème pad + bonus[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcm23y_video-de-mon-2eme-pad-frusion-64_videogames]Lordgravel[/lien], [i]2ème pad[/i]
+[lien=http://www.dailymotion.com/video/xg9ngd_3eme-pad_videogames]Lougarelou11[/lien], [i]3ème pad, commenté[/i]
+[lien=http://www.youtube.com/watch?v=Zq2hVGxYE7E&feature=youtu.be]Lougarelou11[/lien][i], 4e pad, sans livre des étoiles[/i]
+[lien=http://www.youtube.com/watch?v=p159Iqe7QnQ&feature=youtu.be]Lougarelou11[/lien][i], 5e pad, sans livre des étoiles[/i]
+[lien=http://www.youtube.com/watch?v=T-CcLr2ShEY&feature=youtu.be]Lougarelou11[/lien][i], 10e pad, sans livre des étoiles[/i]
+[lien=http://www.dailymotion.com/video/xfevm8_5eme-pad-frusion-64_videogames]Mrlaventure[/lien], [i]5ème pad, commenté[/i]
+[lien=http://www.dailymotion.com/video/xgfeyf_10eme-pad-frusion_videogames]Mrlaventure[/lien][i], 10e pad, commenté[/i]
+[lien=http://www.dailymotion.com/video/xazeo1_pad-frusion-64-commente-enfers-hamm_videogames]Meijong[/lien], [i]1er pad, commenté[/i]
+[lien=http://www.dailymotion.com/video/xfpcdp_pad01]Sasaki78[/lien], [i]1er pad, commenté[/i]
+[lien=http://www.dailymotion.com/video/xgn2gg_pad9]Sasaki78[/lien], [i]9ème pad, commenté[/i]
+[lien=http://www.youtube.com/watch?v=V20zH9cSXuQ]SoKeT123[/lien][i], 1er pad, serveur espagnol[/i]
+[lien=http://www.youtube.com/watch?v=wGRN0mGMej4]SoKeT123[/lien][i], sans objets, serveur anglais[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbk194_enfers-pad-frusion-64_videogames]Vaxos[/lien],  [i]4ème pad[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbmpt2_enfers-pad-frusion-64-v2_videogames]Vaxos[/lien], [i]5ème pad, sans perdre de vie, défi avec 9 cônes[/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DpTSXgAxws0Y]Xirty[/lien], [i]3ème pad[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxct76c_zmanalz-tournoi-au-meilleur-joueur_videogames]ZmanalZ[/lien]
+[lien=http://www.dailymotion.com/user/jerem953/video/x97ey0_crypte-multi_videogames]Psg9535 et Byakuya95[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdkdco_pad-1-multi_videogames]Bouboudial et Charlie5122[/lien][i], 1er pad en multi[/i]
+[lien=http://www.dailymotion.com/video/xabqvj_enfer-multi-pad-frusion-64]Drakedog et « son frère »[/lien][i]1er pad en multi[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbrg4m_kretor-y-ohrim-mando-infernales_videogames]Kretors et Ohrim[/lien], [i]serveur espagnol[/i]
+
+:item1118: [g][s]Neige-o-Glycérine[/s] :[/g]
+[lien=http://www.dailymotion.com/video/xmyq48_neige-o-glycerine-n-2_videogames]Auronlegris[/lien][i], 2e Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xketnt_1ere-bombe_videogames]Babast88[/lien], [i]1ere Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xfgslf_neige-o-glycerine-1ere]Bigtête[/lien], [i]1ère Neige-o-glycérine, commentée[/i]
+[lien=http://www.dailymotion.com/video/xg5q7o_neige-o-glycerine-8eme]Bigtête[/lien], [i]8ème Neige-o-glycérine[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd0rql_neige-o-glycerine-1_videogames]Bouboudial[/lien], [i]1ère Neige-o-glycérine[/i]
+[lien=http://www.youtube.com/watch?v=LYgWl-syTZo]Crapaud21[/lien], [i]1ere Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xlw8sc_hammerfest-5e-neige-o-glycerine_videogames]Crapaud21[/lien][i], 5e Neige-ô-Glycérine, commentée[/i]
+[lien=http://www.youtube.com/watch?v=Y1lz1wxvgYo&feature=youtu.be]Crapaud21[/lien][i], 11e Neige-ô-Glycérine[/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbh6ii_bombe-by-elagea_videogames]Elagea[/lien] [i]1ère Neige-o-glycérine, mode miroir[/i]
+[lien=http://www.dailymotion.com/video/xc0xks_2eme-bombe-par-elagea_videogames]Elagea[/lien], [i]2e Neige-ô-Glycérine, mode miroir[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcgg0j_neige-%25C3%25B4-glycerine-mode-normal_videogames]Gigusu[/lien], [i]2ème Neige-o-glycérine, commentée, [s]en mode normal ![/s][/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcs4ku_neige-cauch]Gigusu[/lien] [i]3ème Neige-o-glycérine, commentée[/i]
+[lien=http://www.dailymotion.com/video/xcziqr_neige-o-glycerine-numero-10_videogames]Gigusu[/lien][i], 10ème neige-o-glycerine, commentée[/i]
+[lien=http://www.dailymotion.com/video/xfh219_encore-une-bombe-o_videogames]Gigusu[/lien], [i]encore une bombe ! commentée[/i] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxduisp_premiere-neige-o-glycerine_videogames]Gilgamesh77[/lien][i], 1ère la Neige-o-glycerine[/i]
+[lien=http://www.dailymotion.com/video/xgm2tg_deuxieme-neige_videogames]Gilgamesh77[/lien], [i]2ème Neige-o-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xj0bti_onzieme-neige_videogames]Gilgamesh77[/lien], [i]11e Neige-ô-Glycérine, entré dans les Enfers avec 6 vies[/i]:o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbvpsw_neigeoglycerhine-3_videogames]Globox62[/lien], [i]3ème Neige-o-glycérine[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbwp1g_neigeoglycerine-4_videogames]Globox62[/lien], [i]4ème Neige-o-glycérine[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbzmdg_lvl-54-a-103-avec-neige-o-glycerine_videogames]Globox62[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc02wh_lvl-54-a-103-en-passant-par-la-nog_videogames]2/2[/lien], [i]6ème Neige-o-glycérine, partie finie au 103[/i]
+[lien=http://www.dailymotion.com/video/xhtp7h_neige-o-glycerine-10_videogames]Globox62[/lien][i], 10e Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xopean_13eme-neige-o-glycerine_videogames]Globox62[/lien][i], 13e Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xga1rd_hammerfest-neige-o-glycerine-2_videogames]Guigui1001[/lien], [i]2ème Neige-o-glycérine[/i]
+[lien=http://www.dailymotion.com/video/xga26x_hammerfest-neige-o-glycerine-3_videogames]Guigui1001[/lien], [i]3ème Neige-o-glycérine[/i]
+[lien=http://www.dailymotion.com/video/xgfa5y_neige-o-glycerine-5_videogames]Guigui1001[/lien], [i]5ème Neige-o-glycérine[/i]
+[lien=http://www.youtube.com/watch?v=TKFv6iPWzs4]Laverdant14[/lien], [i]13e Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xgleda_10eme-neige-o-glycerine_videogames]Maxdefolsch[/lien], [i]10ème Neige-o-Glycérine, commentée[/i]
+[lien=http://www.dailymotion.com/video/xhsptz_11eme-neige-o-glycerine_videogames]Maxdefolsch[/lien], [i]11e Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xhtefi_12eme-neige-o-glycerine_videogames]Maxdefolsch[/lien], [i]12e Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xo5f68_85eme-neige-o-glycerine-avec-le-commentee_videogames]Maxdefolsch[/lien][i], 85e Neige-ô-Glycérine avec le +, commentée[/i] :o
+[lien=http://www.dailymotion.com/video/xld5ft_1ere-bombe-0001_videogames]Mrlaventure[/lien][i], Vraie Tombe de la 1ère Neige-ô-Glycérine[/i]
+[lien=http://www.dailymotion.com/video/xbgr98_neige-o-glycerine_videogames]Psg9535[/lien], [i]10ème Neige-o-glycérine[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DG1bFLNNE0Go]Seba52[/lien], [i]2ème Neige-o-glycerine, serveur espagnol[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DKlWALR1dkhM]Seba52[/lien], [i]3ème Neige-o-glycerine, serveur espagnol[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxd8ygk_videogames]Seba52 (dailymotion)[/lien],  [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D5sTEPWXwXm0]Seba52(youtube)[/lien], [i]4ème Neige-o-glycerine, serveur espagnol[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdpgg9_4-bomba-en-espejo_videogames]Seba52[/lien][i], 5ème Neige-o-glycerine, [s]mode miroir[/s][/i]
+[lien=http://www.youtube.com/watch?v=ITOkSzJsxco]SoKeT123[/lien][i], Vrai Tombe de la 1ere Neige-ô-Glycérine, mode normal, serveur espagnol[/i]
+[lien=http://www.youtube.com/watch?v=HVntLWVpDO8]SoKeT123[/lien][i], 2e Neige-ô-Glycérine, serveur espagnol[/i]
+[lien=http://www.dailymotion.com/user/Tchoobaka2/video/x8xpko_enfers-neigeoglycerine_videogames]Tchoobaka[/lien], [i]1ère Neige-o-glycérine[/i]
+[lien=http://www.dailymotion.com/Tchoobaka2/video/15694388]Tchoobaka[/lien], [i]2ème Neige-o-glycérine[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxchnvi_neige-%25C3%25B4-glyc%25C3%25A9rine-10%25C3%25A8me-du-nom_videogames]Tchoobaka[/lien], [i]10ème Neige-o-glycérine[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxe7pb6_neige-o-glycerine-speciale-sans-obj_videogames]Tchoobaka[/lien][i], [s]sans objets d’aide[/s][/i] :o
+[lien=http://www.dailymotion.com/user/Zryx/video/x7btgk_vrai-tombeau-commente-14_videogames]Zryxxx et Fardur23[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x7btqn_vrai-tombeau-commente-24_videogames]2/4[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x7bvlf_vrai-tombeau-commente-34_videogames]3/4[/lien], [lien=http://www.dailymotion.com/user/Zryx/video/x7bvu8_vrai-tombeau-commente-44_videogames]4/4[/lien], [i] énorme[/i]. :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc4jiq_neigeoglycerine-multi-coop_videogames]Gallbatorix et Poiromi[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DqPRu99sTGDo]Seba52 et Chubacaa44[/lien], [i]serveur espagnol[/i]
+
+:item83: [g][s]Cachette des Conseillers[/s] :[/g]
+[lien=http://vimeo.com/18613530]Bigtête[/lien]
+[lien=http://www.youtube.com/watch?v=r_SdhfA-9nY&feature=youtu.be]Crapaud21[/lien]
+[lien=http://www.dailymotion.com/video/xgy43g_cachette-des-conseillers_videogames]Gilgamesh77[/lien]
+[lien=http://www.dailymotion.com/video/xb1tm2_cachette-des-conseillers_videogames]Psg9535[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxddefm_cachette-des-conseillers]Tchoobaka[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DYv3mq3p0U58]Seba52 et Chubacaa44[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D9bj8B2XeF7g]2/2[/lien]
+
+
+:item1017: [g][s]SOCCERFEST[/s] :[/g]
+
+:fleche: [g]Lougarelou11 et Alb68[/g]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3D-GVcMgw6OEM]Soccerfest n°1[/lien]
+
+[g]:fleche: Zryxxx et Fardur23[/g]
+[lien=http://www.dailymotion.com/Zryx/video/10066360]Soccerfest n°1[/lien]
+[lien=http://www.dailymotion.com/search/zryx/video/x5zr94_soccerfest-zryx-fardur_videogames]Soccerfest n°2[/lien], :o
+[lien=http://www.dailymotion.com/video/xg9683_soccerfest-2-zryx-fardur-commente_videogames]Soccerfest n°3[/lien], [i]commenté en direct[/i] :o
+[lien=http://www.dailymotion.com/video/xg96uy_soccerfest-3-zryx-fardur-commente_videogames]Soccerfest n°4[/lien], [i]commenté en direct[/i] :o
+
+:fleche: [g]Gallbatorix et Poiromi[/g]
+[lien=http://www.dailymotion.com/gallbatorix/video/15983616]Soccerfest n°1[/lien]
+
+[g]:fleche: Qbebab et Flouwww[/g]
+[lien=http://www.dailymotion.com/video/xb0vlq_soccerfest-qbebab-flouwww_sport]Soccerfest n°1[/lien], [i]commenté en direct[/i]
+
+[g]:fleche: Qbebab et Picodu25[/g]
+[lien=http://www.dailymotion.com/video/xb9g6a_soccerfest-un-peu-bizzare-by-qbebab_videogames]Soccerfest n°1[/lien], [i]commenté en direct[/i]
+
+[g]:fleche: Xirty et Ozland[/g]
+[lien=http://www.youtube.com/watch?v=w6kC7tnaRT0]Soccerfest n°1[/lien]
+[lien=http://www.youtube.com/watch?v=TZ8TQlAlBZg]Soccerfest n°2[/lien][i] commenté en direct[/i]
+[lien=http://www.youtube.com/watch?v=HImXd5OWAIk]Soccerfest n°3[/lien] [i]commenté en direct[/i]
+[lien=http://www.youtube.com/watch?v=NdasJKXT6MI]Soccerfest n°4[/lien] [i]commenté en direct[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3Djt78nAh1eAs]Soccerfest n°5[/lien] [i]commenté en direct[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3Dolcalf3GEho]Soccerfest n°6[/lien] [i]commenté en direct[/i]
+
+:item1017: [g][s]TECHNIQUES[/s] :[/g]
+[lien=http://www.youtube.com/watch?v=grMmABQ84N0&feature=player_embedded]Cavavin: Les Cannes de Bobble[/lien] [i]par Arounet[/i]
+[lien=http://www.dailymotion.com/video/xn5soc_double-canne-de-bobble-sans-lampe_videogames]Double cannes de la 33 sans lampe[/lien][i], par Midinou[/i]
+[lien=http://www.youtube.com/watch?v=Fyr8nmfYaHY]Enfers en EC: 54.6 à 54.8 en -0 8O[/lien] [i]par Crapaud21[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxckbla_54-7_videogames]Enfers : 54.7[/lien] [i]efficace en cauchemar avec un bouclier ou juste après avoir perdu une vie, par Willyyyyy1[/i]
+[lien=http://www.dailymotion.com/user/fardur/video/x5j3p4_lvl-8-final_videogames]Enfers : 54.8[/lien] [i]par Fardur23[/i]
+[lien=http://www.dailymotion.com/video/xb7rp4_hammerfest-niveau-548-sans-perdre-d_videogames]Enfers : 54.8[/lien], [i]par Supercab[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxb5ske_technique-du-548-by-qbebab_videogames]Enfers : 54.8[/lien] [i]par Qbebab[/i]
+[lien=http://www.dailymotion.com/video/xf7h51_descendre-le-nain-au-2-de-la-crypte_videogames]Enfers : descendre le nain au 2 de la crypte + bonus[/lien] [i]par Gigusu[/i]
+[lien=http://www.dailymotion.com/video/xed211_defi-de-la-crypte_videogames]Enfers : video d'aide pour le defi du pad[/lien] [i]par Gigusu[/i]
+[lien=http://www.dailymotion.com/video/xaj4pz_lvl-54121d948_videogames]Enfers : 54.12.1.D.9.4.8[/lien] [i]par Globox62[/i]
+[lien=http://www.dailymotion.com/video/xgbtsk_technique-vraie-tombe]Enfers : technique pour déloger les fruits coincés au 1 de la vraie tombe[/lien], [i]par Guigui1001[/i]
+[lien=http://www.youtube.com/watch?v=x_Un5MAXMaI&feature=channel_video_title]Autre technique d'élévation du 1 de la Vrai Tombe[/lien], [i]par Crapaud21[/i]
+[lien=http://www.dailymotion.com/video/xd6f1j_10-de-la-crypte_videogames]Enfers: Technique de Globox (10 de la Crypte)[/lien],[i] par Gigusu[/i]
+[lien=http://www.dailymotion.com/video/xj5sth_hammerfest-11-de-la-crypte-cauchemar_videogames]Enfers Cauchemar: 11 de la Crypte[/lien] [i]par Crapaud21[/i]
+[lien=http://www.dailymotion.com/video/xk3oip_hammerfest-niveau-1-de-la-vrai-tombe-en-1_videogames]Enfers Cauchemar: 1 de la Vrai Tombe[/lien], [i]par Crapaud21[/i]
+[lien=http://www.dailymotion.com/playlist/x1ndl0_yoshi_man_248_le-defi-54-12-1g-16]PLAYLIST: Le Défi de la Crypte[/lien], [i]par Crapaud21[/i]
+[lien=http://www.dailymotion.com/video/xasevh_double-impulsion_videogames]Explosifs instables : double impulsion (1)[/lien], [i]par Elagea[/i]
+[lien=http://www.dailymotion.com/video/xaz716_croisement-des-enfers_videogames]Explosifs instables : double impulsion (2)[/lien], [i]au croisement des enfers, par Elagea[/i]
+[lien=http://www.dailymotion.com/video/xekjem_les-pieces-d-or-par-igoreporter_videogames]Les pièces d’or d’Igoreporter[/lien] [i]recensement de toutes les pièces d’or, par Chassa[/i]
+[lien=http://www.dailymotion.com/DarkSpirale/video/9683335]Explorateur Cavavin[/lien] [i]utilisation originale des vortex latéraux, par Darkspirale[/i]
+[lien=http://www.dailymotion.com/DarkSpirale/video/9725429]Technique du sous-mouton[/lien] [i]par Darkspirale[/i]
+[lien=http://www.dailymotion.com/DarkSpirale/video/9725648]Technique du touche-au-saut[/lien] [i]par Darkspirale[/i]
+[lien=http://www.dailymotion.com/video/xiasyk_hammerfest-ordre-15-7_videogames]Ordre 15.7[/lien][i] par Crapaud21[/i]
+[lien=http://www.youtube.com/watch?v=YBL-fwL83bI]Ordre du 0.7 (62k des litchis)[/lien][i], par SoKeT, serveur espagnol[/i]
+[lien=http://www.youtube.com/watch?v=O5En6UFofPM]Ordre du 62[/lien][i], par SoKeT123, serveur espagnol[/i] :o
+[lien=http://www.youtube.com/watch?v=ezeI-tVvvoc]Ordre du 54.12.1.4[/lien][i], par SoKeT, serveur espagnol[/i]
+
+
+
+
+:item1017: :item1017: :item1017: :item1017: :item1017: [g][s]VIDEOS "ARTISTIQUES"[/s][/g] :item1017: :item1017: :item1017: :item1017: :item1017:
+
+
+:item1017: [g][s]MONTAGES[/g][/s]
+
+[s][g]Solo[/s] :[/g]
+
+[g]:fleche: 2skik7[/g]
+[lien=http://www.dailymotion.com/video/x3jn24_video-hammerfest3_videogames]Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/2skik7/video/8577837]Vidéo n°2[/lien]
+
+[g]:fleche: Arbaal[/g]
+[lien=http://www.dailymotion.com/ArbaalTheDemon/video/15223737]Vidéo n°1[/lien], [i]quel cauchemar[/i]
+
+[g]:fleche: Arnofest4[/g]
+[lien=http://www.dailymotion.com/relevance/search/Tinouw/video/x8468l_video-coop-hammerfest_videogames]Vidéo réalisé avec Tinouw[/lien]
+
+[g]:fleche: Arounet[/g]
+[lien=http://vimeo.com/37229554]Vidéo n°1, réalisée avec Crapaud21[/lien] :o
+
+[g]:fleche: Aubinejouflu[/g]
+[lien=http://www.youtube.com/watch?v=WkTfPICiIWM]Vidéo n°1[/lien]
+
+[g]:fleche: Bachou1[/g]
+[lien=http://www.dailymotion.com/swf/x5g8r4&v3=1]Vidéo n°1[/lien]
+
+[g]:fleche: BanwasBEST[/g]
+[lien=http://fr.youtube.com/watch?v=nuYHAzpkfco]Vidéo n°1[/lien]
+[lien=http://fr.youtube.com/watch?v=T9u9K1Uo9_U]Vidéo n°2[/lien]
+
+[g]:fleche: Betti291[/g]
+[lien=http://www.dailymotion.com/betti291/video/10532480]Vidéo n°1[/lien], [i]« Les petits ordres »[/i]
+
+[g]:fleche: Bigtête[/g]
+[lien=http://vimeo.com/17707275]Vidéo n°1[/lien] :o
+
+[g]:fleche: Byakuya95[/g]
+[lien=http://www.dailymotion.com/video/x64bpu_hammerfest-n1-par-byakuya95_videogames]Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/video/x6q3w1_hammerfest-video-n2-par-byakuya95_videogames]Vidéo n°2[/lien]. :o
+[lien=http://www.dailymotion.com/user/kil953/video/x7du7z_hammerfest-video-n3-par-byakuya95_videogames]Vidéo n°3[/lien] :o
+[lien=http://www.dailymotion.com/video/x8ot4g_video-n4-par-byakuya95_videogames]Vidéo n°4[/lien] :o
+[lien=http://www.dailymotion.com/user/kil953/video/x9eikl_hammerfest-video-n5-par-byakuya95_videogames]Vidéo n°5[/lien] :o
+
+[g]:fleche: Conan76[/g]
+[lien=http://www.dailymotion.com/Conan076/video/6301684]Vidéo n°1[/lien] :o
+[lien=http://www.dailymotion.com/relevance/search/Conan076/video/x4fzsv_video-2-conan_videogames]Vidéo n°2[/lien] :o
+
+[g]:fleche: Continuum[/g]
+[lien=http://www.dailymotion.com/video/xbdwx1_video-1-continuumgigusglobox62_videogames]Vidéo n°1, réalisée avec Globox62 et Gigusu[/lien], :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxclo4q_vid%25C3%25A9o-2-continuum-gigusu-globox62_videogames]Vidéo n°2 réalisée avec Globox62 et Gigusu[/lien] :o
+
+[g]:fleche: Crapaud21[/g]
+[lien=http://www.dailymotion.com/video/xgcf7e_videogames]Vidéo n°1[/lien]
+[lien=http://www.youtube.com/watch?v=ZuxRBHPWuDA]Vidéo n°2[/lien]
+[lien=http://www.youtube.com/watch?v=9pkMI-sVm6k]Vidéo n°3[/lien]
+[lien=http://vimeo.com/37229554]Vidéo n°4, réalisée avec Arounet[/lien] :o
+[lien=http://www.youtube.com/watch?v=vmxisLc-AzI]Vidéo n°5[/lien] :o
+
+[g]:fleche: Daortir[/g]
+[lien=http://www.dailymotion.com/video/xbdhna_daortir-video-n1]Vidéo n°1[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxbrnj4_daortir-video-n2_videogames]Vidéo n°2[/lien] [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc5zo7_zalamdor-daortir_videogames]Vidéo n°3[/lien], [i]réalisée avec Zalamdor[/i]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc89h8_zalamdor-et-daortir-n-2_videogames]Vidéo n°[/lien], [i]réalisée avec Zalamdor[/i]
+
+[g]:fleche: Diccy[/g]
+[lien=http://fr.youtube.com/watch?v=JXVfhrKeDzU]Vidéo n°1[/lien] :o
+[lien=http://fr.youtube.com/watch?v=0tX1xqKprv0]Vidéo n°2[/lien] :o
+
+[g]:fleche: Elagea[/g]
+[lien=http://www.dailymotion.com/Elagea/video/x60yae_coeffs-5-et-6-by-elagea_videogames]Vidéo coefficientée n°1[/lien]
+[lien=http://www.dailymotion.com/Elagea/video/x6qc0x_doubles-ordres-du-47_videogames]Vidéo n°2[/lien], [i]spéciale doubles ordres du 47[/i].
+[lien=http://www.dailymotion.com/ivabra/video/x71ias_video-hammerfest-by-elagea-and-gary_creation]Vidéo n°3 réalisée avec Ivabra17 & Gary520[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x77kj9_video-elagea-et-ivabra-number-12_music]Vidéo n°4 réalisée avec Ivabra17[/lien] :o
+[lien=http://www.dailymotion.com/video/xaslr7_video-elagea-et-ivabra-2-partie-1_videogames]Vidéo n°5 réalisée avec Ivabra17, partie 1[/lien], [lien=http://www.dailymotion.com/video/xaspsl_video-elagea-et-ivabra-2-partie-2_videogames]partie 2[/lien] :o
+[lien=http://www.dailymotion.com/video/xje8qu_time-attack-0-02-803_videogames]Time Attack n°1[/lien], 0'02"207
+
+[g]:fleche: Emilounette[/g]
+[lien=http://www.dailymotion.com/video/xhwqku_1ere-video_videogames]Vidéo n°1[/lien]
+
+[g]:fleche: Ewells1993[/g]
+[lien=http://www.dailymotion.com/Ewells1993/video/4044014]Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/Ewells1993/video/x2gnh3_hammerfest2-by-ewells]Vidéo n°2[/lien]
+[lien=http://www.dailymotion.com/Ewells1993/video/x2nqd6_hammerfest3_videogames]Vidéo n°3[/lien]
+[lien=http://www.dailymotion.com/Ewells1993/video/x2wa92_hammerfest4_videogames]Vidéo n°4[/lien]
+[lien=http://www.dailymotion.com/Ewells1993/video/x3ujwf_hammerfest5_videogames]Vidéo n°5[/lien]
+
+[g]:fleche: Fardur23[/g]
+[lien=http://www.dailymotion.com/fardur/video/6744683]Vidéo n°1[/lien], [i] (+ multi)[/i] :o
+[lien=http://www.dailymotion.com/user/fardur/video/x766k7_video-2-by-fardur-23_videogames]Vidéo n°2[/lien] :o
+[lien=http://www.dailymotion.com/fardur/video/11141022]Vidéo n°2 bis[/lien], [i] bout des Enfers commenté[/i].
+[lien=http://www.dailymotion.com/fardur/video/16471092]Vidéo n°3[/lien], :o [i]avec les niveaux 104 à 106[/i]
+
+[g]:fleche: Fatal2412[/g]
+[lien=http://www.dailymotion.com/user/Fatal-2412/video/x8ofgi_hammerfest-1ere-video-fatal2412_videogames]Vidéo n°1[/lien], :o
+[lien=http://www.dailymotion.com/user/fatal-2412/video/x97c4n_hammerfest-2eme-video-fatal2412_videogames?hmz=7461626d656d626572]Vidéo n°2[/lien], :o
+[lien=http://www.dailymotion.com/video/xath5g_hammerfest-3eme-video-fatal2412]Vidéo n°3[/lien], :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxc6npt_trailer-vid%25C3%25A9o-hammerfest_videogames]Trailer vidéo n°4[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxcdcmi_hammerfest-4%25C3%25A8me-vid%25C3%25A9o-fatal2412-3%25C3%25A8m_videogames]Vidéo n°4[/lien] :o
+
+[g]:fleche: FoKer[/g]
+[lien=http://www.dailymotion.com/video/x4l288_hammerfest-par-foker-premiere-video_videogames]Vidéo n°1[/lien]
+
+[g] :fleche: Fullblack[/g]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxb3d72_hammerfest-videos-1-fullblack_videogames] Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/video/xfuceg_hammerfest-video-2_videogames]Vidéo n°2 (dailymotion)[/lien], [lien=http://www.megavideo.com/?v=811Q872G](mégavidéo, meilleure qualité)[/lien]
+
+[g]:fleche: Galenus[/g]
+[lien=http://www.dailymotion.com/user/Korky32506/video/x9teni_hammerfest-n1_videogames]Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/Korky32506/video/16832944]Vidéo n°2[/lien]
+
+[g]:fleche: Gary380[/g]
+[lien=http://www.dailymotion.com/gary381/video/x5t3g2_video-hammerfest-number-one-n1_videogames]Vidéo n°1[/lien], [i][s]no book & dark[/s][/i].
+[lien=http://www.dailymotion.com/ivabra/video/x71ias_video-hammerfest-by-elagea-and-gary_creation]Vidéo n°2, réalisée avec Elagea & Ivabra[/lien] :o
+
+[g]:fleche: Gigusu[/g]
+[lien=http://www.dailymotion.com/user/darkgiggsxx/video/xa2pd4_giggs-hammerfest-video-2_videogames]Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/video/xbdwx1_video-1-continuumgigusglobox62_videogames]Vidéo n°2, réalisée avec Continuum et Globox62[/lien] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxclo4q_vid%25C3%25A9o-2-continuum-gigusu-globox62_videogames]Vidéo n°3 réalisée avec Continuum et Globox62[/lien] :o
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.youtube.com%2Fwatch%3Fv%3DZZpxNRTr0hA]Video n°3 (youtube, sans musique)[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.megavideo.com%2F%3Fv%3D7ILFC604] (megavideo, avec musique)[/lien], [lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.megaupload.com%2F%3Fd%3DEHN0OD5P](megaupload)[/lien]
+
+[g]:fleche: Globox62[/g]
+[lien=http://www.dailymotion.com/video/xbdwx1_video-1-continuumgigusglobox62_videogames]Vidéo n°1 réalisée avec Continuum et Gigusu[/lien] :o
+[lien=http://www.dailymotion.com/user/globox-62/video/x9qffu_video-coefficientee-n1_videogames]Vidéo coefficientée n°1[/lien], [i]avec les Gallinacés norvégiens.[/i] :o
+[lien=http://www.dailymotion.com/video/xatekx_video-coefficientee-2-part-1]Vidéo coefficientée n°2[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxclo4q_vid%25C3%25A9o-2-continuum-gigusu-globox62_videogames]Vidéo n°2 réalisée avec Continuum et Gigusu[/lien] :o
+
+[g]:fleche: Gloups77[/g]
+[lien=http://www.dailymotion.com/search/hammerfest/video/x4opqu_hammerfest-by-gloups77_videogames]Vidéo n°1[/lien]
+
+[g] :fleche: Gollumsk8[/g]
+[lien=http://www.dailymotion.com/gollumsk8/video/10592467]Vidéo n°1[/lien], [i]ordre du 43-2[/i]. :o
+
+[g]:fleche: Guigui1001[/g]
+[lien=http://www.dailymotion.com/video/xdu529_guigui1001-video-1_videogames]Vidéo n°1[/lien]
+[lien=http://www.dailymotion.com/video/xf9tgl_hammerfest-video-2-guigui1001_videogames]Vidéo n°2[/lien]
+[lien=http://www.dailymotion.com/video/xdzppv_hammerfest-objets-coeff-5-et-6_videogames]Vidéo coefficientée[/lien]
+
+[g]:fleche: iiiii[/g]
+[lien=http://www.dailymotion.com/iiiiithebest/video/x5n9ci_iiiii0001_videogames]Vidéo n°1[/lien]
+[lien=http://www.hammerfest.fr/forum.html/redirect?url=http://www.dailymotion.com%2Fvideo%2Fxdczjr_video-coefficientee_videogames]Video coefficientée[/lien]
+
+[g]:fleche: Ivabra[/g]
+[lien=http://www.dailymotion.com/ivabra/video/x3f1hb_hammerfest-number-oine_videogames]Vidéo n°1[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x3iz3y_hammerfest-number-2_videogames]Vidéo n°2[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x3p6yp_video-number-3_videogames]Vidéo n°3[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x3rrtp_video-num-4_videogames]Vidéo n°4[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x3x70w_video-number-5_sport]Vidéo n°5[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x3y85m_video-num-6_videogames]Vidéo n°6[/lien], [i]avec Badbooy67 [/i]:o
+[lien=http://www.dailymotion.com/ivabra/video/x493zj_video-number-7_videogames]Vidéo n°7[/lien], [i]avec Badbooy67[/i] :o
+[lien=http://www.dailymotion.com/ivabra/video/x4lqyj_video-number-8_videogames]Vidéo n°8[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x4q6qp_video-number-9_videogames]Vidéo n°9[/lien] :o [lien=http://www.dailymotion.com/ivabra/video/x5jvmw_video-number-10_videogames]Vidéo n°10[/lien], [i]avec Badbooy67[/i] :o
+[lien=http://www.dailymotion.com/ivabra/video/x71ias_video-hammerfest-by-elagea-and-gary_creation]Vidéo n°11 réalisée avec Elagea & Gary520[/lien] :o
+[lien=http://www.dailymotion.com/ivabra/video/x77kj9_video-elagea-et-ivabra-number-12_music]Vidéo n°12 réalisée avec Elagea[/lien] :o
+[lien=http://www.dailymotion.com/user/ivabra/video/x8j4q0_ivabra-number-13_videog

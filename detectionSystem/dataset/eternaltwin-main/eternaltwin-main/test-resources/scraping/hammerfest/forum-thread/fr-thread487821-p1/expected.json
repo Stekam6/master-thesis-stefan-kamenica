@@ -1,0 +1,157 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.fr",
+      "id": "1053072",
+      "username": "Erneraude"
+    },
+    "tokens": 50
+  },
+  "page": {
+    "theme": {
+      "server": "hammerfest.fr",
+      "id": "3",
+      "name": "Les secrets de Tuberculoz",
+      "is_public": true
+    },
+    "thread": {
+      "server": "hammerfest.fr",
+      "id": "487821",
+      "name": "[Épreuve du mois] Octobre",
+      "is_closed": false
+    },
+    "posts": {
+      "page1": 1,
+      "pages": 1,
+      "items": [
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "383128",
+            "username": "philippe1",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 14,
+            "weekday": 6,
+            "hour": 12,
+            "minute": 11
+          },
+          "content": "<img src=\"/img/items/7.gif\" alt=\"7\"> <span class=\"underline\"><strong>Octobre 2017 : Le lièvre et la tortue</strong></span><img src=\"/img/items/69.gif\" alt=\"69\"> <br><br><img src=\"/img/items/23.gif\" alt=\"23\"> <em><strong>Dans les épisodes précédents :</strong></em><br><br>Ben pas grand chose étant donné que c'est la première épreuve... Classement vierge pour l'instant.<br><br><img src=\"/img/items/1008.gif\" alt=\"1008\"> <strong>Ce mois ci, votre épreuve sera de démontrer aussi bien votre rapidité que votre ténacité.</strong><br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Effectuez des parties speed-run pour faire un temps le plus bas possible <br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Effectuez ensuite des parties que vous ferez trainer en longueur, les plus longues possibles, affrontez la boule de feu à chaque niveau autant que possible, faites tout les détours qui vous plairont.<br><br><br><img src=\"/img/items/1196.gif\" alt=\"1196\"> <span class=\"underline\"><strong>Règles :</strong></span> <br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Le temps est compté du niveau 0 au niveau 103, immobilisation d’Igor.<br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Le saut de dimension 6 en explosif instable est interdit. Il fait uniquement partie de l'épreuve bonus.<br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Les 2 temps doivent être réalisés au mois d'octobre, vous ne pouvez pas réutiliser d'ancien chronomètres.<br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Tous modes autorisés (les 2 chronos peuvent être dans des modes différents)<br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Votre score sera la différence entre vos 2 chronos.<br><br><br><img src=\"/img/forum/icon_exclaim.gif\" alt=\":!:\"> <span class=\"underline\"><strong>Épreuve bonus :</strong></span><br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Utilisez le mode explosif instable et le wrong warp de la dimension 6 pour faire un speed run encore plus rapide.<br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Allez jusqu'au niveau 106 pour faire un long run encore plus long.<br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Toute personne dépassant le score du vainqueur de l'épreuve principale avec cette méthode se verra offrir une semaine d'avance sur l'épreuve de Décembre.<br><br><br><img src=\"/img/items/1215.gif\" alt=\"1215\"> Règlement général des épreuves du mois <img src=\"/img/items/1214.gif\" alt=\"1214\"> <br><br>Devant la réduction de la communauté active en période scolaire, et la difficulté d'y organiser des tournois, l'épreuve du mois est un tournoi fil rouge qui sera proposé 10 mois par an (hors juillet aout où les tournois indépendant sont encouragés).<br>Elle vous proposeront des objectifs toujours plus variés, ne nécessite aucune inscription préalable. Un topic sera créé chaque mois pour maintenir l'épreuve en cours toujours visible.<br><br>Les épreuves vous demanderont de recueillir des preuves de vos accomplissement, screenshot, chrono, vidéo. Munissez vous de l'outil adapté (une vidéo est toujours valide).<br><br>Les textes des épreuves seront aussi précis que possible, n'hésitez pas à poser des questions si vous en avez. Si quelque chose n'est pas interdit, c'est probablement autorisé, repérez les astuces pour prendre un avantage décisif sur vos adversaire !<br><br><img src=\"/img/items/102.gif\" alt=\"102\"> Que la carotte vous soit favorable<img src=\"/img/items/102.gif\" alt=\"102\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": null,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 14,
+            "weekday": 6,
+            "hour": 13,
+            "minute": 5
+          },
+          "content": "Quelques questions :<br><br>- Je suppose qu'on a donc seulement deux semaines pour cette épreuve. Est-ce que les épreuves suivantes commenceront dès le premier jour du mois ?<br><br>- Pour l'épreuve de la partie la plus longue, est-ce que le run compte si la partie se termine avant le 103/106 ?<br><br>- On peut ne faire que l'épreuve bonus, on ne doit pas faire aussi la principale si on veut la faire ?"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "1053072",
+            "username": "Erneraude",
+            "has_carrot": true,
+            "ladder_level": 4,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 14,
+            "weekday": 6,
+            "hour": 13,
+            "minute": 29
+          },
+          "content": "J'ai moi aussi quelques questions :<br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> La dimension 33 est-elle autorisée pour rentre la partie plus longue ? (En prenant chaque niveau une vingtaine de fois par exemple)<br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Est-il autorisé de faire ramer le jeu pour rendre la partie plus longue ?"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "905739",
+            "username": "maxdefolsch",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": null,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 14,
+            "weekday": 6,
+            "hour": 13,
+            "minute": 53
+          },
+          "content": "<a target=\"popup\" href=\"/forum.html/redirect?url=http://imgur.com%2Fa%2FLymZD\">Ah ben merci de m'avoir fait lancer ce speedrun XD</a>"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "383128",
+            "username": "philippe1",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 14,
+            "weekday": 6,
+            "hour": 17,
+            "minute": 54
+          },
+          "content": "Merci Erneraude pour la demande pour la dimension 33!<br><br>Si quelqu'un à le courage d'édit tant mieux, sinon :<br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Un passage normal dans la 33 se compose :<br>Du niveau d'entrée, 2 fois.<br>Du niveau d'accès au pad (5 bombi) 2 fois.<br>Du niveau à 3 bombi 2 fois.<br>Tout les autres niveau ne doivent être parcouru qu'une fois.<br><br><img src=\"/img/forum/icon_arrow.gif\" alt=\":fleche:\"> Dans les niveau où deux télé-porteurs permettent des allez retour infini, une fois la boule de feu en jeu, vous ne devez plus les traverser que dans un sens.<br>_____________________________<br>Un run ne compte que s'il commence au bon endroit et s’arrête au bon endroit. Survivre avec peu de vie permet de retarder la boule de feu mais doit aussi se faire avec retenue de manière à assurer la fin de la partie.<br><br>Cette épreuve dure jusqu'au 31 octobre.<br><br>L'épreuve bonus peut être fait seule, même si je ne vois pas bien l'interet, elle EXIGE le wrong wrap pour le speed run et la fin au 106 pour le long run"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "383128",
+            "username": "philippe1",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 10,
+            "day": 14,
+            "weekday": 6,
+            "hour": 18,
+            "minute": 6
+          },
+          "content": "Double post dsl, je m'améliorerai pour Novembre.<br><br>Au niveau des preuves, j'ai bien envie de faire confiance à chacun, tant il peut être relou de prendre/upload des vidéos de 3h.<br><br>Pour donner la durée d'une partie, un screen shot de début montrant l'écran de jeu, le nombre de partie, une horloge (celle de windows dans le pire des cas), et pareil à la fin.<br>Je vous fait confiance pour ne pas utiliser les techniques interdites plus haut. (De toute façon chacun joue aussi pour se dépasser soit meme, tricher fait perdre tout l'interet)<br><br>Et si vous utilisez cette méthode, aucune pause pendant la partie !"
+        }
+      ]
+    }
+  }
+}

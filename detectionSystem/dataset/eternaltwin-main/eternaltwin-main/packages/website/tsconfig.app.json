@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc/eternaltwin"
+  },
+  "include": [
+    "src/app/**/*.mts",
+    "src/browser/**/*.mts",
+    "src/environments/**/*.mts",
+    "src/server/**/*.mts"
+  ]
+}

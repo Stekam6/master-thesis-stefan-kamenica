@@ -1,0 +1,10 @@
+{
+  "type": "Flash",
+  "target": "/user/redir",
+  "form": {
+    "login": "user@example.com",
+    "pass": "hunter2",
+    "sid": "Wd9utBJhB6l0IsqZZbMBe3NvQ2mO0XAr",
+    "url": "https://twinoid.com/tid/login?infos=oy5%3Aphashy32%3APNJMjDJv8M3RM440d49asWo9nqQTI3WOy4%3Alangy2%3Afry4%3Anamey8%3ADemurgosy6%3Arightszy11%3AforceCreatefy6%3Aavatary71%3A%252F%252Fimgup.motion-twin.com%252Ftwinoid%252F8%252F4%252Fd7cff3d0_38_100x100.pngy6%3ArealIdny5%3Atokeny32%3A2c61400d76b9fa2acf2c324f540eb9c1y8%3Aredirectny6%3AtwinIdi38g;chk=581ec975fef14872c8b666da6ac117da"
+  }
+}

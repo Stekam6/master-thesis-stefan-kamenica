@@ -1,0 +1,26 @@
+{
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": "../../dist/eternaltwin/main"
+  },
+  "include": [
+    "**/*.mts",
+    "./default-frontend-config.json",
+    "../server/config.d.mts"
+  ],
+  "exclude": [],
+  "references": [
+    {
+      "path": "../../tsconfig.deps.json"
+    },
+    {
+      "path": "../../../koa-proxy/src/lib"
+    },
+    {
+      "path": "../../../oauth-client-http/src/lib"
+    }
+  ]
+}

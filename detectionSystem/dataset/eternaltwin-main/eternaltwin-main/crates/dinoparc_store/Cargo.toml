@@ -1,0 +1,30 @@
+[package]
+name = "eternaltwin_dinoparc_store"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Dinoparc store implementation"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait = "0.1.89"
+eternaltwin_constants = { version = "0.16.4", path = "../constants" }
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["serde", "sqlx"] }
+eternaltwin_populate = { version = "0.16.4", path = "../populate" }
+eternaltwin_postgres_tools = { version = "0.16.4", path = "../postgres_tools" }
+serde_json = "1.0.143"
+sha3 = "0.10.8"
+sqlx = { workspace = true, default-features = false, features = ["macros", "chrono", "postgres", "runtime-tokio-rustls", "uuid"] }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+eternaltwin_config = { version = "0.16.4", path = "../config" }
+eternaltwin_db_schema = { version = "0.16.4", path = "../db_schema" }
+serial_test = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }

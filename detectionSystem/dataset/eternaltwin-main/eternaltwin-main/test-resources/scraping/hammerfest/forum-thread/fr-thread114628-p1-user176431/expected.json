@@ -1,0 +1,73 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.fr",
+      "id": "176431",
+      "username": "maniaclan"
+    },
+    "tokens": 5096
+  },
+  "page": {
+    "theme": {
+      "server": "hammerfest.fr",
+      "id": "1",
+      "name": "Mises a jour",
+      "is_public": false
+    },
+    "thread": {
+      "server": "hammerfest.fr",
+      "id": "114628",
+      "name": "Corrections mineures",
+      "is_closed": true
+    },
+    "posts": {
+      "page1": 1,
+      "pages": 1,
+      "items": [
+        {
+          "id": "114628",
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "195",
+            "username": "deepnight",
+            "has_carrot": true,
+            "ladder_level": 3,
+            "rank": 628,
+            "role": "Administrator"
+          },
+          "ctime": {
+            "month": 1,
+            "day": 5,
+            "weekday": 5,
+            "hour": 14,
+            "minute": 48
+          },
+          "content": "Divers petits soucis ont été corrigés:<br><br>- la porte du niveau 2 fonctionnera désormais correctement<br>- l'équipe de sécurité a estimé que les pics du niveau 33 devaient être retirés<br>- l'utilisation de Parapluies ne devrait plus dérégler le fragile indicateur de niveau dans l'interface"
+        },
+        {
+          "id": "114682",
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.fr",
+            "id": "195",
+            "username": "deepnight",
+            "has_carrot": true,
+            "ladder_level": 3,
+            "rank": 628,
+            "role": "Administrator"
+          },
+          "ctime": {
+            "month": 1,
+            "day": 5,
+            "weekday": 5,
+            "hour": 15,
+            "minute": 10
+          },
+          "content": "<strong>Les pics du niveau 33 ont retrouvé leur place d'origine. </strong><br><br>L'équipe de sécurité ayant \"omis\" de noter que ces pics étaient indispensables pour finir le niveau, celle-ci a été envoyée illico-presto au niveau 101 pour expliquer à Tuberculoz pourquoi plus personne n'arrivait jusqu'à lui.<br><br><strong><span class=\"underline\">Les parties perdues suite à ce bug seront automatiquement re-créditées en fin d'après midi</span></strong> (pas besoin de les réclamer)."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "270391",
+  "skills": [
+    "Colere",
+    "GriffesEnflammees",
+    "SouffleArdent",
+    "SangChaud",
+    "Carapace",
+    "Endurance",
+    "Croissance",
+    "Fouille",
+    "Sympathique",
+    "Cocon",
+    "ExpertEnFouille",
+    "Detective",
+    "Planificateur",
+    "LargeMachoire",
+    "Archeologue",
+    "Mutation",
+    "Celerite",
+    "Agilite",
+    "Esquive"
+  ]
+}

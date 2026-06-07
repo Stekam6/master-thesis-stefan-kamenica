@@ -1,0 +1,44 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "www.dinorpg.com",
+      "id": "649496",
+      "display_name": "todo"
+    }
+  },
+  "ingredients": {
+    "MerouLujidane": 19,
+    "PoissonVengeur": 6,
+    "AnGuiliGuilille": 0,
+    "Globulos": 1,
+    "SuperPoisson": 1,
+    "TouffeDeFourrure": 35,
+    "RocheRadioActive": 0,
+    "GriffesAcerees": 20,
+    "CorneEnChocolat": 6,
+    "OeilVisqueux": 6,
+    "LangueMonstrueuse": 3,
+    "EnergieFoudre": 60,
+    "EnergieAir": 2,
+    "EnergieEau": 6,
+    "EnergieFeu": 10,
+    "EnergieBois": 6,
+    "SilexTaille": 4,
+    "FragmentDeTexteAncien": 2,
+    "VieilAnneauPrecieux": 0,
+    "CaliceCisele": 0,
+    "CollierKarat": 0,
+    "BrocheEnParfaitEtat": 0,
+    "SuperbeCouronneRoyale": 0,
+    "FeuillesDePelinae": 60,
+    "BoletPhaliskBlanc": 24,
+    "OrchideeFantasque": 0,
+    "RacinesDeFigonicia": 1,
+    "SadiquaeMordicus": 0,
+    "Flaureole": 0,
+    "SporeEtheral": 1,
+    "PousseSombre": 0,
+    "GrainedeDevoreuse": 18
+  }
+}

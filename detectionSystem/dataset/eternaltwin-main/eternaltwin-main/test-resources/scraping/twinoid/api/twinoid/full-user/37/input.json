@@ -1,0 +1,961 @@
+{
+  "city": null,
+  "desc": null,
+  "like": {
+    "likes": 4,
+    "url": "http://twinoid.com/user/37"
+  },
+  "name": "lechafouin3",
+  "locale": "en",
+  "picture": null,
+  "sites": [
+    {
+      "link": "http://twinoid.com/user/37",
+      "site": {
+        "id": 1
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 37,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://kingdom.muxxu.com/user/1314032",
+      "site": {
+        "id": 9
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1314032,
+      "stats": [
+        {
+          "icon": {
+            "url": "http://kingdom.muxxu.com/img/icons/small/res_food.gif"
+          },
+          "name": "Gaspillage de Nourriture",
+          "rare": 0,
+          "description": null,
+          "score": 3975,
+          "id": "food",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.muxxu.com/img/icons/small/res_gold.gif"
+          },
+          "name": "Gaspillage d'Or",
+          "rare": 0,
+          "description": null,
+          "score": 1306,
+          "id": "gold",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.muxxu.com/img/icons/small/res_wood.gif"
+          },
+          "name": "Gaspillage de Bois",
+          "rare": 0,
+          "description": null,
+          "score": 2744,
+          "id": "wood",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.muxxu.com/img/icons/small/res_lin.gif"
+          },
+          "name": "Récolte de Lin",
+          "rare": 1,
+          "description": null,
+          "score": 67,
+          "id": "lin",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.muxxu.com/img/icons/small/res_metal.gif"
+          },
+          "name": "Miné du Métal",
+          "rare": 1,
+          "description": null,
+          "score": 160,
+          "id": "metal",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.muxxu.com/img/icons/small/res_horse.gif"
+          },
+          "name": "Apprivoisé des chevaux",
+          "rare": 1,
+          "description": null,
+          "score": 165,
+          "id": "horse",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/lechafouin3_1314032",
+      "site": {
+        "id": 10
+      },
+      "npoints": 714.285714285714,
+      "points": 50,
+      "realId": 1314032
+    },
+    {
+      "link": "http://kingdom.en.muxxu.com/user/1314032",
+      "site": {
+        "id": 15
+      },
+      "npoints": 1000,
+      "points": 94,
+      "realId": 1314032,
+      "stats": [
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_food.gif"
+          },
+          "name": "Waste of Food",
+          "rare": 0,
+          "description": null,
+          "score": 238215,
+          "id": "food",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_gold.gif"
+          },
+          "name": "Waste of Gold",
+          "rare": 0,
+          "description": null,
+          "score": 7114741,
+          "id": "gold",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/l_king.png"
+          },
+          "name": "King",
+          "rare": 2,
+          "description": null,
+          "score": 1,
+          "id": "king",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_wood.gif"
+          },
+          "name": "Waste of Wood",
+          "rare": 0,
+          "description": null,
+          "score": 477250,
+          "id": "wood",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/l_emperor.png"
+          },
+          "name": "Emperor",
+          "rare": 3,
+          "description": null,
+          "score": 1,
+          "id": "empero",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_lin.gif"
+          },
+          "name": "Cotton Harvest",
+          "rare": 1,
+          "description": null,
+          "score": 16164,
+          "id": "lin",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_metal.gif"
+          },
+          "name": "Metal Mining",
+          "rare": 1,
+          "description": null,
+          "score": 9747,
+          "id": "metal",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_horse.gif"
+          },
+          "name": "Horse Taming",
+          "rare": 1,
+          "description": null,
+          "score": 8854,
+          "id": "horse",
+          "social": false
+        }
+      ],
+      "achievements": [
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_food.gif"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Waste of Food",
+          "stat": "food",
+          "npoints": 53.1914893617021,
+          "description": "Waste of Food x5000",
+          "points": 5,
+          "score": 5000,
+          "id": "15_food_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Greedy Guts",
+            "suffix": true
+          },
+          "date": "2020-03-22 20:54:59",
+          "name": "Greedy Guts",
+          "stat": "food",
+          "npoints": 31.9148936170213,
+          "description": "Waste of Food x100000",
+          "points": 3,
+          "score": 100000,
+          "id": "15_food_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_gold.gif"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Waste of Gold",
+          "stat": "gold",
+          "npoints": 53.1914893617021,
+          "description": "Waste of Gold x10000",
+          "points": 5,
+          "score": 10000,
+          "id": "15_gold_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Rogue Trader",
+            "suffix": true
+          },
+          "date": "2012-06-04 19:05:02",
+          "name": "Rogue Trader",
+          "stat": "gold",
+          "npoints": 106.382978723404,
+          "description": "Waste of Gold x50000",
+          "points": 10,
+          "score": 50000,
+          "id": "15_gold_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/l_king.png"
+          },
+          "date": "2020-04-05 10:40:26",
+          "name": "King",
+          "stat": "king",
+          "npoints": 106.382978723404,
+          "description": "Become a King!",
+          "points": 10,
+          "score": 1,
+          "id": "15_king_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_wood.gif"
+          },
+          "date": "2020-02-20 23:27:56",
+          "name": "Waste of Wood",
+          "stat": "wood",
+          "npoints": 53.1914893617021,
+          "description": "Waste of Wood x20000",
+          "points": 5,
+          "score": 20000,
+          "id": "15_wood_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Eco-Enemy",
+            "suffix": true
+          },
+          "date": "2020-04-25 01:28:22",
+          "name": "Eco-Enemy",
+          "stat": "wood",
+          "npoints": 31.9148936170213,
+          "description": "Waste of Wood x50000",
+          "points": 3,
+          "score": 50000,
+          "id": "15_wood_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/l_emperor.png"
+          },
+          "date": "2020-04-14 12:12:59",
+          "name": "Emperor",
+          "stat": "empero",
+          "npoints": 212.765957446808,
+          "description": "Become an Emperor!",
+          "points": 20,
+          "score": 1,
+          "id": "15_empero_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_lin.gif"
+          },
+          "date": "2013-03-07 00:22:34",
+          "name": "Novice Weaver",
+          "stat": "lin",
+          "npoints": 31.9148936170213,
+          "description": "Cotton Harvest x2000",
+          "points": 3,
+          "score": 2000,
+          "id": "15_lin_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Weaver",
+            "prefix": true
+          },
+          "date": "2020-07-18 16:05:11",
+          "name": "Weaver",
+          "stat": "lin",
+          "npoints": 85.1063829787234,
+          "description": "Cotton Harvest x5000",
+          "points": 8,
+          "score": 5000,
+          "id": "15_lin_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_metal.gif"
+          },
+          "date": "2020-04-14 12:11:29",
+          "name": "Novice Miner",
+          "stat": "metal",
+          "npoints": 31.9148936170213,
+          "description": "Metal Mining x1000",
+          "points": 3,
+          "score": 1000,
+          "id": "15_metal_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Miner",
+            "prefix": true
+          },
+          "date": "2020-08-07 17:19:05",
+          "name": "Miner",
+          "stat": "metal",
+          "npoints": 85.1063829787234,
+          "description": "Metal Mining x3000",
+          "points": 8,
+          "score": 3000,
+          "id": "15_metal_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://kingdom.en.muxxu.com/img/icons/small/res_horse.gif"
+          },
+          "date": "2013-01-13 11:05:05",
+          "name": "Novice Tamer",
+          "stat": "horse",
+          "npoints": 31.9148936170213,
+          "description": "Horse Taming x500",
+          "points": 3,
+          "score": 500,
+          "id": "15_horse_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Whisperer",
+            "prefix": true
+          },
+          "date": "2020-06-07 12:02:53",
+          "name": "Whisperer",
+          "stat": "horse",
+          "npoints": 85.1063829787234,
+          "description": "Horse Taming x2000",
+          "points": 8,
+          "score": 2000,
+          "id": "15_horse_1",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "link": "http://hotel.en.muxxu.com/visit/1314032",
+      "site": {
+        "id": 34
+      },
+      "npoints": 408.396946564886,
+      "points": 107,
+      "realId": 1314032,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Objects stolen",
+          "rare": 0,
+          "description": null,
+          "score": 421,
+          "id": "pick",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Guests accommodated",
+          "rare": 0,
+          "description": null,
+          "score": 1046,
+          "id": "hosted",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.en.muxxu.com/img/icons/more.png"
+          },
+          "name": "Rooms constructed",
+          "rare": 0,
+          "description": null,
+          "score": 33,
+          "id": "room",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.en.muxxu.com/img/icons/item_buffet.png"
+          },
+          "name": "Guest services offered",
+          "rare": 0,
+          "description": null,
+          "score": 638,
+          "id": "serv",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.en.muxxu.com/img/icons/item_research.png"
+          },
+          "name": "Monstrous experiments",
+          "rare": 0,
+          "description": null,
+          "score": 140,
+          "id": "lab",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.en.muxxu.com/img/icons/vip.png"
+          },
+          "name": "Well-treated VIPs",
+          "rare": 0,
+          "description": null,
+          "score": 21,
+          "id": "okvip",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.en.muxxu.com/img/icons/spec_happy.png"
+          },
+          "name": "Well-treated guests",
+          "rare": 0,
+          "description": null,
+          "score": 746,
+          "id": "okbase",
+          "social": false
+        }
+      ],
+      "achievements": [
+        {
+          "data": {
+            "type": "title",
+            "title": "Thief"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Thief",
+          "stat": "pick",
+          "npoints": 19.0839694656489,
+          "description": "Objects stolen x10",
+          "points": 5,
+          "score": 10,
+          "id": "34_pick_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Looter"
+          },
+          "date": "2012-05-05 22:06:43",
+          "name": "Looter",
+          "stat": "pick",
+          "npoints": 19.0839694656489,
+          "description": "Objects stolen x100",
+          "points": 5,
+          "score": 100,
+          "id": "34_pick_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Crook"
+          },
+          "date": "2012-12-30 23:28:03",
+          "name": "Crook",
+          "stat": "pick",
+          "npoints": 19.0839694656489,
+          "description": "Objects stolen x250",
+          "points": 5,
+          "score": 250,
+          "id": "34_pick_2",
+          "index": 2
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Jailer"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Jailer",
+          "stat": "hosted",
+          "npoints": 7.63358778625954,
+          "description": "Guests accommodated x10",
+          "points": 2,
+          "score": 10,
+          "id": "34_hosted_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Slumlord"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Slumlord",
+          "stat": "hosted",
+          "npoints": 19.0839694656489,
+          "description": "Guests accommodated x50",
+          "points": 5,
+          "score": 50,
+          "id": "34_hosted_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Innkeeper"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Innkeeper",
+          "stat": "hosted",
+          "npoints": 19.0839694656489,
+          "description": "Guests accommodated x100",
+          "points": 5,
+          "score": 100,
+          "id": "34_hosted_2",
+          "index": 2
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Host"
+          },
+          "date": "2012-09-18 13:09:52",
+          "name": "Host",
+          "stat": "hosted",
+          "npoints": 38.1679389312977,
+          "description": "Guests accommodated x500",
+          "points": 10,
+          "score": 500,
+          "id": "34_hosted_3",
+          "index": 3
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Hotelier"
+          },
+          "date": "2013-06-16 22:39:42",
+          "name": "Hotelier",
+          "stat": "hosted",
+          "npoints": 76.3358778625954,
+          "description": "Guests accommodated x1000",
+          "points": 20,
+          "score": 1000,
+          "id": "34_hosted_4",
+          "index": 4
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "of buildings",
+            "suffix": true
+          },
+          "date": "2012-04-19 09:48:48",
+          "name": "of buildings",
+          "stat": "room",
+          "npoints": 19.0839694656489,
+          "description": "Rooms constructed x10",
+          "points": 5,
+          "score": 10,
+          "id": "34_room_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/item_buffet.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Guest services offered",
+          "stat": "serv",
+          "npoints": 19.0839694656489,
+          "description": "Guest services offered x10",
+          "points": 5,
+          "score": 10,
+          "id": "34_serv_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/item_old_buffet.png"
+          },
+          "date": "2012-04-20 08:56:35",
+          "name": "Guest services offered",
+          "stat": "serv",
+          "npoints": 19.0839694656489,
+          "description": "Guest services offered x100",
+          "points": 5,
+          "score": 100,
+          "id": "34_serv_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/item_research.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Monstrous experiments",
+          "stat": "lab",
+          "npoints": 19.0839694656489,
+          "description": "Monstrous experiments x1",
+          "points": 5,
+          "score": 1,
+          "id": "34_lab_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/item_research_gold.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Monstrous experiments",
+          "stat": "lab",
+          "npoints": 57.2519083969466,
+          "description": "Monstrous experiments x30",
+          "points": 15,
+          "score": 30,
+          "id": "34_lab_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/vip.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Well-treated VIPs",
+          "stat": "okvip",
+          "npoints": 19.0839694656489,
+          "description": "Well-treated VIPs x1",
+          "points": 5,
+          "score": 1,
+          "id": "34_okvip_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/spec_happy.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Well-treated guests",
+          "stat": "okbase",
+          "npoints": 19.0839694656489,
+          "description": "Well-treated guests x10",
+          "points": 5,
+          "score": 10,
+          "id": "34_okbase_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.en.muxxu.com/img/icons/money.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Well-treated guests",
+          "stat": "okbase",
+          "npoints": 19.0839694656489,
+          "description": "Well-treated guests x25",
+          "points": 5,
+          "score": 25,
+          "id": "34_okbase_1",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "link": "http://hotel.muxxu.com/visit/1314032",
+      "site": {
+        "id": 35
+      },
+      "npoints": 141.221374045802,
+      "points": 37,
+      "realId": 1314032,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Objets volés",
+          "rare": 0,
+          "description": null,
+          "score": 37,
+          "id": "pick",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Clients hébergés",
+          "rare": 0,
+          "description": null,
+          "score": 129,
+          "id": "hosted",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/more.png"
+          },
+          "name": "Salles construites",
+          "rare": 0,
+          "description": null,
+          "score": 6,
+          "id": "room",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/item_buffet.png"
+          },
+          "name": "Services rendus aux clients",
+          "rare": 0,
+          "description": null,
+          "score": 39,
+          "id": "serv",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/item_research.png"
+          },
+          "name": "Expérimentations monstrueuses",
+          "rare": 0,
+          "description": null,
+          "score": 24,
+          "id": "lab",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/spec_happy.png"
+          },
+          "name": "Clients bien traités",
+          "rare": 0,
+          "description": null,
+          "score": 77,
+          "id": "okbase",
+          "social": false
+        }
+      ],
+      "achievements": [
+        {
+          "data": {
+            "type": "title",
+            "title": "Chapardeur",
+            "prefix": true
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Chapardeur",
+          "stat": "pick",
+          "npoints": 19.0839694656489,
+          "description": "Objets volés x10",
+          "points": 5,
+          "score": 10,
+          "id": "35_pick_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Geôlier",
+            "prefix": true
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Geôlier",
+          "stat": "hosted",
+          "npoints": 7.63358778625954,
+          "description": "Clients hébergés x10",
+          "points": 2,
+          "score": 10,
+          "id": "35_hosted_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Tenancier",
+            "prefix": true
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Tenancier",
+          "stat": "hosted",
+          "npoints": 19.0839694656489,
+          "description": "Clients hébergés x50",
+          "points": 5,
+          "score": 50,
+          "id": "35_hosted_1",
+          "index": 1
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Aubergiste",
+            "prefix": true
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Aubergiste",
+          "stat": "hosted",
+          "npoints": 19.0839694656489,
+          "description": "Clients hébergés x100",
+          "points": 5,
+          "score": 100,
+          "id": "35_hosted_2",
+          "index": 2
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.muxxu.com/img/icons/item_buffet.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Services rendus aux clients",
+          "stat": "serv",
+          "npoints": 19.0839694656489,
+          "description": "Services rendus aux clients x10",
+          "points": 5,
+          "score": 10,
+          "id": "35_serv_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.muxxu.com/img/icons/item_research.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Expérimentations monstrueuses",
+          "stat": "lab",
+          "npoints": 19.0839694656489,
+          "description": "Expérimentations monstrueuses x1",
+          "points": 5,
+          "score": 1,
+          "id": "35_lab_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.muxxu.com/img/icons/spec_happy.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Clients bien traités",
+          "stat": "okbase",
+          "npoints": 19.0839694656489,
+          "description": "Clients bien traités x10",
+          "points": 5,
+          "score": 10,
+          "id": "35_okbase_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "icon",
+            "url": "http://hotel.muxxu.com/img/icons/money.png"
+          },
+          "date": "2012-03-30 09:39:24",
+          "name": "Clients bien traités",
+          "stat": "okbase",
+          "npoints": 19.0839694656489,
+          "description": "Clients bien traités x25",
+          "points": 5,
+          "score": 25,
+          "id": "35_okbase_1",
+          "index": 1
+        }
+      ]
+    }
+  ],
+  "oldNames": [],
+  "id": 37,
+  "status": "<p>taïaut!</p>",
+  "title": null,
+  "birthday": null,
+  "country": null,
+  "gender": null
+}

@@ -1,0 +1,199 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.es",
+      "id": "273549",
+      "username": "Eternalfest"
+    },
+    "tokens": 50
+  },
+  "page": {
+    "theme": {
+      "server": "hammerfest.es",
+      "id": "2",
+      "name": "Caverna del Aprendiz",
+      "is_public": true
+    },
+    "thread": {
+      "server": "hammerfest.es",
+      "id": "75243",
+      "name": "ActualizaciÓn (eternalfest)",
+      "is_closed": false
+    },
+    "posts": {
+      "page1": 1,
+      "pages": 1,
+      "items": [
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "151493",
+            "username": "chubacaa44",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 2,
+            "weekday": 6,
+            "hour": 6,
+            "minute": 24
+          },
+          "content": "Gente estoy muy emocionado y estoy escribiendo este mensaje sin estar muy metido en el tema y recién lo acabo de descubrir por si alguien que pasa tiene más info es más que bienvenida.<br><br>https://eternalfest.net/<br>En esa pagina esta hecha por los jugadores del juego, en teoría crearon y crean nuevos niveles contantemente que son jugables. Se puede loguear desde la cuenta de acá y te conserva el procedimiento que llevamos en nuestras cuenta.<br><br>Me pareció una hermosura, pero hasta el momento aún no me permitio loguearme.<br>A su vez también esta este chat de discord para hablar. Al momento creo que todos son ingleses y franceses<br>https://discord.gg/VTBjxn7<br><br>Por último, este es el canal de youtube https://www.youtube.com/user/eternalfest<br><br>Saludos, quizás charlemos en el discord! <br><br>Chubacaa44 (Santiago)"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "224817",
+            "username": "Matiax333",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": null,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 3,
+            "weekday": 7,
+            "hour": 9,
+            "minute": 7
+          },
+          "content": "El legendario chubaca, gracias a tus videos aprendí a pasarme los infiernos <img src=\"/img/forum/icon_biggrin.gif\" alt=\":D\">  aunque nunca conseguí la bomba roja <img src=\"/img/forum/icon_nooo.gif\" alt=\":noon:\"> <br><br>Sí, el proyecto creo que ya está activo hace más de un año. Lo más importante del mismo es que estaban creando un motor nuevo para cuando caiga el soporte de flash para fines de este año. Esperemos que puedan lograrlo.<br><br>Saludos!"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "151493",
+            "username": "chubacaa44",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 4,
+            "weekday": 1,
+            "hour": 7,
+            "minute": 48
+          },
+          "content": "Muchas gracias Matias!!! <br>Buen aporte, seguí leyendo el foro en español y vi que habian publicado algo más oficial por acá.<br>Sin embargo no era tan llamativo asi que bienvenido mi post.<br><br>Estuve charlando en discord y me dijeron lo mismo que vos, justo estan mudando el sistema de registro pero en teoría \"pronto\" se va a poder volver a loguearse."
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "136399",
+            "username": "Seba52",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "Moderator"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 9,
+            "weekday": 6,
+            "hour": 5,
+            "minute": 12
+          },
+          "content": "Espero ansioso las novedades, saludos a todos ! <br><br><br><img src=\"/img/items/1237.gif\" alt=\"1237\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "148195",
+            "username": "home37",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "Moderator"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 15,
+            "weekday": 5,
+            "hour": 2,
+            "minute": 16
+          },
+          "content": "<cite>Espero ansioso las novedades, saludos a todos ! </cite><br><br>Espero que usted se porte bien sino no tendría problema de banearlo ..<img src=\"/img/forum/icon_chart.gif\" alt=\":charte:\"> <img src=\"/img/forum/icon_wink.gif\" alt=\";)\"> <br><br>Home37<img src=\"/img/items/1213.gif\" alt=\"1213\"><img src=\"/img/items/1192.gif\" alt=\"1192\"><img src=\"/img/items/1143.gif\" alt=\"1143\"><img src=\"/img/items/1078.gif\" alt=\"1078\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "151493",
+            "username": "chubacaa44",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 15,
+            "weekday": 5,
+            "hour": 2,
+            "minute": 34
+          },
+          "content": "Me comentaron en el discord que en teoría para este fin de semana o el próximo ya va a estar listo para poder meterse de nuevo a eternalfest. (sería 16/17 o 23/24 de mayo de 2020).<br><br>Saludos querido Home!"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "136399",
+            "username": "Seba52",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "Moderator"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 15,
+            "weekday": 5,
+            "hour": 2,
+            "minute": 58
+          },
+          "content": "Querido Home, amigo mio. Todavía me queda algo de códigos pero casi edito tu mensaje con algún mensajito gracioso <img src=\"/img/forum/icon_razz.gif\" alt=\":P\"><br><br>Si todo va como va, no quedaría mas opción que volver al vicio! <br><br><br><img src=\"/img/items/1237.gif\" alt=\"1237\">"
+        },
+        {
+          "id": null,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hammerfest.es",
+            "id": "151493",
+            "username": "chubacaa44",
+            "has_carrot": true,
+            "ladder_level": 0,
+            "rank": 1,
+            "role": "None"
+          },
+          "ctime": {
+            "month": 5,
+            "day": 19,
+            "weekday": 2,
+            "hour": 23,
+            "minute": 56
+          },
+          "content": "YA ESTA ANDANDO NUEVAMENTE! Aprovechen para loguearse y jugar nuevos y distintos niveles!!"
+        }
+      ]
+    }
+  }
+}

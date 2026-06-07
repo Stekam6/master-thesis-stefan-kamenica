@@ -1,0 +1,48 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.es",
+      "id": "264110",
+      "username": "Demurgosnet"
+    },
+    "tokens": 50
+  },
+  "profile": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.es",
+      "id": "74003",
+      "username": "igor010"
+    },
+    "email": null,
+    "best_score": 142741,
+    "best_level": 215,
+    "has_carrot": true,
+    "season_score": 0,
+    "ladder_level": 3,
+    "hall_of_fame": null,
+    "items": [
+      "0",
+      "102",
+      "103",
+      "1000"
+    ],
+    "quests": {
+      "2": "Complete",
+      "6": "Pending",
+      "7": "Pending",
+      "10": "Pending",
+      "14": "Pending",
+      "18": "Pending",
+      "29": "Pending",
+      "39": "Complete",
+      "43": "Complete",
+      "59": "Complete",
+      "62": "Pending",
+      "63": "Complete",
+      "64": "Complete",
+      "67": "Pending"
+    }
+  }
+}

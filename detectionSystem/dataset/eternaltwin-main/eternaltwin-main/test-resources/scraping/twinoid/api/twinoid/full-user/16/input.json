@@ -1,0 +1,158 @@
+{
+  "city": "Bordeaux",
+  "desc": null,
+  "like": {
+    "likes": 54,
+    "url": "http://twinoid.com/user/16"
+  },
+  "name": "ani",
+  "locale": "fr",
+  "picture": {
+    "url": "//imgup.motion-twin.com/twinoid/e/7/26579763_16.jpg"
+  },
+  "sites": [
+    {
+      "link": "http://twinoid.com/user/16",
+      "site": {
+        "id": 1
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 16,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://www.dinorpg.com/user/636430",
+      "site": {
+        "id": 2
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 636430,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/ani_134",
+      "site": {
+        "id": 10
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 134
+    },
+    {
+      "link": "http://hotel.muxxu.com/visit/134",
+      "site": {
+        "id": 35
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 134,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Objets volés",
+          "rare": 0,
+          "description": null,
+          "score": 25,
+          "id": "pick",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Clients hébergés",
+          "rare": 0,
+          "description": null,
+          "score": 65,
+          "id": "hosted",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/more.png"
+          },
+          "name": "Salles construites",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "room",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/item_buffet.png"
+          },
+          "name": "Services rendus aux clients",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "serv",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Visites à ses amis",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "sendc",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/item_research.png"
+          },
+          "name": "Expérimentations monstrueuses",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "lab",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/spec_happy.png"
+          },
+          "name": "Clients bien traités",
+          "rare": 0,
+          "description": null,
+          "score": 50,
+          "id": "okbase",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "http://quiz.muxxu.com/user/134 ",
+      "site": {
+        "id": 42
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 134,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://www.kadokado.com/user/1121258",
+      "site": {
+        "id": 64
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1121258,
+      "stats": [],
+      "achievements": []
+    }
+  ],
+  "oldNames": [],
+  "id": 16,
+  "status": null,
+  "title": null,
+  "birthday": "1974-09-11",
+  "country": "France",
+  "gender": "male"
+}

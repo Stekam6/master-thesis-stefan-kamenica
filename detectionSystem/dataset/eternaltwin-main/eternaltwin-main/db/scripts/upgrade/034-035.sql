@@ -1,0 +1,1 @@
+ALTER TABLE hammerfest_profiles DROP CONSTRAINT hammerfest_profiles_best_level_check;

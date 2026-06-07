@@ -1,0 +1,25 @@
+[package]
+name = "eternaltwin_serde_tools"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Helper functions for `serde`"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hex = "0.4.3"
+http = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true, default-features = false }
+serde = { version = "1.0.219", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0.143"
+
+[features]
+http = ["dep:http", "dep:reqwest"]

@@ -1,0 +1,29 @@
+[package]
+name = "gitlab_client"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "GitLab client"
+documentation = "https://github.com/eternaltwin/eternaltwin"
+homepage = "https://github.com/eternaltwin/eternaltwin"
+repository = "https://github.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["gitlab", "api"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait = "0.1.89"
+auto_impl = "1.3.0"
+chrono = { workspace = true }
+itoa = "1.0.15"
+reqwest = { workspace = true, optional = true, default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0.219", features = ["derive"], optional = true }
+serde_json = { version = "1.0.143", features = ["preserve_order"], optional = true }
+thiserror = { workspace = true }
+url = { version = "2.5.7", optional = true }
+
+[features]
+default = ["http"]
+serde = ["dep:serde", "chrono/serde"]
+http = ["dep:reqwest", "dep:serde_json", "serde", "url"]

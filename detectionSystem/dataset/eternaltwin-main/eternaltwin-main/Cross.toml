@@ -1,0 +1,12 @@
+# The images are defined in <https://github.com/demurgos/docker-rust-cross>
+[target.x86_64-apple-darwin]
+image = "docker.io/demurgos/rust-cross-guest-x86_64-apple-darwin:2025.1"
+
+[target.x86_64-pc-windows-gnu]
+image = "docker.io/demurgos/rust-cross-guest-x86_64-pc-windows-gnu:2025.1"
+
+[target.x86_64-unknown-linux-gnu]
+image = "docker.io/demurgos/rust-cross-guest-x86_64-unknown-linux-gnu:2025.1"
+
+[target.x86_64-unknown-linux-musl]
+image = "docker.io/demurgos/rust-cross-guest-x86_64-unknown-linux-musl:2025.1"

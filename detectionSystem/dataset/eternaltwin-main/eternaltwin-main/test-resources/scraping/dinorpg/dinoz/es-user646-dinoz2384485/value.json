@@ -1,0 +1,19 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "2384485",
+  "skills": [
+    "Colere",
+    "Sauvagerie",
+    "Mutation",
+    "Celerite",
+    "Agilite",
+    "DeplacementInstantane"
+  ]
+}

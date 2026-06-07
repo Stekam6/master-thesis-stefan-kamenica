@@ -1,0 +1,278 @@
+{
+  "city": null,
+  "desc": null,
+  "like": {
+    "likes": 1,
+    "url": "http://twinoid.com/user/47"
+  },
+  "name": "Crisalgi",
+  "locale": "es",
+  "picture": null,
+  "sites": [
+    {
+      "link": "http://twinoid.com/user/47",
+      "site": {
+        "id": 1
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 47,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/Crisalgi_1201688",
+      "site": {
+        "id": 10
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1201688
+    },
+    {
+      "link": "http://muxxu.com/u/Crisalgi_1201688",
+      "site": {
+        "id": 25
+      },
+      "npoints": 562.5,
+      "points": 90,
+      "realId": 1201688,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Contrataques",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "countr",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Réplica",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "ripost",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Bárbaro",
+          "rare": 0,
+          "description": null,
+          "score": 801,
+          "id": "barbar",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Amago",
+          "rare": 0,
+          "description": null,
+          "score": 22,
+          "id": "dodge",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Exterminador de animales",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "folfra",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Proyectiles",
+          "rare": 0,
+          "description": null,
+          "score": 8,
+          "id": "dca",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Tornado",
+          "rare": 0,
+          "description": null,
+          "score": 81,
+          "id": "tornad",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Bruto",
+          "rare": 0,
+          "description": null,
+          "score": 110,
+          "id": "brute",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "¡Perfecto!",
+          "rare": 0,
+          "description": null,
+          "score": 63,
+          "id": "perfec",
+          "social": false
+        }
+      ],
+      "achievements": [
+        {
+          "data": {
+            "type": "title",
+            "title": "Sin Piedad",
+            "suffix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Sin Piedad",
+          "stat": "countr",
+          "npoints": 62.5,
+          "description": "Contrataques x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_countr_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Vengador",
+            "suffix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Vengador",
+          "stat": "ripost",
+          "npoints": 62.5,
+          "description": "Réplica x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_ripost_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Bárbaro",
+            "prefix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Bárbaro",
+          "stat": "barbar",
+          "npoints": 62.5,
+          "description": "Bárbaro x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_barbar_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Veloz",
+            "suffix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Veloz",
+          "stat": "dodge",
+          "npoints": 62.5,
+          "description": "Amago x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_dodge_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Cazador",
+            "prefix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Cazador",
+          "stat": "folfra",
+          "npoints": 62.5,
+          "description": "Exterminador de animales x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_folfra_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Ninja",
+            "prefix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Ninja",
+          "stat": "dca",
+          "npoints": 62.5,
+          "description": "Proyectiles x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_dca_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Genio",
+            "prefix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Genio",
+          "stat": "tornad",
+          "npoints": 62.5,
+          "description": "Tornado x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_tornad_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Bruto",
+            "prefix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Bruto",
+          "stat": "brute",
+          "npoints": 62.5,
+          "description": "Bruto x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_brute_0",
+          "index": 0
+        },
+        {
+          "data": {
+            "type": "title",
+            "title": "Magnífico",
+            "suffix": true
+          },
+          "date": "2012-04-04 05:50:20",
+          "name": "Magnífico",
+          "stat": "perfec",
+          "npoints": 62.5,
+          "description": "¡Perfecto! x1",
+          "points": 10,
+          "score": 1,
+          "id": "25_perfec_0",
+          "index": 0
+        }
+      ]
+    }
+  ],
+  "oldNames": [],
+  "id": 47,
+  "status": null,
+  "title": null,
+  "birthday": null,
+  "country": null,
+  "gender": null
+}

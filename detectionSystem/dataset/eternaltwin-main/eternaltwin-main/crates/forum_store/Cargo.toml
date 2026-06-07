@@ -1,0 +1,30 @@
+[package]
+name = "eternaltwin_forum_store"
+version = "0.16.4"
+authors = ["Eternaltwin <contact@eternaltwin.org>"]
+description = "Forum Store implementation"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+
+[dependencies]
+async-trait = "0.1.89"
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["sqlx"] }
+eternaltwin_db_schema = { version = "0.16.4", path = "../db_schema" }
+sqlx = { workspace = true, default-features = false, features = ["macros", "chrono", "postgres", "runtime-tokio-rustls", "uuid"] }
+
+[dev-dependencies]
+eternaltwin_config = { version = "0.16.4", path = "../config" }
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["serde"] }
+eternaltwin_user_store = { version = "0.16.4", path = "../user_store", features = ["mem", "pg"] }
+opentelemetry = { workspace = true, features = ["trace"] }
+serde_json = "1.0.143"
+serial_test = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }

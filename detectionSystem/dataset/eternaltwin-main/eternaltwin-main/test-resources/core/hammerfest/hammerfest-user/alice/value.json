@@ -1,0 +1,55 @@
+{
+  "type": "HammerfestUser",
+  "server": "hammerfest.fr",
+  "id": "123",
+  "username": "alice",
+  "archived_at": "2021-01-01T00:00:00.001Z",
+  "profile": {
+    "latest": {
+      "period": {
+        "start": "2021-01-01T00:00:00.001Z",
+        "end": null
+      },
+      "retrieved": {
+        "latest": "2021-01-01T00:00:00.001Z"
+      },
+      "value": {
+        "best_score": 102505,
+        "best_level": 45,
+        "game_completed": false,
+        "items": [
+          "0",
+          "78",
+          "1000"
+        ],
+        "quests": {
+          "0": "Complete",
+          "10": "Pending",
+          "20": "None"
+        }
+      }
+    }
+  },
+  "inventory": {
+    "latest": {
+      "period": {
+        "start": "2021-01-01T00:00:00.001Z",
+        "end": null
+      },
+      "retrieved": {
+        "latest": "2021-01-01T00:00:00.001Z"
+      },
+      "value": {
+        "0": 4520,
+        "10": 5,
+        "78": 11,
+        "1000": 10532,
+        "1001": 9
+      }
+    }
+  },
+  "etwin": {
+    "current": null,
+    "old": []
+  }
+}

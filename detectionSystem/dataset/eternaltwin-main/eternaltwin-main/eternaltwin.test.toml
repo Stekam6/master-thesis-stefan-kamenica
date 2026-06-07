@@ -1,0 +1,125 @@
+# Main secret key. This key is used to derive all the secrets used to protect the tokens generated
+# by the website and encrypted database columns.
+
+# Main configuration for the backend system of Eternaltwin
+[backend]
+# HTTP port for the server backend (REST API and action handlers)
+port = 0
+
+# Secret key used for encryption and signatures
+secret = "dev"
+
+# Clock implementation to use
+# - `System`: Use the system time.
+# - `Virtual`: Initialize the clock at `2020-01-01T00:00:00`. Time only moves
+#   forward through calls to `/dev/clock` API endpoint.
+clock = "System"
+
+# Mailer implementation to use
+# - `Network`: Send emails through the network. Further configuration is in
+#   the section `mailer`.
+# - `Mock`: Mock implementation sending keeping emails in memory.
+mailer = "Mock"
+
+# Data store implementation to use
+# - `Memory`: Keep all data in memory (RAM). Allows to start Eternaltwin without
+#   a database, but data is lost on restart.
+# - `Postgres`: Store data in a Postgres databse. Further configuration in the
+#   the section `postgres`.
+# `backend.store` expands to apply to all backend stores. You can also set
+# the implementation type for each store explicitly.
+store = "Memory"
+
+# Data about applications: games and third-party websites.
+# app_store = "Memory"
+
+# Sessions, cookies, tokens
+# auth_store = "Memory"
+
+# Dinoparc archive
+# dinoparc_store = "Memory"
+
+# Forum sections, threads, posts, roles
+# forum_store = "Memory"
+
+# Hammerfest archive
+# hammerfest_store = "Memory"
+
+# Background job state
+# job_store = "Memory"
+
+# Links between users and external websites (archived profiles, Discord,
+# GitLab, etc.)
+# link_store = "Memory"
+
+# OAuth client details and sessions (used to manage app authentication)
+# oauth_provider_store = "Memory"
+
+# Twinoid archive
+# twinoid_store = "Memory"
+
+# Users, profiles
+# user_store = "Memory"
+
+# Oauth client implementation, Discord/GitLab
+# - `Network`: Real implementation using the network
+# - `Mock`: Mock OAuth requests. Can be controlled through the API.
+oauth_client = "Network"
+
+# Frontend configuration
+[frontend]
+# Defaults
+
+# Postgres database configuration
+# Used by the `Postgres` stores configured in the `backend` section.
+[postgres]
+# Defaults
+
+# Mailer configuration
+# Used by the `Network` implementation configured in `backend.mailer`
+[mailer]
+# Defaults
+
+# Configuration of the `scrypt` password hasher.
+[scrypt]
+# Max time to use when hashing a password
+max_time = "5ms"
+# Max memory to use when hashing a password, as a fraction of the total memory
+max_mem_frac = 0.01
+
+[opentelemetry]
+enabled = true
+# If non-null, enable grpc log proxying for clients
+# default: 4317
+# https://opentelemetry.io/docs/specs/otlp/#otlpgrpc-default-port
+grpc_proxy_port = 4317
+
+[opentelemetry.exporter]
+[opentelemetry.exporter.stdout]
+type = "Jsonl"
+color = "Auto"
+target = "eternaltwin://stdout"
+
+# Data added automatically to the system on start.
+# You can use `null` to clear a previously set collection.
+[seed]
+# Games and third-party applications to register.
+# - `display_name`: Human readable name of the app.
+# - `uri`: Homepage of the app
+# - `oauth_callback`: OAuth callback endpoint
+# - `secret`: Shared secret, used for oauth authentication
+[seed.app]
+
+[seed.app.alpha_dev]
+id = "e1484871-29a7-41b1-8c3f-0aa334be1c40"
+display_name = "alpha"
+uri = "http://alpha.localhost/"
+oauth_callback = "http://alpha.localhost/oauth/callback"
+secret = "dev"
+
+[seed.user]
+[seed.user.alice]
+id = "7a6d6b95-510b-44c2-b4e5-9c367e94ab71"
+display_name = "Alice"
+username = "alice"
+password = "aaaaaaaaaa"

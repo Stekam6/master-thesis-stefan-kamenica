@@ -1,0 +1,26 @@
+[package]
+name = "eternaltwin_password"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Password implementation"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["sqlx"] }
+hmac = "0.12.1"
+moka = { version = "0.12.10", features = ["sync"] }
+rand_core = { version = "0.6.4", features = ["getrandom"] }
+scrypt = "0.11.0"
+sha2 = "0.10.9"
+subtle = "2.6.1"
+sysinfo = "0.37.0"
+
+[dev-dependencies]
+hex = "0.4.3"

@@ -1,0 +1,66 @@
+[package]
+name = "eternaltwin_rest"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "HTTP REST interface for Eternal-Twin"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+axum = { workspace = true, features = ["form", "json", "matched-path", "original-uri", "query", "tokio"] }
+axum-extra = { workspace = true, features = ["cookie", "typed-header", "protobuf"] }
+async-trait = "0.1.89"
+bytes = { workspace = true }
+compact_str = { workspace = true, features = ["serde"] }
+cookie = "0.18.1"
+eternaltwin_core = { version = "0.16.4", path = "../core" }
+eternaltwin_log = { version = "0.16.4", path = "../log" }
+eternaltwin_serde_tools = { version = "0.16.4", path = "../serde_tools" }
+eternaltwin_services = { version = "0.16.4", path = "../services" }
+eternaltwin_system = { version = "0.16.4", path = "../system" }
+forwarded-header-value = {workspace = true}
+headers = "0.4.1"
+mime = "0.3.17"
+opentelemetry = { workspace = true, features = ["logs", "spec_unstable_logs_enabled", "metrics", "trace"] }
+opentelemetry-semantic-conventions = { workspace = true }
+opentelemetry-proto = { workspace = true, features = ["logs", "trace", "prost"] }
+opentelemetry_sdk = { workspace = true }
+pin-project-lite = "0.2.16"
+prost = { workspace = true }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.143"
+serde_urlencoded = "0.7.1"
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+tonic = { workspace = true }
+tower = { workspace = true, features = ["util"] }
+url = "2.5.7"
+tower-http = { version = "0.6.8", features = ["cors"] }
+http = "1.3.1"
+
+[dev-dependencies]
+cookie_store = "0.22.0"
+eternaltwin_auth_store = { version = "0.16.4", path = "../auth_store" }
+eternaltwin_config = { version = "0.16.4", path = "../config" }
+eternaltwin_dinoparc_store = { version = "0.16.4", path = "../dinoparc_store" }
+eternaltwin_email_formatter = { version = "0.16.4", path = "../email_formatter" }
+eternaltwin_forum_store = { version = "0.16.4", path = "../forum_store" }
+eternaltwin_hammerfest_store = { version = "0.16.4", path = "../hammerfest_store" }
+eternaltwin_job_store = { version = "0.16.4", path = "../job_store" }
+eternaltwin_link_store = { version = "0.16.4", path = "../link_store" }
+eternaltwin_mailer = { version = "0.16.4", path = "../mailer", features = ["store-mem", "store-pg", "client-smtp", "client-mock"] }
+eternaltwin_oauth_provider_store = { version = "0.16.4", path = "../oauth_provider_store" }
+eternaltwin_password = { version = "0.16.4", path = "../password" }
+eternaltwin_twinoid_store = { version = "0.16.4", path = "../twinoid_store" }
+eternaltwin_user_store = { version = "0.16.4", path = "../user_store" }
+
+# TODO: Remove this workaround for serde support in `declare_*` macros
+[features]
+default = ["serde"]
+serde = []

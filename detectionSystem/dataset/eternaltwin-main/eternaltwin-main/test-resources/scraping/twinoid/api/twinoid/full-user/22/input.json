@@ -1,0 +1,1212 @@
+{
+  "city": null,
+  "desc": null,
+  "like": {
+    "likes": 3,
+    "url": "http://twinoid.com/user/22"
+  },
+  "name": "PKMuxxu",
+  "locale": "fr",
+  "picture": {
+    "url": "//imgup.motion-twin.com/twinoid/9/2/6473ec63_22.jpg"
+  },
+  "sites": [
+    {
+      "link": "http://kingdom.muxxu.com/user/1362264",
+      "site": {
+        "id": 9
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1362264,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/PKMuxxu_1362264",
+      "site": {
+        "id": 10
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1362264
+    },
+    {
+      "link": "http://muxxu.com/u/PKMuxxu_1362264",
+      "site": {
+        "id": 31
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1362264,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Barbare",
+          "rare": 0,
+          "description": null,
+          "score": 10,
+          "id": "barbar",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Perfect!",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "perfec",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/PKMuxxu_1362264",
+      "site": {
+        "id": 33
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1362264,
+      "stats": [
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_001.gif"
+          },
+          "name": "pomme shampoing",
+          "rare": 0,
+          "description": null,
+          "score": 17,
+          "id": "a",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_002.gif"
+          },
+          "name": "groudinasse de Jauret",
+          "rare": 0,
+          "description": null,
+          "score": 34,
+          "id": "b",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_003.gif"
+          },
+          "name": "Perpendiculine survette",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "c",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_004.gif"
+          },
+          "name": "Gromarin silmonet",
+          "rare": 0,
+          "description": null,
+          "score": 9,
+          "id": "d",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_006.gif"
+          },
+          "name": "Bolange",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "f",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_007.gif"
+          },
+          "name": "frasile",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "g",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_008.gif"
+          },
+          "name": "Garnade",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "h",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_011.gif"
+          },
+          "name": "casperole",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "k",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_012.gif"
+          },
+          "name": "boursine autrichienne",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "l",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_013.gif"
+          },
+          "name": "Kassenangue",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "m",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_014.gif"
+          },
+          "name": "Berries de celine",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "n",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_015.gif"
+          },
+          "name": "abido",
+          "rare": 0,
+          "description": null,
+          "score": 12,
+          "id": "o",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_016.gif"
+          },
+          "name": "chateignoux curieux",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "p",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_017.gif"
+          },
+          "name": "Berries satyres",
+          "rare": 0,
+          "description": null,
+          "score": 6,
+          "id": "q",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_018.gif"
+          },
+          "name": "Poustillou",
+          "rare": 0,
+          "description": null,
+          "score": 8,
+          "id": "r",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_020.gif"
+          },
+          "name": "noix de zidoune",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "t",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_022.gif"
+          },
+          "name": "chaustigne",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "v",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_024.gif"
+          },
+          "name": "poire",
+          "rare": 0,
+          "description": null,
+          "score": 15,
+          "id": "x",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_025.gif"
+          },
+          "name": "noix",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "y",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_026.gif"
+          },
+          "name": "pilmaude",
+          "rare": 0,
+          "description": null,
+          "score": 16,
+          "id": "z",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_027.gif"
+          },
+          "name": "tramontine",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "aa",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_028.gif"
+          },
+          "name": "tasteraine siffulée",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "ab",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_029.gif"
+          },
+          "name": "sourire de lepreux",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "ac",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_030.gif"
+          },
+          "name": "frubillon",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "ad",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_032.gif"
+          },
+          "name": "fastecosse",
+          "rare": 0,
+          "description": null,
+          "score": 10,
+          "id": "af",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_033.gif"
+          },
+          "name": "doucejarette",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "ag",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_034.gif"
+          },
+          "name": "dorepion",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "ah",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_035.gif"
+          },
+          "name": "orange",
+          "rare": 0,
+          "description": null,
+          "score": 6,
+          "id": "ai",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_036.gif"
+          },
+          "name": "Racteronce",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "aj",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_039.gif"
+          },
+          "name": "cissenerve",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "am",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_041.gif"
+          },
+          "name": "gland",
+          "rare": 0,
+          "description": null,
+          "score": 21,
+          "id": "ao",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_042.gif"
+          },
+          "name": "bolange geruvienne",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "ap",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_043.gif"
+          },
+          "name": "olive",
+          "rare": 0,
+          "description": null,
+          "score": 8,
+          "id": "aq",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_044.gif"
+          },
+          "name": "courgestine",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "ar",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_045.gif"
+          },
+          "name": "prunemate d'Abidjan",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "as",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_047.gif"
+          },
+          "name": "mazoulette",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "au",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_048.gif"
+          },
+          "name": "pokaran",
+          "rare": 0,
+          "description": null,
+          "score": 66,
+          "id": "av",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_049.gif"
+          },
+          "name": "petite-rave",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "aw",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_050.gif"
+          },
+          "name": "pokaran granit",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "ax",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_051.gif"
+          },
+          "name": "ephemeruine",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "ay",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_053.gif"
+          },
+          "name": "carrilude",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "ba",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_056.gif"
+          },
+          "name": "buiscuine",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "bd",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_058.gif"
+          },
+          "name": "bidoulon cornu",
+          "rare": 0,
+          "description": null,
+          "score": 12,
+          "id": "bf",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_060.gif"
+          },
+          "name": "ultrabricot",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "bh",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_065.gif"
+          },
+          "name": "poirette sauvage",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "bm",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_071.gif"
+          },
+          "name": "i' d'oedipe",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "bs",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_076.gif"
+          },
+          "name": "abricot",
+          "rare": 0,
+          "description": null,
+          "score": 10,
+          "id": "bx",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_077.gif"
+          },
+          "name": "louki",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "by",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_079.gif"
+          },
+          "name": "pomme grande gueule",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "ca",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_080.gif"
+          },
+          "name": "citron",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "cb",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_082.gif"
+          },
+          "name": "loncourge siamoise",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "cd",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_084.gif"
+          },
+          "name": "faritiere",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "cf",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_085.gif"
+          },
+          "name": "Pastelite",
+          "rare": 0,
+          "description": null,
+          "score": 10,
+          "id": "cg",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_089.gif"
+          },
+          "name": "pamplemouk",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "ck",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_094.gif"
+          },
+          "name": "sertoine",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "cp",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_095.gif"
+          },
+          "name": "pacoblemide",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "cq",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_099.gif"
+          },
+          "name": "pankersh",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "cu",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_101.gif"
+          },
+          "name": "raisin bordelais",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "cw",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_106.gif"
+          },
+          "name": "banane",
+          "rare": 0,
+          "description": null,
+          "score": 6,
+          "id": "db",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_108.gif"
+          },
+          "name": "Goulumide",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "dd",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_124.gif"
+          },
+          "name": "bonzerone",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "dt",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_140.gif"
+          },
+          "name": "mouladre",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "ej",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_142.gif"
+          },
+          "name": "langolfier",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "el",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_153.gif"
+          },
+          "name": "boutignole",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "ew",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_168.gif"
+          },
+          "name": "piligrone",
+          "rare": 0,
+          "description": null,
+          "score": 9,
+          "id": "fl",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_169.gif"
+          },
+          "name": "Kramkram",
+          "rare": 0,
+          "description": null,
+          "score": 5,
+          "id": "fm",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_174.gif"
+          },
+          "name": "bouton d'ame",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "fr",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_177.gif"
+          },
+          "name": "courgeazur",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "fu",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_178.gif"
+          },
+          "name": "grizline",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "fv",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_180.gif"
+          },
+          "name": "baie d'octarus",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "fx",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_181.gif"
+          },
+          "name": "carion sylvain d'extripude",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "fy",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_182.gif"
+          },
+          "name": "prunasse nocturne golumine",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "fz",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_187.gif"
+          },
+          "name": "fusillons gogremule",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "ge",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_189.gif"
+          },
+          "name": "goozblou",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "gg",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_190.gif"
+          },
+          "name": "noix de Gondomar",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "gh",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_191.gif"
+          },
+          "name": "piwi rose",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "gi",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_192.gif"
+          },
+          "name": "baie d'Ouen",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "gj",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_194.gif"
+          },
+          "name": "oignon du Sahel",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "gl",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_197.gif"
+          },
+          "name": "poustil",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "go",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_202.gif"
+          },
+          "name": "pelote ougandaise",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "gt",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_204.gif"
+          },
+          "name": "bogueraide",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "gv",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_208.gif"
+          },
+          "name": "pruneau",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "gz",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_210.gif"
+          },
+          "name": "cerises guillaume géantes",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "hb",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_249.gif"
+          },
+          "name": "palmus",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "io",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_254.gif"
+          },
+          "name": "kiwi",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "it",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_269.gif"
+          },
+          "name": "molderoche",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "ji",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_270.gif"
+          },
+          "name": "migrelon",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "jj",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_282.gif"
+          },
+          "name": "boursouflette",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "jv",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_286.gif"
+          },
+          "name": "coulemele",
+          "rare": 0,
+          "description": null,
+          "score": 4,
+          "id": "jz",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_287.gif"
+          },
+          "name": "gorank-siksik",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "ka",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_289.gif"
+          },
+          "name": "sok-rok",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "kc",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_292.gif"
+          },
+          "name": "pomme lourde de sanctebuse",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "kf",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_297.gif"
+          },
+          "name": "bolte de Gosh",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "kk",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://snake.muxxu.com/img/icons/fruits_298.gif"
+          },
+          "name": "baie roses des Hydres",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "kl",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "http://hotel.muxxu.com/visit/1362264",
+      "site": {
+        "id": 35
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1362264,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Objets volés",
+          "rare": 0,
+          "description": null,
+          "score": 25,
+          "id": "pick",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Clients hébergés",
+          "rare": 0,
+          "description": null,
+          "score": 70,
+          "id": "hosted",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/more.png"
+          },
+          "name": "Salles construites",
+          "rare": 0,
+          "description": null,
+          "score": 6,
+          "id": "room",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/item_buffet.png"
+          },
+          "name": "Services rendus aux clients",
+          "rare": 0,
+          "description": null,
+          "score": 3,
+          "id": "serv",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Visites à ses amis",
+          "rare": 0,
+          "description": null,
+          "score": 2,
+          "id": "sendc",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/noise.png"
+          },
+          "name": "Campagnes publicitaires",
+          "rare": 0,
+          "description": null,
+          "score": 1,
+          "id": "advert",
+          "social": false
+        },
+        {
+          "icon": {
+            "url": "http://hotel.muxxu.com/img/icons/spec_happy.png"
+          },
+          "name": "Clients bien traités",
+          "rare": 0,
+          "description": null,
+          "score": 36,
+          "id": "okbase",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "http://mb2.muxxu.com/user/1362264",
+      "site": {
+        "id": 36
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1362264,
+      "stats": [],
+      "achievements": []
+    }
+  ],
+  "oldNames": [],
+  "id": 22,
+  "status": null,
+  "title": null,
+  "birthday": null,
+  "country": null,
+  "gender": null
+}

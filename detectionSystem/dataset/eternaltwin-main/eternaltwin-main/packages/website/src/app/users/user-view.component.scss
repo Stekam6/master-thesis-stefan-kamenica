@@ -1,0 +1,305 @@
+@import "../../styles/variables";
+
+.user-page {
+  display: flex;
+  align-items: flex-start; 
+  gap: 20px;               
+
+  .user-profile {
+    flex: 1;
+  }
+
+  .user-scores {
+    flex: 0 0 35%;
+    padding-top: 0%;
+    background-color: $deepBlack;
+    border: 1px solid $darkViolet;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+
+    box-shadow: 0 0 7px 0 $deepBlack;
+  }
+}
+
+
+.user-view {
+  $global-padding: 1em;
+  .profile {
+    padding: $global-padding 0;
+    background-color: $deepBlack;
+    border: 1px solid $darkViolet;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+
+    box-shadow: 0 0 7px 0 $deepBlack;
+
+    .profile-content {
+      margin: 0 $global-padding;
+    }
+
+    .avatar {
+      float: left;
+      margin-left: $global-padding;
+      border: 1px solid $darkViolet;
+
+      img { display: block; }
+    }
+
+    .name-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin: .5em 0;
+      padding: .2em 1em;
+      background-color: $darkViolet;
+      font-style: italic;
+
+      h1 {
+        display: inline-block;
+        margin: auto 0.2em auto 0;
+        padding: .15em 0;
+        color: white;
+        font-size: 2em;
+        text-transform: none;
+        font-weight: bold;
+        letter-spacing: .01em;
+      }
+
+      .title {
+        display: flex;
+        align-items: center;
+        margin: auto 0;
+        padding: .15em 0;
+
+        img {
+          margin-right: .4em;
+          padding: 3px;
+          background-color: transparentize(white, .75);
+          border-radius: 3px;
+        }
+      }
+    }
+
+    .additional {
+      display: flex;
+      flex-flow: row wrap;
+      padding: .6em 0 .6em .6em;
+
+      @media only screen and (max-width: $desktopBreakpoint) {
+        clear: both;
+        padding-left: 0;
+      }
+
+      @media only screen and (max-width: 384px) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      a {
+        font-size: .75em;
+        padding-top: .5em;
+        padding-bottom: .5em;
+      }
+    }
+
+    .alt-infos {
+      flex: 1;
+      margin: auto 0;
+      padding: .3em 0;
+      text-align: right;
+      white-space: nowrap;
+      font-size: .9em;
+      color: $mediumViolet;
+
+      em {
+        font-style: normal;
+        color: lighten($lightGrey, 10%);
+      }
+    }
+
+    .clear {
+      display: flex;
+      clear: both;
+    }
+
+    .bubble {
+      position: relative;
+      margin: .6em 0;
+      padding: .6em 1.2em;
+      width: fit-content;
+      min-width: 32%;
+      font-size: .9em;
+      font-style: italic;
+      line-height: 1.45em;
+      color: lighten($lightGrey, 35%);
+      background-color: $darkGrey;
+      border: 1px solid $mediumGrey;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+
+      &::before { //triangle
+        $size: 8px;
+        content: "";
+        position: absolute;
+        top: -$size;
+        left: calc(50px - 8px); //center under the avatar
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 $size $size $size;
+        border-color: transparent transparent $mediumGrey transparent;
+      }
+    }
+
+    .medals {
+      display: flex;
+      flex-flow: row wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin: 1.6em 1.2em .6em 0;
+
+      & > div {
+        width: calc(33% - 6px);
+        min-width: 220px;
+        min-height: 8em;
+        margin: .4em 0;
+
+        &.placeholder {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 2px dashed $darkGrey;
+          border-radius: 8px;
+
+          a {
+            display: none;
+            padding: .8em;
+            color: $mediumGrey;
+          }
+
+          &:hover a, &:focus a, &:active a { display: initial; }
+        }
+      }
+    }
+  }
+
+  .description {
+    margin: 0 .6em 2em;
+    padding: 1.2em;
+    background-color: $deepBlack;
+    border: 1px solid $darkViolet;
+    border-radius: 0 0 4px 4px;
+
+    p { margin: 0; }
+  }
+}
+
+.linked-users {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+
+  h4 { width: 100%; }
+}
+
+.user-scores {
+  margin: 0;
+  padding: 0;  
+
+  .stat {
+    width: 100%;
+    text-align: center;
+    border-bottom: 2px solid $deepBlack;
+    margin: 0;   
+    padding: 0;  
+
+    h2 {
+      font-size: 1.5em;
+      font-style: italic; 
+      color: white;
+      background-color: $darkViolet;
+      margin: 0%;
+      padding: 0%;
+    }
+  }  
+
+  .scores-grid {
+  display: flex;
+  flex-wrap: wrap;   
+  gap: 1rem;    
+  padding: .5rem;  
+  
+    .floating-modale-box {
+      position: relative;
+      display: inline-block;
+
+      .site-card {
+        height: 6.5em;
+        width: 6em;
+        border: 3px solid white;
+        background-color: $deepBlack;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+          opacity: 0.5; // ton effet hover sur l'image
+
+          // affiche la modale quand l'image est survolée
+          + .floating-modal {
+            display: block;
+          }
+        }
+      }
+
+      .floating-modal {
+        display: none;                
+        position: absolute;
+        top: 100%;                    
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 300px;
+        max-width: 500px;
+        z-index: 100;
+        margin: .6em 0;
+        padding: .1em 1.2em;
+        font-size: .9em;
+        font-style: italic;
+        line-height: 1.45em;
+        color: lighten($lightGrey, 35%);
+        background-color: $darkGrey;
+        border: 1px solid $mediumGrey;
+        border-bottom-width: 3px;
+        border-radius: 6px;
+      }
+    }
+
+    .score-item {
+      flex: 1 1 calc(33.333% - 1rem); 
+      box-sizing: border-box;
+
+      .score-box {
+        display: flex;
+        flex-direction: column; 
+        align-items: center;    
+        padding: 0.5rem;
+        background-color: $darkGrey;
+        border: 1px solid $mediumGrey;
+        border-bottom-width: 3px;
+        border-radius: 6px;
+        background-color: $darkGrey;
+        
+
+        .score-points {
+          font-size: 1.2em;
+          font-weight: bold;
+          color: $lightViolet;
+          margin: 0.5rem 0 0 0;
+        }
+
+        // .score-site {
+        //   font-size: 0.6em;
+        //   color: lighten($lightGrey, 35%);
+        // }
+      }
+    }
+  }    
+}

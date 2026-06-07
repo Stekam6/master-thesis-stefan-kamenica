@@ -1,0 +1,36 @@
+[package]
+name = "eternaltwin_cli"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Command Line Interface for Eternaltwin"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+axum = { workspace = true, features = ["tokio", "http1"] }
+clap = { version = "4.5.47", features = ["derive"] }
+eternaltwin_app = { version = "0.16.4", path = "../app", optional = true }
+eternaltwin_config = { version = "0.16.4", path = "../config" }
+eternaltwin_core = { version = "0.16.4", path = "../core" }
+eternaltwin_db_schema = { version = "0.16.4", path = "../db_schema" }
+eternaltwin_log = { version = "0.16.4", path = "../log" }
+eternaltwin_rest = { version = "0.16.4", path = "../rest" }
+eternaltwin_services = { version = "0.16.4", path = "../services" }
+eternaltwin_system = { version = "0.16.4", path = "../system" }
+opentelemetry = { workspace = true, features = ["logs", "trace"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = { version = "1.0.143" }
+sqlx = { workspace = true, default-features = false, features = ["postgres", "runtime-tokio-rustls"] }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+url = "2.5.7"
+
+[features]
+default = ["start"]
+start = ["dep:eternaltwin_app"]

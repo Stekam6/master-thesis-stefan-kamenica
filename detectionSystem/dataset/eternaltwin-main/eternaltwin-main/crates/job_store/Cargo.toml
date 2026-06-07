@@ -1,0 +1,25 @@
+[package]
+name = "eternaltwin_job_store"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>", "Moulins <arthur.heuillard@orange.fr>"]
+description = "Job store implementation"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license = "AGPL-3.0-or-later"
+edition = "2018"
+
+[features]
+default = ["mem", "pg"]
+mem = []
+pg = ["dep:sqlx", "eternaltwin_core/sqlx-postgres"]
+
+[dependencies]
+async-trait = "0.1.89"
+eternaltwin_core = { version = "0.16.4", path = "../core", features = ["serde"] }
+serde_json = "1.0.143"
+sqlx = { workspace = true, default-features = false, features = ["macros", "chrono", "postgres", "runtime-tokio-rustls", "uuid"], optional = true }
+
+[dev-dependencies]

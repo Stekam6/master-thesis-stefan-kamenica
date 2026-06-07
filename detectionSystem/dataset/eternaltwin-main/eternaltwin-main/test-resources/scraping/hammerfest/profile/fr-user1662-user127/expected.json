@@ -1,0 +1,41 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.fr",
+      "id": "127",
+      "username": "Elseabora"
+    },
+    "tokens": 1121
+  },
+  "profile": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hammerfest.fr",
+      "id": "1662",
+      "username": "hugolec"
+    },
+    "email": "caca",
+    "best_score": 65750,
+    "best_level": 11,
+    "has_carrot": false,
+    "season_score": 0,
+    "ladder_level": 4,
+    "hall_of_fame": null,
+    "items": [
+      "0",
+      "103",
+      "1000",
+      "1003"
+    ],
+    "quests": {
+      "2": "Complete",
+      "6": "Pending",
+      "7": "Pending",
+      "10": "Pending",
+      "12": "Pending",
+      "18": "Pending",
+      "35": "Pending"
+    }
+  }
+}

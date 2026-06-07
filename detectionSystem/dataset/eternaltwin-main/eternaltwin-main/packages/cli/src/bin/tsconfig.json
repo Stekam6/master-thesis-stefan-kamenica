@@ -1,0 +1,17 @@
+{
+  "extends": "../../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": "../../bin"
+  },
+  "include": [
+    "**/*.mts"
+  ],
+  "exclude": [],
+  "references": [
+    {
+      "path": "../../../exe/src/lib"
+    },
+  ]
+}

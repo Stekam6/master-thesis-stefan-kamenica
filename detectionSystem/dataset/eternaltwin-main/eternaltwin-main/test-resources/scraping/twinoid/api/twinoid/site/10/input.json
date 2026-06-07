@@ -1,0 +1,61 @@
+{
+  "host": "muxxu.com",
+  "icon": {
+    "url": "//data.twinoid.com/proxy/muxxu.com/favicon.ico"
+  },
+  "lang": null,
+  "like": {
+    "likes": 0,
+    "url": "http://muxxu.com",
+    "title": null
+  },
+  "name": "Muxxu",
+  "id": 10,
+  "status": "hide",
+  "infos": [
+    {
+      "lang": "de",
+      "cover": {
+        "url": "http://data.twinoid.com/file/569_f24b.png"
+      },
+      "description": "",
+      "id": 50,
+      "tid": "_muxxu",
+      "tagLine": null,
+      "icons": []
+    },
+    {
+      "lang": "en",
+      "cover": {
+        "url": "http://data.twinoid.com/file/569_f24b.png"
+      },
+      "description": "",
+      "id": 34,
+      "tid": "_muxxu",
+      "tagLine": null,
+      "icons": []
+    },
+    {
+      "lang": "es",
+      "cover": {
+        "url": "http://data.twinoid.com/file/569_f24b.png"
+      },
+      "description": "",
+      "id": 41,
+      "tid": "_muxxu",
+      "tagLine": null,
+      "icons": []
+    },
+    {
+      "lang": "fr",
+      "cover": {
+        "url": "http://data.twinoid.com/file/569_f24b.png"
+      },
+      "description": "",
+      "id": 33,
+      "tid": "_muxxu",
+      "tagLine": null,
+      "icons": []
+    }
+  ]
+}

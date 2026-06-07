@@ -1,0 +1,324 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "921a52ee054cc92b0d70ef5191ca2aab",
+    "packages": [
+        {
+            "name": "civicrm/composer-compile-plugin",
+            "version": "v0.20",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/civicrm/composer-compile-plugin.git",
+                "reference": "0933ff53cd720ddcb24bdc5984879673ea1e0cbe"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/civicrm/composer-compile-plugin/zipball/0933ff53cd720ddcb24bdc5984879673ea1e0cbe",
+                "reference": "0933ff53cd720ddcb24bdc5984879673ea1e0cbe",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^1.1 || ^2.0",
+                "php": ">=7.2",
+                "totten/lurkerlite": "^1.3"
+            },
+            "require-dev": {
+                "composer/composer": "~1.0",
+                "totten/process-helper": "^1.0.1"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Civi\\CompilePlugin\\CompilePlugin"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Civi\\CompilePlugin\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Tim Otten",
+                    "email": "info@civicrm.org"
+                }
+            ],
+            "description": "Define a 'compile' event for all packages in the dependency-graph",
+            "support": {
+                "issues": "https://github.com/civicrm/composer-compile-plugin/issues",
+                "source": "https://github.com/civicrm/composer-compile-plugin/tree/v0.20"
+            },
+            "time": "2023-03-01T06:55:29+00:00"
+        },
+        {
+            "name": "demurgos/process",
+            "version": "5.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/demurgos/process.git",
+                "reference": "9266f006242fd5b39d4740bb20978b3b59508358"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/demurgos/process/zipball/9266f006242fd5b39d4740bb20978b3b59508358",
+                "reference": "9266f006242fd5b39d4740bb20978b3b59508358",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Demurgos\\Process\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                },
+                {
+                    "name": "Charles Samborski",
+                    "homepage": "https://demurgos.net/"
+                }
+            ],
+            "description": "Executes commands in sub-processes",
+            "homepage": "https://symfony.com",
+            "support": {
+                "source": "https://github.com/demurgos/process/tree/v5.2.0"
+            },
+            "time": "2023-11-05T22:49:11+00:00"
+        },
+        {
+            "name": "eternaltwin/exe",
+            "version": "0.13.2",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:eternaltwin/packagist/exe.git",
+                "reference": "0892cb43eca0cf6c06fed33176ee6081133fb5f8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/eternaltwin%2Fpackagist%2Fexe/repository/archive.zip?sha=0892cb43eca0cf6c06fed33176ee6081133fb5f8",
+                "reference": "0892cb43eca0cf6c06fed33176ee6081133fb5f8",
+                "shasum": ""
+            },
+            "require": {
+                "civicrm/composer-compile-plugin": "^0.20",
+                "demurgos/process": "^5.2.0",
+                "eternaltwin/path-tools": "^0.1.0",
+                "linfo/linfo": "^4.0.7",
+                "php": ">=8.1"
+            },
+            "type": "library",
+            "extra": {
+                "compile": [
+                    {
+                        "run": "@php-method Eternaltwin\\Exe\\Install::install"
+                    }
+                ]
+            },
+            "autoload": {
+                "psr-4": {
+                    "Eternaltwin\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Eternaltwin",
+                    "email": "contact@eternaltwin.org"
+                }
+            ],
+            "description": "Eternaltwin executable as a PHP package",
+            "time": "2024-01-08T23:56:53+00:00"
+        },
+        {
+            "name": "eternaltwin/path-tools",
+            "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "git@gitlab.com:eternaltwin/packagist/path-tools.git",
+                "reference": "8dd61bb266c4234b01fe80a96d99b4fdc41b9a50"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://gitlab.com/api/v4/projects/eternaltwin%2Fpackagist%2Fpath-tools/repository/archive.zip?sha=8dd61bb266c4234b01fe80a96d99b4fdc41b9a50",
+                "reference": "8dd61bb266c4234b01fe80a96d99b4fdc41b9a50",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^10.0.19"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Eternaltwin\\PathTools\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Eternaltwin",
+                    "email": "contact@eternaltwin.org"
+                }
+            ],
+            "description": "Eternaltwin path tools",
+            "time": "2023-04-02T16:46:52+00:00"
+        },
+        {
+            "name": "linfo/linfo",
+            "version": "v4.0.8",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/jrgp/linfo.git",
+                "reference": "69c76c4613932d4a3ca36c36faebb122093522f6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/jrgp/linfo/zipball/69c76c4613932d4a3ca36c36faebb122093522f6",
+                "reference": "69c76c4613932d4a3ca36c36faebb122093522f6",
+                "shasum": ""
+            },
+            "require": {
+                "ext-pcre": "*",
+                "php": ">=5.4.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "9.4.3"
+            },
+            "suggest": {
+                "ext-com": "On Windows"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Linfo\\": "src/Linfo"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Joe Gillotti",
+                    "email": "joe@joegillotti.com",
+                    "homepage": "http://joegillotti.com",
+                    "role": "Author"
+                }
+            ],
+            "description": "App and library for easily parsing and displaying system information of the host, like network/torrents/cpu/memory/usb/pci/sound cards/filesystems/raid array/ipmi/etc.",
+            "homepage": "http://github.com/jrgp/linfo",
+            "keywords": [
+                "CPU",
+                "health",
+                "linux",
+                "specs",
+                "system"
+            ],
+            "support": {
+                "issues": "https://github.com/jrgp/linfo/issues",
+                "source": "https://github.com/jrgp/linfo/tree/v4.0.8"
+            },
+            "time": "2023-08-09T20:09:20+00:00"
+        },
+        {
+            "name": "totten/lurkerlite",
+            "version": "1.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/totten/Lurker.git",
+                "reference": "a20c47142b486415b9117c76aa4c2117ff95b49a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/totten/Lurker/zipball/a20c47142b486415b9117c76aa4c2117ff95b49a",
+                "reference": "a20c47142b486415b9117c76aa4c2117ff95b49a",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.3.3"
+            },
+            "replace": {
+                "henrikbjorn/lurker": "*"
+            },
+            "suggest": {
+                "ext-inotify": ">=0.1.6"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-0": {
+                    "Lurker": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Konstantin Kudryashov",
+                    "email": "ever.zet@gmail.com"
+                },
+                {
+                    "name": "Yaroslav Kiliba",
+                    "email": "om.dattaya@gmail.com"
+                },
+                {
+                    "name": "Henrik Bjrnskov",
+                    "email": "henrik@bjrnskov.dk"
+                }
+            ],
+            "description": "Resource Watcher - Lightweight edition of henrikbjorn/lurker with no dependencies",
+            "keywords": [
+                "filesystem",
+                "resource",
+                "watching"
+            ],
+            "support": {
+                "source": "https://github.com/totten/Lurker/tree/1.3.0"
+            },
+            "time": "2020-09-01T10:01:01+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": [],
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.1"
+    },
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
+}

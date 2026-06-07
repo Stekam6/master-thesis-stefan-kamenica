@@ -1,0 +1,28 @@
+[package]
+name = "cargo_client"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Cargo registry (crates.io) client"
+documentation = "https://github.com/eternaltwin/eternaltwin"
+homepage = "https://github.com/eternaltwin/eternaltwin"
+repository = "https://github.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["cargo", "crates", "api"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait = "0.1.89"
+auto_impl = "1.3.0"
+chrono = { workspace = true }
+indexmap = { workspace = true }
+reqwest = { workspace = true, optional = true, default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0.219", features = ["derive"], optional = true }
+thiserror = { workspace = true }
+url = { version = "2.5.7", optional = true }
+
+[features]
+default = ["http"]
+serde = ["dep:serde", "chrono/serde", "indexmap/serde", "url/serde"]
+http = ["dep:reqwest", "serde", "url"]

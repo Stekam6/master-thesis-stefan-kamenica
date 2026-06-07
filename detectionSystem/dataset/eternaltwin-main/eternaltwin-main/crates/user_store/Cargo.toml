@@ -1,0 +1,33 @@
+[package]
+name = "eternaltwin_user_store"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Simple user service for Postgres (Rust)"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait = "0.1.89"
+eternaltwin_core = { version = "0.16.4", path = "../core", default-features = false, features = ["serde"] }
+opentelemetry = { workspace = true, features = ["trace"] }
+opentelemetry-semantic-conventions = { workspace = true, features = ["semconv_experimental"] }
+serde_json = { workspace = true, optional = true, default-features = false }
+sqlx = { workspace = true, optional = true, default-features = false, features = ["macros", "runtime-tokio-rustls", "uuid"] }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+eternaltwin_config = { version = "0.16.4", path = "../config" }
+eternaltwin_db_schema = { version = "0.16.4", path = "../db_schema" }
+serial_test = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[features]
+mem = []
+trace = []
+pg = ["dep:serde_json", "dep:sqlx", "eternaltwin_core/sqlx-postgres", "sqlx/json"]

@@ -1,0 +1,45 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "www.dinorpg.com",
+      "id": "481474",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "2586739",
+  "skills": [
+    "Colere",
+    "GriffesEnflammees",
+    "SouffleArdent",
+    "SangChaud",
+    "Furie",
+    "ChasseurDeGoupignon",
+    "ChasseurDeGeant",
+    "BouleDeFeu",
+    "AuraIncandescente",
+    "CoeurArdent",
+    "CouleeDeLave",
+    "Combustion",
+    "ChasseurDeDragon",
+    "Meteores",
+    "Torche",
+    "Endurance",
+    "Fouille",
+    "Croissance",
+    "ExpertEnFouille",
+    "Detective",
+    "Cocon",
+    "Archeologue",
+    "Mutation",
+    "PocheVentrale",
+    "Sumo",
+    "Celerite",
+    "CoupDouble",
+    "AttaqueEclair",
+    "PlanDeCarriere",
+    "Agilite",
+    "Invocateur",
+    "ChargeCornue"
+  ]
+}

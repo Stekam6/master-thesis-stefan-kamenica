@@ -1,0 +1,16 @@
+<ng-container [ngSwitch]="link.current !== null">
+  <div class="icon"><img src="assets/login-methods/dinoparc.png"/></div>
+  <h3>{{server}}</h3>
+  <ng-container *ngSwitchCase="true">
+    <div class="user">{{link.current.user.username}} ({{link.current.user.id}})</div>
+    <div class="actions">
+      <etwin-unlink-dinoparc-button [userId]="userId" [dinoparcServer]="link.current.user.server" [dinoparcUserId]="link.current.user.id"></etwin-unlink-dinoparc-button>
+    </div>
+  </ng-container>
+  <ng-container *ngSwitchDefault>
+    <div class="user">No linked account.</div>
+    <p>
+      Automated linking is no longer available. <a routerLink="/support" class="button">Contact support to link your account.</a>
+    </p>
+  </ng-container>
+</ng-container>

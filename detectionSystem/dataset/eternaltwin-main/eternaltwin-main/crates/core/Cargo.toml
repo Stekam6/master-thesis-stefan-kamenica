@@ -1,0 +1,48 @@
+[package]
+name = "eternaltwin_core"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Core crate for Eternal-Twin"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+arrayvec = "0.7.6"
+async-trait = "0.1.89"
+chrono = { workspace = true, features = ["now"] }
+eternaltwin_serde_tools = { version = "0.16.4", path = "../serde_tools", optional = true }
+futures = "0.3.31"
+getrandom = "0.3.3"
+hex = "0.4.3"
+itoa = "1.0.15"
+opentelemetry = { workspace = true, features = ["logs", "spec_unstable_logs_enabled", "metrics", "trace"] }
+opentelemetry_sdk = {workspace = true, features = ["logs", "spec_unstable_logs_enabled", "metrics", "trace"]}
+regex = "1.11.2"
+serde = { version = "1.0.219", optional = true, features = ["derive"] }
+serde_json = "1.0.143"
+sha2 = "0.10.9"
+sha3 = "0.10.8"
+sqlx = {  workspace = true, optional = true, default-features = false, features = ["macros", "chrono", "runtime-tokio-rustls", "uuid"] }
+thiserror = { workspace = true }
+tokio = { workspace = true, default-features = false, features = ["time", "sync", "macros"] }
+url = "2.5.7"
+uuid = { version = "1.18.1", default-features = false, features = ["v4"] }
+humantime = { version = "2.2.0", optional = true }
+dashmap = "6.1.0"
+xslice = "0.1.2"
+
+[features]
+serde = ["dep:eternaltwin_serde_tools", "dep:serde", "chrono/serde", "url/serde", "uuid/serde", "dep:humantime"]
+sqlx = ["dep:sqlx"]
+sqlx-postgres = ["sqlx", "sqlx/postgres"]
+sqlx-sqlite = ["sqlx", "sqlx/sqlite"]
+
+[dev-dependencies]
+hex = "0.4.3"
+tokio = { workspace = true, features = ["macros", "rt"] }

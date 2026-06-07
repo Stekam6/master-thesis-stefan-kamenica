@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true
+  },
+  "files": [],
+  "include": [],
+  "references": [
+    {
+      "path": "packages/core/src/test"
+    },
+    {
+      "path": "sdk/node/client/src/test"
+    },
+    {
+      "path": "sdk/node/sdk/src/test"
+    }
+  ]
+}

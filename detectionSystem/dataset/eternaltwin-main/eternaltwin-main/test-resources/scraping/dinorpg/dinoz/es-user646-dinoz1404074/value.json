@@ -1,0 +1,27 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "1404074",
+  "skills": [
+    "Colere",
+    "Carapace",
+    "Vignes",
+    "CanonAEau",
+    "Mutation",
+    "PocheVentrale",
+    "DoucheEcossaise",
+    "Acupuncture",
+    "Sumo",
+    "Sapeur",
+    "Cuisinier",
+    "Magasinier",
+    "Celerite",
+    "Agilite"
+  ]
+}

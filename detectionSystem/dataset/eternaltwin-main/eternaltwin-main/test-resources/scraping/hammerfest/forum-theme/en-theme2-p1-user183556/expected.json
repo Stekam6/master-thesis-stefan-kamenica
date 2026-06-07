@@ -1,0 +1,122 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hfest.net",
+      "id": "183556",
+      "username": "fabianh"
+    },
+    "tokens": 50
+  },
+  "page": {
+    "theme": {
+      "server": "hfest.net",
+      "id": "2",
+      "name": "Trainee's cavern",
+      "is_public": false
+    },
+    "sticky": [
+      {
+        "server": "hfest.net",
+        "id": "2",
+        "name": "Readme: How to get games",
+        "is_closed": true,
+        "author": {
+          "type": "HammerfestUser",
+          "server": "hfest.net",
+          "id": "2",
+          "username": "ayame"
+        },
+        "author_role": "Administrator",
+        "kind": "sticky",
+        "reply_count": 0
+      }
+    ],
+    "threads": {
+      "page1": 1,
+      "pages": 1,
+      "items": [
+        {
+          "server": "hfest.net",
+          "id": "30730",
+          "name": "Old 10",
+          "is_closed": true,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "74942",
+            "username": "electriczax"
+          },
+          "author_role": "Moderator",
+          "kind": "regular",
+          "latest_post_date": {
+            "month": 6,
+            "day": 7,
+            "weekday": 1
+          },
+          "reply_count": 0
+        },
+        {
+          "server": "hfest.net",
+          "id": "30728",
+          "name": "Old Wonders",
+          "is_closed": true,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "74942",
+            "username": "electriczax"
+          },
+          "author_role": "Moderator",
+          "kind": "regular",
+          "latest_post_date": {
+            "month": 6,
+            "day": 7,
+            "weekday": 1
+          },
+          "reply_count": 0
+        },
+        {
+          "server": "hfest.net",
+          "id": "30678",
+          "name": "10",
+          "is_closed": true,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "74942",
+            "username": "electriczax"
+          },
+          "author_role": "Moderator",
+          "kind": "regular",
+          "latest_post_date": {
+            "month": 6,
+            "day": 6,
+            "weekday": 7
+          },
+          "reply_count": 0
+        },
+        {
+          "server": "hfest.net",
+          "id": "30677",
+          "name": "Wonders",
+          "is_closed": true,
+          "author": {
+            "type": "HammerfestUser",
+            "server": "hfest.net",
+            "id": "74942",
+            "username": "electriczax"
+          },
+          "author_role": "Moderator",
+          "kind": "regular",
+          "latest_post_date": {
+            "month": 6,
+            "day": 6,
+            "weekday": 7
+          },
+          "reply_count": 0
+        }
+      ]
+    }
+  }
+}

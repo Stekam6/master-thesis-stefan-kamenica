@@ -1,0 +1,22 @@
+{
+  "session": null,
+  "profile": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hfest.net",
+      "id": "1",
+      "username": "yota"
+    },
+    "best_score": 1905,
+    "best_level": 11,
+    "has_carrot": false,
+    "season_score": 0,
+    "ladder_level": 0,
+    "hall_of_fame": null,
+    "items": [],
+    "quests": {
+      "6": "Pending",
+      "7": "Pending"
+    }
+  }
+}

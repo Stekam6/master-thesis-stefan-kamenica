@@ -1,0 +1,78 @@
+###############################################################################
+# Editor                                                                      #
+###############################################################################
+# JetBrains products (Webstorm, IntelliJ IDEA, ...)
+.idea/
+*.iml
+# Visual Studio Code
+.vscode
+
+###############################################################################
+# Build                                                                       #
+###############################################################################
+build/
+dist/
+/.nyc_output/
+coverage/
+typedoc/
+/packages/*/lib/
+/packages/*/main/
+/packages/*/target/
+/packages/*/test/
+/sdk/node/*/lib/
+/sdk/node/*/main/
+/sdk/node/*/target/
+/sdk/node/*/test/
+/packages/exe-*/*
+!/packages/exe-*/package.json
+!/packages/exe-*/index.d.mts
+!/packages/exe-*/index.mjs
+/crates/app/browser/*
+*.cache
+target
+
+###############################################################################
+# Dependencies                                                                #
+###############################################################################
+# Node dependencies directory
+node_modules/
+# Yarn without Zero-Installs
+# https://yarnpkg.com/advanced/qa#which-files-should-be-gitignored
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+###############################################################################
+# Local configuration                                                         #
+###############################################################################
+test-config.js
+tslint.json
+.env
+etwin.toml
+eternaltwin.toml
+*.local.toml
+db/scripts/grant.sql
+
+###############################################################################
+# Temporary files                                                             #
+###############################################################################
+*.log
+*.tmp
+tmp/
+logs/
+*.profraw
+hammerfest.json
+*.test.sqlite
+*.dev.sqlite
+
+###############################################################################
+# Other                                                                       #
+###############################################################################
+# Runtime data
+pids
+*.pid
+*.seed

@@ -1,0 +1,86 @@
+{
+  "env": {
+    "es2021": true
+  },
+  "plugins": [
+    "@typescript-eslint",
+    "simple-import-sort"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/eslint-recommended"
+  ],
+  "globals": {
+    "console": "readonly",
+    "describe": "readonly",
+    "it": "readonly",
+    "ChaiHttp": "readonly",
+    "Mocha": "readonly",
+    "NodeJS": "readonly",
+    "setTimeout": "readonly"
+  },
+  "ignorePatterns": [
+    "node_modules"
+  ],
+  "rules": {
+    "block-scoped-var": "error",
+    "curly": [
+      "error",
+      "all"
+    ],
+    "dot-location": [
+      "error",
+      "property"
+    ],
+    "eqeqeq": "error",
+    "indent": [
+      "error",
+      2,
+      {
+        "SwitchCase": 1
+      }
+    ],
+    "linebreak-style": [
+      "error",
+      "unix"
+    ],
+    "no-dupe-class-members": "off",
+    "no-duplicate-imports": "error",
+    "no-eval": "error",
+    "no-label-var": "error",
+    "no-redeclare": "off",
+    "no-tabs": "error",
+    "no-trailing-spaces": "error",
+    "no-unused-vars": "off",
+    "no-use-before-define": "off",
+    "no-var": "error",
+    "one-var-declaration-per-line": "error",
+    "quotes": [
+      "error",
+      "double"
+    ],
+    "semi": [
+      "error",
+      "always"
+    ],
+    "semi-spacing": [
+      "error",
+      {
+        "before": false,
+        "after": true
+      }
+    ],
+    "simple-import-sort/imports": "error",
+    "simple-import-sort/exports": "error",
+    "space-before-blocks": [
+      "error",
+      "always"
+    ],
+    "space-infix-ops": "error",
+    "unicode-bom": [
+      "error",
+      "never"
+    ]
+  }
+}

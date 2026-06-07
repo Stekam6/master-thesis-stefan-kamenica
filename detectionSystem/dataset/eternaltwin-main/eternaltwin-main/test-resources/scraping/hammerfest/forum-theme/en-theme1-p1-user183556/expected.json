@@ -1,0 +1,41 @@
+{
+  "session": {
+    "user": {
+      "type": "HammerfestUser",
+      "server": "hfest.net",
+      "id": "183556",
+      "username": "fabianh"
+    },
+    "tokens": 50
+  },
+  "page": {
+    "theme": {
+      "server": "hfest.net",
+      "id": "1",
+      "name": "Updates",
+      "is_public": false
+    },
+    "sticky": [
+      {
+        "server": "hfest.net",
+        "id": "1",
+        "name": "Welcome!",
+        "is_closed": true,
+        "author": {
+          "type": "HammerfestUser",
+          "server": "hfest.net",
+          "id": "2",
+          "username": "ayame"
+        },
+        "author_role": "Administrator",
+        "kind": "sticky",
+        "reply_count": 0
+      }
+    ],
+    "threads": {
+      "page1": 1,
+      "pages": 1,
+      "items": []
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "eternaltwin/test-server",
+  "version": "0.16.4",
+  "type": "library",
+  "description": "Eternaltwin as a test server for unit testing",
+  "license": "AGPL-3.0-or-later",
+  "authors": [
+    {
+      "name": "Eternaltwin",
+      "email": "contact@eternaltwin.org"
+    }
+  ],
+  "minimum-stability": "stable",
+  "scripts": {
+    "test": "phpunit --testdox test",
+    "publish": [
+      "@test",
+      "scripts/publish.sh"
+    ]
+  },
+  "require": {
+    "amphp/amp": "^3.1.1",
+    "amphp/process": "^2.0.3",
+    "eternaltwin/exe": "^0.16.4",
+    "php": ">=8.1"
+  },
+  "require-dev": {
+    "eternaltwin/etwin": "^0.10.0",
+    "phpunit/phpunit": "^10.0.19"
+  },
+  "autoload": {
+    "psr-4": {
+      "Eternaltwin\\TestServer\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "civicrm/composer-compile-plugin": true
+    }
+  },
+  "extra": {
+    "compile-whitelist": [
+      "eternaltwin/exe"
+    ]
+  }
+}

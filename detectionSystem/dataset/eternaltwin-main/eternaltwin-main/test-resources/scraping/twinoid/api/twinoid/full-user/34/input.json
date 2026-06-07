@@ -1,0 +1,157 @@
+{
+  "city": null,
+  "desc": null,
+  "like": {
+    "likes": 1,
+    "url": "http://twinoid.com/user/34"
+  },
+  "name": "poupi59640",
+  "locale": "fr",
+  "picture": null,
+  "sites": [
+    {
+      "link": "http://www.dinorpg.com/user/1200735",
+      "site": {
+        "id": 2
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1200735,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://www.hordes.fr#ghost/city?go=ghost/user?uid=559437",
+      "site": {
+        "id": 6
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 559437,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://muxxu.com/u/poupi59640_435267",
+      "site": {
+        "id": 10
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 435267
+    },
+    {
+      "link": "http://www.naturalchimie.com/user/79641",
+      "site": {
+        "id": 43
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 79641,
+      "stats": [
+        {
+          "icon": null,
+          "name": "Lieux visités",
+          "rare": 0,
+          "description": null,
+          "score": 7,
+          "id": "zone",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Réputation Audepint",
+          "rare": 0,
+          "description": null,
+          "score": 0,
+          "id": "repap",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Réputation Gemini",
+          "rare": 0,
+          "description": null,
+          "score": 0,
+          "id": "repgm",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Réputation Guilde",
+          "rare": 0,
+          "description": null,
+          "score": 0,
+          "id": "repgu",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Réputation Jeezara",
+          "rare": 0,
+          "description": null,
+          "score": 0,
+          "id": "repjz",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Réputation Shang-Kah",
+          "rare": 0,
+          "description": null,
+          "score": 0,
+          "id": "repsk",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Plus grande fortune jamais possédée",
+          "rare": 0,
+          "description": null,
+          "score": 10,
+          "id": "kubor",
+          "social": false
+        },
+        {
+          "icon": null,
+          "name": "Niveau atteint",
+          "rare": 0,
+          "description": null,
+          "score": 0,
+          "id": "xp",
+          "social": false
+        }
+      ],
+      "achievements": []
+    },
+    {
+      "link": "https://www.alphabounce.com/user/1179601",
+      "site": {
+        "id": 57
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 1179601,
+      "stats": [],
+      "achievements": []
+    },
+    {
+      "link": "http://www.kadokado.com/user/3225651",
+      "site": {
+        "id": 64
+      },
+      "npoints": null,
+      "points": null,
+      "realId": 3225651,
+      "stats": [],
+      "achievements": []
+    }
+  ],
+  "oldNames": [],
+  "id": 34,
+  "status": null,
+  "title": null,
+  "birthday": null,
+  "country": null,
+  "gender": null
+}

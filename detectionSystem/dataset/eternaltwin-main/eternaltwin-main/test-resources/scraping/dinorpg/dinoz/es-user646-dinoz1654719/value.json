@@ -1,0 +1,42 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "1654719",
+  "skills": [
+    "Colere",
+    "Furie",
+    "Carapace",
+    "Vignes",
+    "Sympathique",
+    "HeritageFaroe",
+    "EspritGorilloz",
+    "CanonAEau",
+    "Perception",
+    "Mutation",
+    "CoupsSournois",
+    "Gel",
+    "KarateSousMarin",
+    "PocheVentrale",
+    "DoucheEcossaise",
+    "GriffesEmpoisonnes",
+    "EntrainementSousMarin",
+    "Petrification",
+    "Sumo",
+    "Sapeur",
+    "Celerite",
+    "CoupDouble",
+    "Mistral",
+    "Tornade",
+    "VentVif",
+    "FormeVaporeuse",
+    "SouffleDeVie",
+    "Invocateur",
+    "CompetenceDouble"
+  ]
+}

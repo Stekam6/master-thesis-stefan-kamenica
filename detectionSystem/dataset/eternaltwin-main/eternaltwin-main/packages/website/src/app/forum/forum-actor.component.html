@@ -1,0 +1,8 @@
+<ng-container [ngSwitch]="actor.type">
+  <ng-container *ngSwitchCase="ObjectType.UserForumActor">
+    <etwin-user-link [user]="asUserForumActor(actor).user"></etwin-user-link>
+  </ng-container>
+  <ng-container *ngSwitchDefault>
+    <pre>{{actor | json}}</pre>
+  </ng-container>
+</ng-container>

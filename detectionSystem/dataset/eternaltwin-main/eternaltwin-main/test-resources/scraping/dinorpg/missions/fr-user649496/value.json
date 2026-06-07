@@ -1,0 +1,2413 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "www.dinorpg.com",
+      "id": "649496",
+      "display_name": "todo"
+    }
+  },
+  "dinoz": [
+    {
+      "id": "2589361",
+      "missions": {
+        "Chen": [
+          "Sos"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "SergentPepper": [
+          "LeParcoursDuCombattant",
+          "TerrainMine",
+          "LaDeMouktization",
+          "Linitiation",
+          "LeGantDeCapture"
+        ]
+      }
+    },
+    {
+      "id": "1072375",
+      "missions": {
+        "Chen": [
+          "Sos",
+          "LaTombeDeLarchidorogon",
+          "RechercheDingredient",
+          "VisiteAuxEnfants",
+          "SurLesTracesDeMorg"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper",
+          "LeRoiDeLaJungle",
+          "FaitesVosVoeux",
+          "UnCricPourLaForet",
+          "MonnaieDeSinge"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre",
+          "Lumiereeee"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience",
+          "MenaceDuMondeSombre"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur",
+          "Querelles",
+          "CommercePeuEquitable"
+        ],
+        "SergentPepper": [
+          "LeParcoursDuCombattant",
+          "TerrainMine",
+          "LaDeMouktization",
+          "Linitiation",
+          "LeGantDeCapture"
+        ],
+        "Skully": [
+          "InformationsPreliminaires",
+          "SurLesTracesDeMouldeur",
+          "MademoiselleBao",
+          "LesTouristesGenants",
+          "DesCrevettesAuNapalm",
+          "LesRetrouvaillages"
+        ],
+        "BureauDesRequetes": [
+          "OuvrirLaRoute",
+          "LaCaravaneOccidentale",
+          "ZesteDeScorpwink",
+          "SecuriserLaCroisee",
+          "LeVoleurGourmand",
+          "Vermifuge",
+          "OnRechercheSahalamiLeTrancheur",
+          "UnCollierBienMysterieux",
+          "OnRechercheTripouLeMou",
+          "OnRechercheBoukaneLintuable",
+          "OnRechercheCervelahLempoisonneur"
+        ],
+        "BaoBob": [
+          "LeCadeauDanniversaire",
+          "LeTrocDesIlesAtlanteinees",
+          "LaChasseALaKazkadine",
+          "LesAnguillozAuVinaigre",
+          "LaGrandeChasse",
+          "LeRallyeDesSardines",
+          "LeRallyeDesPoissons",
+          "LeRallyeDesRequins",
+          "LeRallyeDesBaleines",
+          "LeTourDeDinoland"
+        ],
+        "AlZaimeur": [
+          "LaFiestaDal",
+          "DesMergeuzSinonRien",
+          "Alcool",
+          "PermissionDeMinuit",
+          "ExcesDeMagnetisme"
+        ],
+        "Broc": [
+          "ExplosionDeBoulon",
+          "InventionAChaud"
+        ]
+      }
+    },
+    {
+      "id": "792445",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre",
+          "Lumiereeee"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "SergentPepper": [
+          "LeParcoursDuCombattant",
+          "TerrainMine",
+          "LaDeMouktization",
+          "Linitiation",
+          "LeGantDeCapture"
+        ],
+        "Skully": [
+          "InformationsPreliminaires",
+          "SurLesTracesDeMouldeur",
+          "MademoiselleBao"
+        ]
+      }
+    },
+    {
+      "id": "2589365",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "SergentPepper": [
+          "LeParcoursDuCombattant",
+          "TerrainMine",
+          "LaDeMouktization",
+          "Linitiation",
+          "LeGantDeCapture"
+        ],
+        "Skully": [
+          "InformationsPreliminaires",
+          "SurLesTracesDeMouldeur",
+          "MademoiselleBao"
+        ]
+      }
+    },
+    {
+      "id": "2010644",
+      "missions": {
+        "Chen": [
+          "Sos"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "SergentPepper": [
+          "LeParcoursDuCombattant",
+          "TerrainMine",
+          "LaDeMouktization",
+          "Linitiation",
+          "LeGantDeCapture"
+        ]
+      }
+    },
+    {
+      "id": "2589362",
+      "missions": {
+        "Chen": [
+          "Sos",
+          "LaTombeDeLarchidorogon"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "SergentPepper": [
+          "LeParcoursDuCombattant",
+          "TerrainMine",
+          "LaDeMouktization",
+          "Linitiation",
+          "LeGantDeCapture"
+        ]
+      }
+    },
+    {
+      "id": "2247237",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "UnEtrangeMonstre",
+          "LeChienPerdu",
+          "LesGeants",
+          "LexploitDuMois",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "LaDefenseDesForges",
+          "RituelRidicule",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Hieroglyphes",
+          "PigeonVoyageur",
+          "LeColisDisparu"
+        ],
+        "Cassandre": [
+          "PremierGeste",
+          "SecondGeste",
+          "TroisiemeGeste",
+          "QuatriemeGeste",
+          "CinquiemeGeste",
+          "SixiemeGeste"
+        ]
+      }
+    },
+    {
+      "id": "2420441",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "BureauDesRequetes": [
+          "OuvrirLaRoute",
+          "LeVoleurGourmand",
+          "LaCaravaneOccidentale",
+          "ZesteDeScorpwink",
+          "SecuriserLaCroisee",
+          "Vermifuge"
+        ]
+      }
+    },
+    {
+      "id": "2337238",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "Cartographie",
+          "Allergies",
+          "Remede",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LaChasseAuxLoups",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2227269",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "PapyJoe": [
+          "LeChienPerdu",
+          "DuPoissonFrais",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "BaoBob": [
+          "LeCadeauDanniversaire"
+        ]
+      }
+    },
+    {
+      "id": "1017902",
+      "missions": {
+        "Chen": [
+          "Sos",
+          "LaTombeDeLarchidorogon"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper",
+          "LeRoiDeLaJungle",
+          "FaitesVosVoeux",
+          "UnCricPourLaForet",
+          "MonnaieDeSinge"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "Skully": [
+          "InformationsPreliminaires",
+          "SurLesTracesDeMouldeur",
+          "MademoiselleBao"
+        ],
+        "AlZaimeur": [
+          "LaFiestaDal"
+        ],
+        "HommeLouche": [
+          "UnServiceLouche"
+        ]
+      }
+    },
+    {
+      "id": "1106800",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "LeChienPerdu",
+          "DuPoissonFrais",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1142532",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1164953",
+      "missions": {
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "LeChienPerdu",
+          "DuPoissonFrais",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1227551",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1281168",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1490818",
+      "missions": {
+        "Chen": [
+          "Sos",
+          "LaTombeDeLarchidorogon"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "BureauDesRequetes": [
+          "OuvrirLaRoute"
+        ]
+      }
+    },
+    {
+      "id": "1625117",
+      "missions": {
+        "Chen": [
+          "Sos",
+          "LaTombeDeLarchidorogon"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "UnEtrangeMonstre",
+          "LaLettreConfidentielle"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "Cassandre": [
+          "PremierGeste",
+          "SecondGeste"
+        ],
+        "BureauDesRequetes": [
+          "OuvrirLaRoute"
+        ]
+      }
+    },
+    {
+      "id": "1825608",
+      "missions": {
+        "Chen": [
+          "Sos",
+          "LaTombeDeLarchidorogon",
+          "RechercheDingredient",
+          "VisiteAuxEnfants",
+          "SurLesTracesDeMorg"
+        ],
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "UnEtrangeMonstre",
+          "LaLettreConfidentielle"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1826599",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte"
+        ],
+        "Gulom": [
+          "MenageAutourDuCamp",
+          "MaitreOuEstTu",
+          "LieuHante",
+          "TourSombre",
+          "Lumiereeee"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "UnEtrangeMonstre",
+          "LaLettreConfidentielle"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche",
+          "ProtegerLesIlesAtlanteinees",
+          "ReparerLesInstallationsDuLaboratoire",
+          "Pastafarisme",
+          "DeuxMillePiedsSousLeau",
+          "NouvelleExperience"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "1842566",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "UnEtrangeMonstre",
+          "LaLettreConfidentielle"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2111160",
+      "missions": {
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "CommercePeuEquitable",
+          "LeColisDisparu",
+          "RituelRidicule",
+          "Hieroglyphes"
+        ]
+      }
+    },
+    {
+      "id": "2301445",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet"
+        ],
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "NicolasMulot": [
+          "Cartographie",
+          "Allergies",
+          "Remede",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "Broc": [
+          "ExplosionDeBoulon",
+          "InventionAChaud"
+        ]
+      }
+    },
+    {
+      "id": "2329683",
+      "missions": {
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges"
+        ]
+      }
+    },
+    {
+      "id": "450519",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "NicolasMulot": [
+          "Cartographie",
+          "Allergies",
+          "Remede",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2384412",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2384747",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre"
+        ],
+        "ProfesseurHenderson": [
+          "ColmaterLaBreche"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2384999",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "MaitreZenit": [
+          "InfusionAFusion",
+          "LeCha",
+          "LAffrontement"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2429982",
+      "missions": {
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "RituelRidicule",
+          "CommercePeuEquitable",
+          "LeBarbecueDejante",
+          "LaDefenseDesForges",
+          "Hieroglyphes",
+          "PigeonVoyageur",
+          "LeColisDisparu"
+        ]
+      }
+    },
+    {
+      "id": "2502028",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "RituelRidicule",
+          "CommercePeuEquitable",
+          "Querelles"
+        ]
+      }
+    },
+    {
+      "id": "2502031",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "RituelRidicule",
+          "CommercePeuEquitable",
+          "Querelles"
+        ]
+      }
+    },
+    {
+      "id": "2502254",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "RituelRidicule",
+          "CommercePeuEquitable",
+          "Querelles"
+        ]
+      }
+    },
+    {
+      "id": "2591304",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper",
+          "LeRoiDeLaJungle",
+          "FaitesVosVoeux",
+          "UnCricPourLaForet",
+          "MonnaieDeSinge"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "BaoBob": [
+          "LeCadeauDanniversaire",
+          "LeTrocDesIlesAtlanteinees",
+          "LaChasseALaKazkadine",
+          "LesAnguillozAuVinaigre",
+          "LaGrandeChasse",
+          "LeRallyeDesSardines",
+          "LeRallyeDesPoissons",
+          "LeRallyeDesRequins",
+          "LeRallyeDesBaleines",
+          "LeTourDeDinoland"
+        ]
+      }
+    },
+    {
+      "id": "2592171",
+      "missions": {}
+    },
+    {
+      "id": "2592172",
+      "missions": {}
+    },
+    {
+      "id": "2592178",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper",
+          "LeRoiDeLaJungle",
+          "FaitesVosVoeux",
+          "UnCricPourLaForet",
+          "MonnaieDeSinge"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "BaoBob": [
+          "LeCadeauDanniversaire",
+          "LeTrocDesIlesAtlanteinees",
+          "LaChasseALaKazkadine",
+          "LesAnguillozAuVinaigre",
+          "LaGrandeChasse",
+          "LeRallyeDesSardines",
+          "LeRallyeDesPoissons",
+          "LeRallyeDesRequins",
+          "LeRallyeDesBaleines",
+          "LeTourDeDinoland"
+        ]
+      }
+    },
+    {
+      "id": "2592184",
+      "missions": {
+        "MadameX": [
+          "LaMaletteNoire",
+          "LeMarchandTraitre",
+          "LaCoursePoursuite",
+          "LesIlesCestKool",
+          "LeComplotAshpouk"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges"
+        ],
+        "BaoBob": [
+          "LeCadeauDanniversaire",
+          "LeTrocDesIlesAtlanteinees",
+          "LaChasseALaKazkadine"
+        ]
+      }
+    },
+    {
+      "id": "2592219",
+      "missions": {
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes"
+        ]
+      }
+    },
+    {
+      "id": "2592302",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LeRosierEnDanger",
+          "LaChasseAuxLoups",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2592303",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LeRosierEnDanger",
+          "LaChasseAuxLoups",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2592614",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LeRosierEnDanger",
+          "LaChasseAuxLoups",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants"
+        ],
+        "RhubarbapapaLeSage": [
+          "UnePetiteMousse",
+          "UnePetiteGoutteDether",
+          "EclatDeMagnetite",
+          "QuestDevenuDinoland",
+          "Meditation",
+          "CombatDeLesprit"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ]
+      }
+    },
+    {
+      "id": "2592319",
+      "missions": {}
+    },
+    {
+      "id": "2592141",
+      "missions": {
+        "DianKorgsey": [
+          "CommeUnKorgonDansLeau",
+          "KorgonsDuNordKorgonsDuSud",
+          "SteakDeBois",
+          "RivalitesKorgons"
+        ],
+        "GardienDeLaForet": [
+          "LeGardienDeLaForet",
+          "LaMainVerte",
+          "PermisDeCouper",
+          "LeRoiDeLaJungle",
+          "FaitesVosVoeux",
+          "UnCricPourLaForet",
+          "MonnaieDeSinge"
+        ],
+        "MaitreElementaire": [
+          "LesCoursesDuMaitre",
+          "Lecon1LaFoudre",
+          "Lecon2LeFeu",
+          "Lecon3LeBois",
+          "Lecon4Lair",
+          "Lecon5Leau"
+        ],
+        "NicolasMulot": [
+          "LaRouteDuGrandPeril",
+          "Allergies",
+          "Remede",
+          "Cartographie",
+          "KitDeLAventurier"
+        ],
+        "PapyJoe": [
+          "DuPoissonFrais",
+          "LeChienPerdu",
+          "LesGoupignonsDesCollines",
+          "LaChasseAuxLoups",
+          "LeRosierEnDanger",
+          "LeLivreDeRecettes",
+          "LesTimbres",
+          "LaLettreConfidentielle",
+          "UnEtrangeMonstre",
+          "LesGeants",
+          "LexploitDuMois"
+        ],
+        "RodeurEtrange": [
+          "LeRizAmnesique",
+          "LesDinozSombres"
+        ],
+        "ShamanMou": [
+          "LaMiseALepreuve",
+          "Lepouvantarchelion",
+          "AuFeu",
+          "LeBarbecueDejante",
+          "Querelles",
+          "LaDefenseDesForges",
+          "LeColisDisparu",
+          "CommercePeuEquitable",
+          "RituelRidicule",
+          "Hieroglyphes",
+          "PigeonVoyageur"
+        ],
+        "BaoBob": [
+          "LeCadeauDanniversaire",
+          "LeTrocDesIlesAtlanteinees",
+          "LaChasseALaKazkadine",
+          "LesAnguillozAuVinaigre",
+          "LaGrandeChasse",
+          "LeRallyeDesSardines",
+          "LeRallyeDesPoissons",
+          "LeRallyeDesRequins",
+          "LeRallyeDesBaleines",
+          "LeTourDeDinoland"
+        ]
+      }
+    }
+  ]
+}

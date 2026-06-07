@@ -1,0 +1,29 @@
+import { TsEnumType } from "kryo/ts-enum";
+
+/**
+ * Tag identifying the object types.
+ *
+ * It helps with discriminated unions and reflection.
+ */
+export enum ObjectType {
+  Announcement,
+  ClientForumActor,
+  DinoparcDinoz,
+  DinoparcUser,
+  ForumPost,
+  ForumPostRevision,
+  ForumSection,
+  ForumThread,
+  HammerfestUser,
+  OauthClient,
+  RoleForumActor,
+  TwinoidUser,
+  TwinoidSite,
+  TwinoidSiteUser,
+  User,
+  UserForumActor,
+}
+
+export const $ObjectType: TsEnumType<ObjectType> = new TsEnumType<ObjectType>({
+  enum: ObjectType,
+});

@@ -1,0 +1,23 @@
+[package]
+name = "eternaltwin_squirrel"
+version = "0.16.4"
+authors = ["Charles Samborski <demurgos@demurgos.net>"]
+description = "Manager for SQL schemas"
+documentation = "https://gitlab.com/eternaltwin/eternaltwin"
+homepage = "https://gitlab.com/eternaltwin/eternaltwin"
+repository = "https://gitlab.com/eternaltwin/eternaltwin"
+readme = "./README.md"
+keywords = ["etwin"]
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+futures-util = "0.3.31"
+include_dir = "0.7.4"
+petgraph = "0.8.2"
+regex = "1.11.2"
+serde = { version = "1.0.219", default-features = false, features = ["derive"] }
+sqlx = { workspace = true, default-features = false, features = ["postgres", "runtime-tokio-rustls", "macros"] }
+thiserror = { workspace = true }
+tokio = "1.47.1"

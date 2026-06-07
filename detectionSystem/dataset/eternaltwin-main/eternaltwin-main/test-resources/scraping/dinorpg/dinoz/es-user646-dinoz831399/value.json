@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "user": {
+      "type": "DinorpgUser",
+      "server": "es.dinorpg.com",
+      "id": "646",
+      "display_name": "todo"
+    }
+  },
+  "dinoz_id": "831399",
+  "skills": [
+    "Colere",
+    "Carapace",
+    "CanonAEau",
+    "Mutation",
+    "PocheVentrale",
+    "Gel",
+    "KarateSousMarin",
+    "DoucheEcossaise",
+    "Sumo",
+    "ZeroAbsolu",
+    "GriffesEmpoisonnes",
+    "CloneAqueux",
+    "Petrification",
+    "RayonKaarSher",
+    "Focus",
+    "Celerite",
+    "CoupDouble",
+    "AttaqueEclair",
+    "Embuche",
+    "PlanDeCarriere",
+    "Strategie",
+    "Envol",
+    "Cueillette",
+    "OeilDeLynx",
+    "NuageToxique",
+    "HalineFetive"
+  ]
+}
