@@ -17,7 +17,6 @@ decisions
 /.junie
 detection-results.xlsx
 dependency-reduced-pom.xml
-sbom-output.json
 dynamic-detection-results.xlsx
 light-dynamic-detection-results.xlsx
 detection-results.csv
