@@ -3,6 +3,10 @@ x-detector: &detector
     context: .
     dockerfile: docker/Dockerfile
   image: thesis/detection-system:latest
+  user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+  environment:
+    HOME: /tmp
+    XDG_CACHE_HOME: /tmp/.cache
   volumes:
     - ./dataset:/data:ro
     - ./results:/results

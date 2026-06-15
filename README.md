@@ -24,6 +24,13 @@ docker compose build
 
 This builds a single image `thesis/detection-system:latest`. Future runs re-use it.
 
+
+### Set up permissions (only for Linux/MacOS/WSL)
+
+`echo "DOCKER_UID=$(id -u)" > .env`
+
+`echo "DOCKER_GID=$(id -g)" >> .env`
+
 ### Running a detector
 
 Every service is invoked with `docker compose run <service> [args]`. The
@@ -95,24 +102,20 @@ This produces `target\detectionSystem-1.0-SNAPSHOT-all.jar` (Shade-JAR with all 
 
 ```powershell
 # Default (cache lookup only)
-java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main `
-  --cache-mode=lookup
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cache-mode=lookup
 
 # With verbose output and cache recording
-java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main `
-  --cache-mode=record --verbose
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cache-mode=record --verbose
 ```
 
 ### Step 3 – Run the Dynamic Detector
 
 ```powershell
 # Hybrid (full) – default
-java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher `
-  --mode=full
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher --mode=full
 
 # Light
-java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher `
-  --mode=light --verbose
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher --mode=light
 ```
 
 ### Step 4 – Run Evaluation standalone
