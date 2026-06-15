@@ -79,6 +79,7 @@ on `--cache-mode` (see Options below).
 
 - Java 21 installed and on `PATH`.
 - Maven installed (or use the `mvnw` wrapper).
+- Syft installed (check [documentation](https://github.com/anchore/syft))
 - Working directory: `detectionSystem/`.
 
 ### Step 1 – Build (Fat-JAR)
@@ -197,13 +198,14 @@ see [`dataset/Dataset_README.md`](detectionSystem/dataset/Dataset_README.md).
 - `static-detector --cache-mode=record` populates / updates it on cache misses.
 - `static-detector --cache-mode=lookup` (default) only reads it; misses return
   `N/A` instead of triggering live API calls.
-- `static-detector --cache-mode=off` ignores it completely.
+- `static-detector --cache-mode=off` ignores it completely, running always live API calls.
 - Loading order in `JsonFileCache` is: explicit `--cache-file=` /
   `CACHE_FILE` → `cache/dependency-classification-cache.json` relative to the
   working directory → empty cache (file is created on first `flush`).
 
-Delete the file (`Remove-Item cache\dependency-classification-cache.json`) if
-you want a guaranteed-clean run.
+For a clean run:
+- delete the file and use `--cache-mode=record` to re-populate it from scratch.
+- or use `--cache-mode=off`.
 
 ---
 
