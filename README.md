@@ -154,7 +154,7 @@ code default**. CLI uses the `--flag=value` form.
 
 | CLI flag | Env var | Values | Default | Effect |
 |---|---|---|---|---|
-| `--cache-mode=<mode>` | `CACHE_MODE` | `lookup`, `record`, `off` | `lookup` | Cache behaviour for the classifier. `lookup` reads only (cache miss → `N/A`). `record` reads and writes (cache miss → live API + cache update). `off` bypasses the cache entirely. |
+| `--cache-mode=<mode>` | `CACHE_MODE` | `lookup`, `record`, `off` | `lookup` | Cache behaviour for the classifier. `lookup` reads only (cache miss → `N/A`). In this mode, every miss is reported on STDERR with project context (`[CACHE-MISS][project=...]`), and a final `[CACHE LOOKUP REPORT]` summary lists all misses grouped per project — re-run with `--cache-mode=record` to refresh the cache file. `record` reads and writes (cache miss → live API + cache update). `off` bypasses the cache entirely. |
 | `--cache-file=<path>` | `CACHE_FILE` | any path | `cache/dependency-classification-cache.json` (relative to the working directory, i.e. `/app/cache/...` in the container) | Explicit path to the JSON cache file. |
 | `--verbose` / `-v` | — | flag | `false` | Prints per-project summary details. Note: the deeper debug logging blocks in `Main.java` are commented out by default. |
 

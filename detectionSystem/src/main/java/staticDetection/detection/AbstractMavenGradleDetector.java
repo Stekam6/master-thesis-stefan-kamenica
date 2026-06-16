@@ -115,6 +115,8 @@ public abstract class AbstractMavenGradleDetector implements PlatformDetector {
             case LOOKUP: {
                 Optional<VersionType> hit = cache.get(registry, depName, declaredVersion);
                 if (hit.isPresent()) return hit.get();
+                // Always record lookup misses so the run produces a visible report.
+                staticDetection.cache.CacheMissTracker.record(registry, depName, declaredVersion);
                 if (unknownLoggingEnabled) {
                     System.out.println("[CACHE-MISS] " + registry + " " + depName + "@" + declaredVersion + " -> UNKNOWN (lookup mode)");
                 }

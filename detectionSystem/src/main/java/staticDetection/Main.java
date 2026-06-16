@@ -2,6 +2,8 @@ package staticDetection;
 
 import dynamicDetection.detection.PluginFilter;
 import evaluation.EvaluationMain;
+import staticDetection.cache.CacheMissTracker;
+import staticDetection.cache.CacheMode;
 import staticDetection.cli.StaticDetectorCliOptions;
 import staticDetection.detection.*;
 import staticDetection.reporting.CsvExporter;
@@ -15,7 +17,9 @@ import staticDetection.parsing.*;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -65,9 +69,17 @@ public class Main {
         pluginFilter.initialize(files);
         DetectorGateway gateway = new DetectorGateway(pluginFilter);
         List<DetectionResult> results = new ArrayList<>();
+        // Cache misses grouped per top-level source project (LOOKUP mode only).
+        Map<String, List<CacheMissTracker.Miss>> missesByProject = new LinkedHashMap<>();
 
         for (Path file : files) {
             System.out.println("Processing file: " + file.getFileName());
+            Path relativePath = Path.of(folderPath).relativize(file);
+            String sourceProject = relativePath.getName(0).toString();
+            String projectFolder = relativePath.getNameCount() > 2
+                    ? relativePath.getParent().getFileName().toString()
+                    : sourceProject;
+
             for (BuildFileParser parser : parsers) {
                 if (parser.supports(file)) {
                     List<Dependency> dependencies = parser.parse(file);
@@ -76,13 +88,20 @@ public class Main {
                         if (type == null) {
                             continue;
                         }
-                        Path relativePath = Path.of(folderPath).relativize(file);
-                        String sourceProject = relativePath.getName(0).toString();
-                        String projectFolder = relativePath.getNameCount() > 2
-                                ? relativePath.getParent().getFileName().toString()
-                                : sourceProject;
                         results.add(new DetectionResult(d, type, file.getFileName().toString(), sourceProject, projectFolder));
                     }
+                }
+            }
+
+            // Drain any cache misses recorded while processing this file and report them immediately with the project context.
+            if (options.cacheMode() == CacheMode.LOOKUP) {
+                List<CacheMissTracker.Miss> pending = CacheMissTracker.drainPending();
+                if (!pending.isEmpty()) {
+                    for (CacheMissTracker.Miss m : pending) {
+                        System.err.println("[CACHE-MISS][project=" + sourceProject + "][file="
+                                + file.getFileName() + "] " + m + " -> N/A (lookup mode)");
+                    }
+                    missesByProject.computeIfAbsent(sourceProject, k -> new ArrayList<>()).addAll(pending);
                 }
             }
         }
@@ -104,6 +123,11 @@ public class Main {
 
         // Run automatic evaluation against ground-truth files (if present)
         EvaluationMain.runFor("static");
+
+        // Final aggregated cache-miss report (only meaningful in LOOKUP mode).
+        if (options.cacheMode() == CacheMode.LOOKUP) {
+            CacheMissTracker.printReport(missesByProject);
+        }
     }
 
 }
