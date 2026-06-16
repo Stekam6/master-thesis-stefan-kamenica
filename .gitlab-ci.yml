@@ -217,3 +217,11 @@ test:evaluation-EvaluationService:
     - mvn test -Dtest=EvaluationServiceTest
   dependencies:
     - build
+test:staticDetection-cacheMissTrackerTest:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=cacheMissTrackerTest
+  dependencies:
+    - build
