@@ -96,16 +96,18 @@ cd detectionSystem
 mvn package -DskipTests
 ```
 
-This produces `target\detectionSystem-1.0-SNAPSHOT-all.jar` (Shade-JAR with all dependencies).
+This produces `target/detectionSystem-1.0-SNAPSHOT-all.jar` (Shade-JAR with all dependencies).
 
 ### Step 2 – Run the Static Detector
 
 ```powershell
 # Default (cache lookup only)
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cache-mode=lookup
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cache-mode=lookup
 
 # With verbose output and cache recording
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cache-mode=record --verbose
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cache-mode=record --verbose
 ```
 
 ### Step 3 – Run the Dynamic Detector
@@ -113,9 +115,13 @@ java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar staticDetection.Main --cach
 ```powershell
 # Hybrid (full) – default
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher --mode=full
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher --mode=full
+
 
 # Light
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher --mode=light
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLauncher --mode=light
+
 ```
 
 ### Step 4 – Run Evaluation standalone
@@ -124,13 +130,17 @@ java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar dynamicDetection.DetectorLa
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain static
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain full
 java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain light
+
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain static
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain full
+java -cp target/detectionSystem-1.0-SNAPSHOT-all.jar evaluation.EvaluationMain light
 ```
 
 ### Notes for local runs
 
 - **Dataset path**: The detectors look for `dataset/` relative to the working directory. Starting from `detectionSystem/` is correct.
 - **Results path**: Outputs are written to `results/` relative to the working directory.
-- **Cache**: `cache\dependency-classification-cache.json` is read/written relative to the working directory.
+- **Cache**: `cache\dependency-classification-cache.json` or `cache/dependency-classification-cache.json` is read/written relative to the working directory.
 
 
 ---

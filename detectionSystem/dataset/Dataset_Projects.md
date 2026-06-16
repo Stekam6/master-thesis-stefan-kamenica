@@ -1,6 +1,12 @@
+All test projects have been cloned into dedicated GitLab and GitHub repositories. Each project is maintained in its own branch, with the necessary pipeline modifications already applied.
+
+GitLab Repository: https://gitlab.com/Stekam6/dataset-stefan-kamenica <br>
+GitHub Repository: https://github.com/Stekam6/Dataset-Stefan-Kamenica
+
 ### **Project ID:1**
 
-https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/pdftk-java
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/pdftk-java <br>
+Commit hash from which the sbom was created: 38fbcbe41b82b39e791f56a8b0744a55a4311080
 
 <b>Changes applied to the pipeline: </b>
 * Replaced the container image `openjdk:11` with `eclipse-temurin:11` in the `.ant-job` job because the original image was no longer available.
@@ -15,7 +21,8 @@ _Relevant jobs: gradle_
 
 ### **Project ID:3**
 
-https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/fmd-server
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/fmd-server <br>
+Commit hash from which the sbom was created: 695c362a7a3dda4bb44a6ae06ec5d476a580ca9a
 
 <b>Changes applied to the pipeline: </b>
 * Added `-web/node_modules/` and `web/pnpm-lock.yaml` to the artifacts of the web:build job.
@@ -30,7 +37,8 @@ installs:
 
 _Relevant job: web:build_
 ### **Project ID:4**
-https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/isleward
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/isleward <br>
+Commit hash from which the sbom was created: 1c0c41a6dc8692ba8e2bba612fce52c9ba5039e9
 
 <b>Changes applied to the pipeline: </b>
 * Deleted `only` tags from lint-client and lint-server jobs.
@@ -42,7 +50,8 @@ The repository contains multiple `package.json` files installed in the `lint-cli
 
 _relevant jobs: lint-client, lint-server_
 ### **Project ID:5**
-https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/phonetrack-android
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/phonetrack-android <br>
+Commit hash from which the sbom was created: bd42a2cc11c640c343323b73b9c74db2cdbac1e8
 
 <b>Changes applied to the pipeline: </b>
 * Commented out 'only: refs:' from the .yml file to get all jobs running in one branch
@@ -61,7 +70,8 @@ Therefore, they are commented out.
 
 _relevant jobs: assembleDevDebug_
 ### **Project ID:6**
-https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/eternaltwin
+https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/eternaltwin <br>
+Commit hash from which the sbom was created: f51a9e8206cfb767c3d967720597ae0ad308204b
 
 <b>Changes applied to the pipeline: </b>
 * Added artifact paths to `build` job:
@@ -81,7 +91,8 @@ All other jobs either install the same Node dependencies (lint, test-rust, test-
 
 _relevant jobs: build_
 ### **Project ID:7**
-https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/g-helper
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/g-helper <br>
+Commit hash from which the sbom was created: 78dd9476a2dbf86d701b903fcdb2b0cec00f6710
 
 <b>Changes applied to the pipeline: </b>
 * Renamed the relevant workflow file to `g-helper-release.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
@@ -95,7 +106,8 @@ and the `Run workflow` button triggers the real pipeline in the project branch.
 
 _relevant workflow file: g-helper-release.yml_
 ### **Project ID:8**
-https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/UniTask
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/UniTask <br>
+Commit hash from which the sbom was created: c86d310806e9986c95862f2a9d20214c8501af18
 
 <b>Changes applied to the pipeline: </b>
 * Renamed the workflow file to `UniTask-Build-Debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
@@ -108,7 +120,8 @@ and the `Run workflow` button triggers the real pipeline in the project branch.
   
 _relevant workflow file: unitask-build-debug.yaml_
 ### **Project ID:9**
-https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/AutoMapper
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/AutoMapper <br>
+Commit hash from which the sbom was created: 39b714456f8497e1bf03c05ec9e2e3ade49c744f
 
 <b>Changes applied to the pipeline: </b>
 * Renamed the workflow file to `AutoMapper-ci.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
@@ -120,7 +133,8 @@ https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/AutoMapper
 
 _relevant workflow file: AutoMapper-ci.yml_
 ### **Project ID:11**
-https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/gpt-academic
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/gpt-academic <br>
+Commit hash from which the sbom was created: 647eb3ed2525c04adf1a20e955506709168f7c79
 
 <b>Changes applied to the pipeline: </b>
 
@@ -133,7 +147,8 @@ relevant workflow file: .github/workflows/conda-pack-windows.yml
 
 _relevant workflow file: gpt-academic-conda-pack-windows.yml_
 ### **Project ID:12**
-https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/xxl-job
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/xxl-job <br>
+Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a921911660408
 
 <b>Changes applied to the pipeline: </b>
 
@@ -147,7 +162,8 @@ https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/xxl-job
 
 _relevant workflow file: xxl-job-maven.yml_
 ### **Project ID:13**
-https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/public-apis
+https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/public-apis <br>
+Commit hash from which the sbom was created: c3f80cc6534ab959f15b08912280bca3f4d0eb63
 
 <b>Changes applied to the pipeline: </b>
 
