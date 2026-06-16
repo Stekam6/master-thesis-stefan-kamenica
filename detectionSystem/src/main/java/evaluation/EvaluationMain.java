@@ -22,7 +22,7 @@ public final class EvaluationMain {
 
     // Detector type → produced result CSV in the project root
     private static final Map<String, String> DETECTOR_CSV = Map.of(
-            "static",  "detection-results.csv",
+            "static",  "static-detection-results.csv",
             "full", "dynamic-detection-results.csv",
             "light",   "light-dynamic-detection-results.csv"
     );

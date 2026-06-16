@@ -87,12 +87,12 @@ public class Main {
             }
         }
 
-        String outputPath = resultsDir.resolve("detection-results.xlsx").toString();
+        String outputPath = resultsDir.resolve("static-detection-results.xlsx").toString();
         ExcelExporter exporter = new ExcelExporter();
         exporter.export(results, outputPath);
         System.out.println("Results exported to " + outputPath);
 
-        String csvOutputPath = resultsDir.resolve("detection-results.csv").toString();
+        String csvOutputPath = resultsDir.resolve("static-detection-results.csv").toString();
         new CsvExporter().export(results, csvOutputPath);
         System.out.println("Results exported to " + csvOutputPath);
 

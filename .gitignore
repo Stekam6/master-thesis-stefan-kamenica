@@ -15,11 +15,11 @@ textFile
 /detectionSystem/target/
 decisions
 /.junie
-detection-results.xlsx
+static-detection-results.xlsx
 dependency-reduced-pom.xml
 dynamic-detection-results.xlsx
 light-dynamic-detection-results.xlsx
-detection-results.csv
+static-detection-results.csv
 dynamic-detection-results.csv
 light-dynamic-detection-results.csv
 evaluation-results-static.xlsx

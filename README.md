@@ -69,7 +69,7 @@ After a run, the bind-mounted host folders contain the following artefacts:
 
 | Service | Files written under `results/` |
 |---|---|
-| `static-detector` | `detection-results.xlsx`, `detection-results.csv`, `evaluation-results-static.{xlsx,csv}` |
+| `static-detector` | `static-detection-results.{xlsx,csv}`, `evaluation-results-static.{xlsx,csv}` |
 | `dynamic-detector --mode=full` | `dynamic-detection-results.{xlsx,csv}`, `evaluation-results-full.{xlsx,csv}` |
 | `dynamic-detector --mode=light` | `light-dynamic-detection-results.{xlsx,csv}`, `evaluation-results-light.{xlsx,csv}` |
 | `evaluation <type>` | `evaluation-results-<type>.{xlsx,csv}` (re-reads the matching detector CSV) |
