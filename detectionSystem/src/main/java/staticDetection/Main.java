@@ -73,7 +73,7 @@ public class Main {
         Map<String, List<CacheMissTracker.Miss>> missesByProject = new LinkedHashMap<>();
 
         for (Path file : files) {
-            System.out.println("Processing file: " + file.getFileName());
+            if (verbose) System.out.println("Processing file: " + file.getFileName());
             Path relativePath = Path.of(folderPath).relativize(file);
             String sourceProject = relativePath.getName(0).toString();
             String projectFolder = relativePath.getNameCount() > 2
