@@ -10,9 +10,10 @@ import staticDetection.model.VersionType;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
+import java.util.Set;
 
 public class LightDynamicDetector {
 
@@ -76,8 +77,10 @@ public class LightDynamicDetector {
     }
 
 
-     // Original line-based heuristic used for every non-pom.xml build file.
-     // Behaviour is unchanged compared to the previous implementation.
+     // Candidate-based heuristic used for every non-pom.xml build file.
+     // Direction "build file -> SBOM": instead of projecting every SBOM entry onto
+     // the file text, now first extract the dependency candidates that are actually declared in the
+     // file and only keep those that resolve to an installed SBOM component.
     private void detectLineBased(
             Path file,
             List<String> lines,
@@ -85,35 +88,39 @@ public class LightDynamicDetector {
             Path projectRoot,
             List<DynamicDetectionResult> results
     ) {
-        for (Map.Entry<String, String> installed : installedVersionsByName.entrySet()) {
-            String name = installed.getKey();
-            String installedVersion = installed.getValue();
-            if (name == null || name.isBlank()) continue;
+        BuildFileType buildFileType = BuildFileTypeResolver.inferBuildFileType(file);
+        List<DependencyTokenExtractor.Candidate> candidates =
+                DependencyTokenExtractor.extract(buildFileType, lines);
 
-            Pattern namePattern = VersionTokenExtractor.isolatedPattern(name);
-            int colonIdx = name.indexOf(':');
-            Pattern artifactPattern = (colonIdx > 0 && colonIdx < name.length() - 1)
-                    ? VersionTokenExtractor.isolatedPattern(name.substring(colonIdx + 1))
-                    : null;
+        // De-duplicate within a file: the same declared dependency must not yield
+        // multiple result rows (e.g. a token appearing on several lines).
+        Set<String> emittedNames = new HashSet<>();
 
-            boolean nameFoundInFile = false;
-            String fileDeclaredVersion = "";
-            for (String line : lines) {
-                boolean matches = namePattern.matcher(line).find()
-                        || (artifactPattern != null && artifactPattern.matcher(line).find());
-                if (!matches) continue;
+        for (DependencyTokenExtractor.Candidate candidate : candidates) {
+            String primary = candidate.primaryName();
+            if (primary == null || primary.isBlank()) continue;
 
-                nameFoundInFile = true;
-                String extracted = VersionTokenExtractor.extractVersion(line, name);
-                if (extracted != null && fileDeclaredVersion.isEmpty()) {
-                    fileDeclaredVersion = extracted;
-                }
+            // Resolve the candidate against the installed SBOM components.
+            // Try the primary key first (e.g. "group:artifact" or npm name), then
+            // the optional fallback (e.g. artifactId only) as in detectPomXml.
+            String matchedName = null;
+            String installedVersion = null;
+            if (installedVersionsByName.containsKey(primary)) {
+                matchedName = primary;
+                installedVersion = installedVersionsByName.get(primary);
+            } else if (candidate.fallbackName() != null
+                    && installedVersionsByName.containsKey(candidate.fallbackName())) {
+                matchedName = candidate.fallbackName();
+                installedVersion = installedVersionsByName.get(candidate.fallbackName());
             }
 
-            if (!nameFoundInFile) continue;
+            // No SBOM hit -> the candidate is not an installed dependency: drop it.
+            if (matchedName == null) continue;
+            if (!emittedNames.add(matchedName)) continue;
 
-            VersionType fileType = classify(name, fileDeclaredVersion, installedVersion);
-            results.add(buildResult(name, installedVersion, fileType, fileDeclaredVersion, file, projectRoot));
+            String declaredVersion = candidate.declaredVersion();
+            VersionType fileType = classify(matchedName, declaredVersion, installedVersion);
+            results.add(buildResult(matchedName, installedVersion, fileType, declaredVersion, file, projectRoot));
         }
     }
 

@@ -225,3 +225,11 @@ test:staticDetection-cacheMissTrackerTest:
     - mvn test -Dtest=CacheMissTrackerTest
   dependencies:
     - build
+test:dynamicDetection-DependencyTokenExtractorTest:
+  stage: test
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - cd detectionSystem
+    - mvn test -Dtest=DependencyTokenExtractorTest
+  dependencies:
+    - build

@@ -381,6 +381,120 @@ class LightDynamicDetectorTest {
     }
 
     @Test
+    void doesNotProjectSbomEntriesThatAreOnlySubstringsOfYamlWords(@TempDir Path tmp) throws IOException {
+        Path yaml = tmp.resolve(".gitlab-ci.yml");
+        Files.writeString(yaml, """
+                jobname:
+                  script:
+                    - deployment
+                    - buildkit
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(yaml),
+                Map.of(
+                        // each name is only a substring of a whole word above
+                        "build", "1.0.0",
+                        "deploy", "2.0.0"
+                ),
+                tmp.toString()
+        );
+
+        assertTrue(results.isEmpty(),
+                "SBOM names that are only substrings of YAML words must not be reported");
+    }
+
+    @Test
+    void detectsYamlTokenThatResolvesToSbomEntry(@TempDir Path tmp) throws IOException {
+        // Recall check: a real dependency coordinate present in a YAML file and in
+        // the SBOM must still be detected after reversing the matching direction.
+        Path yaml = tmp.resolve(".gitlab-ci.yml");
+        Files.writeString(yaml, """
+                image: com.xuxueli:xxl-job-admin:2.4.0
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(yaml),
+                Map.of("com.xuxueli:xxl-job-admin", "2.4.0"),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size());
+        assertEquals("com.xuxueli:xxl-job-admin", results.get(0).declaredDependency().getName());
+    }
+
+    @Test
+    void packageJsonOnlyReportsDeclaredDependenciesAndIgnoresOtherSbomEntries(@TempDir Path tmp) throws IOException {
+        Path packageJson = tmp.resolve("package.json");
+        Files.writeString(packageJson, """
+                {
+                  "dependencies": {
+                    "react": "19.1.1"
+                  }
+                }
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(packageJson),
+                Map.of(
+                        "react", "19.1.1",
+                        // present in the SBOM but not declared in this build file
+                        "lodash", "4.17.21",
+                        "@angular/core", "17.0.0"
+                ),
+                tmp.toString()
+        );
+
+        assertEquals(1, results.size(),
+                "only the declared dependency must be reported, not unrelated SBOM entries");
+        assertEquals("react", results.get(0).declaredDependency().getName());
+    }
+
+    @Test
+    void doesNotReportSbomEntriesForYarnrcConfigFile(@TempDir Path tmp) throws IOException {
+        Path yarnrc = tmp.resolve(".yarnrc.yml");
+        Files.writeString(yarnrc, """
+                nodeLinker: node-modules
+                yarnPath: .yarn/releases/yarn-4.0.0.cjs
+                enableTelemetry: false
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(yarnrc),
+                Map.of(
+                        "@angular/core", "17.0.0",
+                        "@angular/common", "17.0.0"
+                ),
+                tmp.toString()
+        );
+
+        assertTrue(results.isEmpty(),
+                "SBOM names absent as whole tokens in .yarnrc.yml must not be reported");
+    }
+
+    @Test
+    void doesNotReportSbomEntriesForMkdocsConfigFile(@TempDir Path tmp) throws IOException {
+        // Regression for the original "mkdocs.yml -> sphinx" false positive.
+        Path mkdocs = tmp.resolve("mkdocs.yml");
+        Files.writeString(mkdocs, """
+                site_name: My Project Docs
+                theme:
+                  name: readthedocs
+                nav:
+                  - Home: index.md
+                """);
+
+        List<DynamicDetectionResult> results = detector.detect(
+                List.of(mkdocs),
+                Map.of("sphinx", "7.2.6"),
+                tmp.toString()
+        );
+
+        assertTrue(results.isEmpty(),
+                "sphinx must not be projected onto mkdocs.yml when it is not a declared token");
+    }
+
+    @Test
     void emitsResultWithEmptyDeclaredVersionWhenPomDependencyHasNoVersionTag(@TempDir Path tmp) throws IOException {
         Path pom = tmp.resolve("pom.xml");
         Files.writeString(pom, """
