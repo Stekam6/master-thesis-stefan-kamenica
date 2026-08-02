@@ -3,7 +3,7 @@ All test projects have been cloned into dedicated GitLab and GitHub repositories
 GitLab Repository: https://gitlab.com/Stekam6/dataset-stefan-kamenica <br>
 GitHub Repository: https://github.com/Stekam6/Dataset-Stefan-Kamenica
 
-### **Project ID:1**
+### **Project ID: CS1**
 
 https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/pdftk-java <br>
 Commit hash from which the sbom was created: 38fbcbe41b82b39e791f56a8b0744a55a4311080
@@ -19,7 +19,7 @@ Installs dependencies defined in `build.gradle` and `pom.xml` and perform the ma
 
 _Relevant jobs: gradle_
 
-### **Project ID:3**
+### **Project ID: CS2**
 
 https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/fmd-server <br>
 Commit hash from which the sbom was created: 695c362a7a3dda4bb44a6ae06ec5d476a580ca9a
@@ -36,7 +36,7 @@ installs:
 - `web/pnpm-lock.yaml`
 
 _Relevant job: web:build_
-### **Project ID:4**
+### **Project ID: CS3**
 https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/isleward <br>
 Commit hash from which the sbom was created: 1c0c41a6dc8692ba8e2bba612fce52c9ba5039e9
 
@@ -49,7 +49,7 @@ Commit hash from which the sbom was created: 1c0c41a6dc8692ba8e2bba612fce52c9ba5
 The repository contains multiple `package.json` files installed in the `lint-client` and `lint-server` jobs.
 
 _relevant jobs: lint-client, lint-server_
-### **Project ID:5**
+### **Project ID: CS4**
 https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/phonetrack-android <br>
 Commit hash from which the sbom was created: bd42a2cc11c640c343323b73b9c74db2cdbac1e8
 
@@ -69,7 +69,7 @@ These jobs do not introduce additional dependency installation and were therefor
 Therefore, they are commented out.
 
 _relevant jobs: assembleDevDebug_
-### **Project ID:6**
+### **Project ID: CS5**
 https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/eternaltwin <br>
 Commit hash from which the sbom was created: f51a9e8206cfb767c3d967720597ae0ad308204b
 
@@ -90,7 +90,7 @@ which covers all package.json workspaces in the repository. The only build-file 
 All other jobs either install the same Node dependencies (lint, test-rust, test-node) or belong to unsupported ecosystems (Rust, Ruby, PHP, Kotlin/KTS) and therefore contribute nothing additional that the detector could analyze.
 
 _relevant jobs: build_
-### **Project ID:7**
+### **Project ID: CS6**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/g-helper <br>
 Commit hash from which the sbom was created: 78dd9476a2dbf86d701b903fcdb2b0cec00f6710
 
@@ -105,7 +105,7 @@ and the `Run workflow` button triggers the real pipeline in the project branch.
 
 
 _relevant workflow file: g-helper-release.yml_
-### **Project ID:8**
+### **Project ID: CS7**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/UniTask <br>
 Commit hash from which the sbom was created: c86d310806e9986c95862f2a9d20214c8501af18
 
@@ -119,7 +119,7 @@ and the `Run workflow` button triggers the real pipeline in the project branch.
 * Added `generating-sbom` job
   
 _relevant workflow file: unitask-build-debug.yaml_
-### **Project ID:9**
+### **Project ID: CS8**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/AutoMapper <br>
 Commit hash from which the sbom was created: 39b714456f8497e1bf03c05ec9e2e3ade49c744f
 
@@ -132,7 +132,7 @@ Commit hash from which the sbom was created: 39b714456f8497e1bf03c05ec9e2e3ade49
 * Added `generating-sbom` job
 
 _relevant workflow file: AutoMapper-ci.yml_
-### **Project ID:11**
+### **Project ID: CS9**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/gpt-academic <br>
 Commit hash from which the sbom was created: 647eb3ed2525c04adf1a20e955506709168f7c79
 
@@ -146,7 +146,7 @@ relevant workflow file: .github/workflows/conda-pack-windows.yml
 * Added `generating-sbom` job
 
 _relevant workflow file: gpt-academic-conda-pack-windows.yml_
-### **Project ID:12**
+### **Project ID: CS10**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/xxl-job <br>
 Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a921911660408
 
@@ -161,7 +161,7 @@ Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a9219116
 * Added `generating-sbom` job
 
 _relevant workflow file: xxl-job-maven.yml_
-### **Project ID:13**
+### **Project ID:CS11**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/public-apis <br>
 Commit hash from which the sbom was created: c3f80cc6534ab959f15b08912280bca3f4d0eb63
 
