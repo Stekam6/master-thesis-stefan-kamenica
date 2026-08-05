@@ -27,6 +27,7 @@ Commit hash from which the sbom was created: 695c362a7a3dda4bb44a6ae06ec5d476a58
 <b>Changes applied to the pipeline: </b>
 * Added `-web/node_modules/` and `web/pnpm-lock.yaml` to the artifacts of the web:build job.
 * Commented out `sonarcloud-check` and `docker-rebuild` jobs, as they are not relevant for this thesis and cause the pipeline to fail.
+* Added generating-sbom job.
 
 The only job that installs dependencies relevant for the dependency detector is web:build, which installs Node.js dependencies using pnpm install in the web subproject.
 The `web:build` job installs Node.js dependencies using:
