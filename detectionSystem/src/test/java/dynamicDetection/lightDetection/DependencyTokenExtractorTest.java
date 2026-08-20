@@ -92,6 +92,31 @@ class DependencyTokenExtractorTest {
     }
 
     @Test
+    void requirementsTxtKeepsExactPinCleanAndRangesVerbatim() {
+        List<String> lines = List.of(
+                "httpx==0.25.2",
+                "flask>=1.0",
+                "Django~=4.2.0",
+                "requests[security]==2.8.1",
+                "urllib3<2",
+                "certifi"
+        );
+
+        List<DependencyTokenExtractor.Candidate> result =
+                DependencyTokenExtractor.extract(BuildFileType.REQUIREMENTS_TXT, lines);
+
+        // An exact "==" pin yields a clean version so it can match the installed one.
+        assertEquals("0.25.2", findByPrimary(result, "httpx").declaredVersion());
+        assertEquals("2.8.1", findByPrimary(result, "requests").declaredVersion());
+        // Any other comparator or range is kept verbatim so it never equals the installed version.
+        assertEquals(">=1.0", findByPrimary(result, "flask").declaredVersion());
+        assertEquals("~=4.2.0", findByPrimary(result, "Django").declaredVersion());
+        assertEquals("<2", findByPrimary(result, "urllib3").declaredVersion());
+        // No specifier at all stays empty.
+        assertEquals("", findByPrimary(result, "certifi").declaredVersion());
+    }
+
+    @Test
     void csprojExtractsPackageReferenceIncludeAndVersion() {
         List<String> lines = List.of(
                 "<PackageReference Include=\"NAudio\" Version=\"2.2.1\" />",

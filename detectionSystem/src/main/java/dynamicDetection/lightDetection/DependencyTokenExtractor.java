@@ -53,6 +53,13 @@ final class DependencyTokenExtractor {
     private static final Pattern PY_NAME =
             Pattern.compile("^([A-Za-z0-9_][A-Za-z0-9_.\\-]*)");
 
+    // Leading extras group in a requirements specifier, e.g. "[security]".
+    private static final Pattern REQ_EXTRAS =
+            Pattern.compile("^\\[[^\\]]*\\]");
+    // A single exact pin ("==" or PEP 440 "===") with its version.
+    private static final Pattern REQ_EXACT_PIN =
+            Pattern.compile("^===?\\s*([^\\s,;#]+)$");
+
     // <PackageReference Include="X" Version="Y" /> attributes (csproj).
     private static final Pattern CSPROJ_INCLUDE =
             Pattern.compile("Include\\s*=\\s*\"([^\"]+)\"");
@@ -135,10 +142,31 @@ final class DependencyTokenExtractor {
             Matcher m = PY_NAME.matcher(trimmed);
             if (!m.find()) continue;
             String name = m.group(1);
-            String version = VersionTokenExtractor.extractVersion(trimmed, name);
-            out.add(new Candidate(name, null, version != null ? version : ""));
+            String version = requirementsVersion(trimmed.substring(m.end()));
+            out.add(new Candidate(name, null, version));
         }
         return out;
+    }
+
+    // Extracts the declared version from the part of a requirements.txt line that
+    // follows the distribution name. A single exact pin yields the clean version so it
+    // can equal the installed version and be classified as PINNED; any other comparator
+    // or range (>=, <=, >, <, ~=, !=, compound) is kept verbatim so it never equals the
+    // installed version and is classified as FUZZY. No specifier yields an empty version.
+    private static String requirementsVersion(String afterName) {
+        String spec = afterName.trim();
+        Matcher extras = REQ_EXTRAS.matcher(spec);
+        if (extras.find()) {
+            spec = spec.substring(extras.end()).trim();
+        }
+        int marker = spec.indexOf(';');
+        if (marker >= 0) spec = spec.substring(0, marker).trim();
+        int comment = spec.indexOf('#');
+        if (comment >= 0) spec = spec.substring(0, comment).trim();
+        if (spec.isEmpty()) return "";
+        Matcher exact = REQ_EXACT_PIN.matcher(spec);
+        if (exact.find()) return exact.group(1);
+        return spec;
     }
 
     private static List<Candidate> fromCsproj(List<String> lines) {
