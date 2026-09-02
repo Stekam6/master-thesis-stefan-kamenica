@@ -58,11 +58,11 @@ class LatexTableTest {
                 "    \\begin{tabularx}{\\textwidth}{|Y|ccc|ccc|ccc|}",
                 "        \\hline",
                 "        & \\multicolumn{3}{c|}{\\textbf{Static}} & \\multicolumn{3}{c|}{\\textbf{Dynamic}} & \\multicolumn{3}{c|}{\\textbf{Light}} \\\\ \\hline",
-                "        \\textbf{System} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline",
+                "        \\textbf{Project ID} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline",
                 "        CS1 & 75.00\\% & 100.00\\% & 85.71\\% & 100.00\\% & 100.00\\% & 100.00\\% & 100.00\\% & 75.00\\% & N/A \\\\ \\hline",
                 "        CS2 & 100.00\\% & 100.00\\% & 100.00\\% & 50.00\\% & 100.00\\% & 66.67\\% & 50.00\\% & 100.00\\% & 50.00\\% \\\\ \\hline",
                 "    \\end{tabularx}",
-                "    \\caption{Per-project evaluation results (accuracy, coverage, F1) for each detector.}",
+                "    \\caption{Per-project evaluation results for each detector.}",
                 "    \\label{tab:detector_comparison_projects}",
                 "\\end{sidewaystable}") + "\n";
 

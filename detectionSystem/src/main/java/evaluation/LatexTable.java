@@ -64,7 +64,7 @@ public final class LatexTable {
         }
         sb.append("\\\\ \\hline\n");
 
-        sb.append("        \\textbf{System}");
+        sb.append("        \\textbf{Project ID}");
         for (int i = 0; i < detectorLabels.size(); i++) {
             sb.append(" & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1}");
         }
