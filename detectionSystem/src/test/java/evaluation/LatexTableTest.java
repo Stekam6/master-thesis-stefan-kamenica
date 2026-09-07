@@ -66,7 +66,37 @@ class LatexTableTest {
                 "    \\label{tab:detector_comparison_projects}",
                 "\\end{sidewaystable}") + "\n";
 
-        assertEquals(expected, latexTable.detectorComparisonByProject(detectorLabels, List.of(cs1, cs2)));
+        assertEquals(expected, latexTable.detectorComparisonByProject(detectorLabels, List.of(cs1, cs2),
+                "Per-project evaluation results for each detector.", "tab:detector_comparison_projects", false));
+    }
+
+    @Test
+    void detectorComparisonByProject_appendsBaselineColumnGroup() {
+        List<String> detectorLabels = List.of("Static", "Dynamic", "Light", "Vass");
+
+        LatexTable.ProjectRow cs1 = new LatexTable.ProjectRow("CS1", List.of(
+                new EvaluationResult("CS1", 2, 0, 2, 0, 0),
+                new EvaluationResult("CS1", 2, 2, 0, 0, 0),
+                new EvaluationResult("CS1", 1, 1, 1, 1, 0),
+                new EvaluationResult("CS1", 3, 1, 0, 0, 0)));
+
+        String expected = String.join("\n",
+                "\\begin{sidewaystable}",
+                "    \\centering",
+                "    \\footnotesize",
+                "    \\setlength{\\tabcolsep}{4pt}",
+                "    \\begin{tabularx}{\\textwidth}{|Y|ccc|ccc|ccc|ccc|}",
+                "        \\hline",
+                "        & \\multicolumn{3}{c|}{\\textbf{Static}} & \\multicolumn{3}{c|}{\\textbf{Dynamic}} & \\multicolumn{3}{c|}{\\textbf{Light}} & \\multicolumn{3}{c|}{\\textbf{Vass}} \\\\ \\hline",
+                "        \\textbf{Project ID} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline",
+                "        CS1 & 100.00\\% & 100.00\\% & 100.00\\% & 50.00\\% & 100.00\\% & 66.67\\% & 50.00\\% & 100.00\\% & 50.00\\% & 75.00\\% & 100.00\\% & 85.71\\% \\\\ \\hline",
+                "    \\end{tabularx}",
+                "    \\caption{Baseline comparison caption.}",
+                "    \\label{tab:baseline}",
+                "\\end{sidewaystable}") + "\n";
+
+        assertEquals(expected, latexTable.detectorComparisonByProject(detectorLabels, List.of(cs1),
+                "Baseline comparison caption.", "tab:baseline", true));
     }
 
     @Test

@@ -38,6 +38,9 @@ public final class LatexTableMain {
             new String[]{"CS10", "xxl-job-master"},
             new String[]{"CS11", "public-apis-master"});
 
+    // Column-group label for the external baseline system in the baseline comparison table.
+    private static final String BASELINE_LABEL = "Vassallo";
+
     private static final Path RESULTS_DIR =
             Paths.get(System.getenv().getOrDefault("RESULTS_DIR", "results"));
 
@@ -45,6 +48,13 @@ public final class LatexTableMain {
             Paths.get(System.getenv().getOrDefault(
                     "FORMATTED_TABLES_DIR",
                     RESULTS_DIR.resolveSibling("formatted table").toString()));
+
+    // Optional baseline evaluation (same CSV schema as the detector results). When present, it
+    // adds the baseline comparison table; when absent, that table is skipped.
+    private static final Path BASELINE_METRICS =
+            Paths.get(System.getenv().getOrDefault(
+                    "BASELINE_METRICS",
+                    TABLES_DIR.resolve("evaluation_metrics.csv").toString()));
 
     private LatexTableMain() {
         // utility class
@@ -56,6 +66,7 @@ public final class LatexTableMain {
 
         writeMetricsTable(latexTable);
         writeProjectsTable(latexTable);
+        writeBaselineTable(latexTable);
     }
 
     private static void writeMetricsTable(LatexTable latexTable) throws IOException {
@@ -70,33 +81,77 @@ public final class LatexTableMain {
     }
 
     private static void writeProjectsTable(LatexTable latexTable) throws IOException {
-        Map<String, Map<String, EvaluationResult>> resultsByType = new LinkedHashMap<>();
-        List<String> detectorLabels = new ArrayList<>();
-        for (String[] detector : PROJECT_DETECTORS) {
-            String type = detector[0];
-            detectorLabels.add(detector[1]);
-            Path csv = RESULTS_DIR.resolve("evaluation-results-" + type + ".csv");
-            resultsByType.put(type, readAllRows(csv));
-        }
+        Map<String, Map<String, EvaluationResult>> resultsByType = loadProjectDetectorResults();
 
         List<LatexTable.ProjectRow> rows = new ArrayList<>();
         for (String[] project : PROJECTS) {
-            String projectId = project[0];
-            String projectName = project[1];
-            List<EvaluationResult> results = new ArrayList<>();
-            for (String[] detector : PROJECT_DETECTORS) {
-                EvaluationResult result = resultsByType.get(detector[0]).get(projectName);
-                if (result == null) {
-                    throw new IllegalStateException("No row for project '" + projectName
-                            + "' in " + detector[0] + " evaluation results.");
-                }
-                results.add(result);
-            }
-            rows.add(new LatexTable.ProjectRow(projectId, results));
+            rows.add(new LatexTable.ProjectRow(project[0], projectResults(resultsByType, project[1])));
         }
 
-        writeTable(latexTable.detectorComparisonByProject(detectorLabels, rows),
+        writeTable(latexTable.detectorComparisonByProject(projectDetectorLabels(), rows,
+                        "Per-project evaluation results for each detector.",
+                        "tab:detector_comparison_projects", false),
                 "detector-comparison-projects.tex");
+    }
+
+    private static void writeBaselineTable(LatexTable latexTable) throws IOException {
+        if (!Files.isRegularFile(BASELINE_METRICS)) {
+            System.out.println("[latex] baseline metrics not found (" + BASELINE_METRICS.toAbsolutePath()
+                    + ") — skipping baseline comparison table.");
+            return;
+        }
+        Map<String, EvaluationResult> baseline = readAllRows(BASELINE_METRICS);
+        Map<String, Map<String, EvaluationResult>> resultsByType = loadProjectDetectorResults();
+
+        List<String> detectorLabels = projectDetectorLabels();
+        detectorLabels.add(BASELINE_LABEL);
+
+        List<LatexTable.ProjectRow> rows = new ArrayList<>();
+        for (String[] project : PROJECTS) {
+            EvaluationResult baselineResult = baseline.get(project[1]);
+            if (baselineResult == null) {
+                continue; // the baseline system was not evaluated on this project
+            }
+            List<EvaluationResult> results = projectResults(resultsByType, project[1]);
+            results.add(baselineResult);
+            rows.add(new LatexTable.ProjectRow(project[0], results));
+        }
+
+        writeTable(latexTable.detectorComparisonByProject(detectorLabels, rows,
+                        "Per-project comparison of the detectors against the current state of the art.",
+                        "tab:detector_comparison_baseline", true),
+                "detector-comparison-baseline-vassallo.tex");
+    }
+
+    private static List<String> projectDetectorLabels() {
+        List<String> labels = new ArrayList<>();
+        for (String[] detector : PROJECT_DETECTORS) {
+            labels.add(detector[1]);
+        }
+        return labels;
+    }
+
+    private static Map<String, Map<String, EvaluationResult>> loadProjectDetectorResults() throws IOException {
+        Map<String, Map<String, EvaluationResult>> resultsByType = new LinkedHashMap<>();
+        for (String[] detector : PROJECT_DETECTORS) {
+            Path csv = RESULTS_DIR.resolve("evaluation-results-" + detector[0] + ".csv");
+            resultsByType.put(detector[0], readAllRows(csv));
+        }
+        return resultsByType;
+    }
+
+    private static List<EvaluationResult> projectResults(
+            Map<String, Map<String, EvaluationResult>> resultsByType, String projectName) {
+        List<EvaluationResult> results = new ArrayList<>();
+        for (String[] detector : PROJECT_DETECTORS) {
+            EvaluationResult result = resultsByType.get(detector[0]).get(projectName);
+            if (result == null) {
+                throw new IllegalStateException("No row for project '" + projectName
+                        + "' in " + detector[0] + " evaluation results.");
+            }
+            results.add(result);
+        }
+        return results;
     }
 
     private static void writeTable(String table, String fileName) throws IOException {

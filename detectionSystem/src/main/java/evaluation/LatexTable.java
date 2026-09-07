@@ -48,19 +48,25 @@ public final class LatexTable {
     }
 
     // Renders the per-project comparison table: one row per project, with accuracy, coverage
-    // and F1 grouped under each detector's header.
-    public String detectorComparisonByProject(List<String> detectorLabels, List<ProjectRow> rows) {
+    // and F1 grouped under each detector's header. When compact is set, the table is typeset in a
+    // smaller font with tighter column padding so wider tables still fit on an A4 landscape page.
+    public String detectorComparisonByProject(List<String> detectorLabels, List<ProjectRow> rows,
+                                              String caption, String label, boolean compact) {
         StringBuilder sb = new StringBuilder();
         sb.append("\\begin{sidewaystable}\n");
         sb.append("    \\centering\n");
+        if (compact) {
+            sb.append("    \\footnotesize\n");
+            sb.append("    \\setlength{\\tabcolsep}{4pt}\n");
+        }
         sb.append("    \\begin{tabularx}{\\textwidth}{|Y|");
         sb.append("ccc|".repeat(detectorLabels.size()));
         sb.append("}\n");
         sb.append("        \\hline\n");
 
         sb.append("        ");
-        for (String label : detectorLabels) {
-            sb.append("& \\multicolumn{3}{c|}{\\textbf{").append(label).append("}} ");
+        for (String detectorLabel : detectorLabels) {
+            sb.append("& \\multicolumn{3}{c|}{\\textbf{").append(detectorLabel).append("}} ");
         }
         sb.append("\\\\ \\hline\n");
 
@@ -81,8 +87,8 @@ public final class LatexTable {
         }
 
         sb.append("    \\end{tabularx}\n");
-        sb.append("    \\caption{Per-project evaluation results for each detector.}\n");
-        sb.append("    \\label{tab:detector_comparison_projects}\n");
+        sb.append("    \\caption{").append(caption).append("}\n");
+        sb.append("    \\label{").append(label).append("}\n");
         sb.append("\\end{sidewaystable}\n");
         return sb.toString();
     }
