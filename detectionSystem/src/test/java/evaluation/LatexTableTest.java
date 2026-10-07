@@ -27,10 +27,10 @@ class LatexTableTest {
                 "    \\centering",
                 "    \\begin{tabularx}{\\textwidth}{|Y|c|c|c|c|c|c|c|c|c|}",
                 "        \\hline",
-                "        \\textbf{Detector} & \\textbf{TP} & \\textbf{TN} & \\textbf{FP} & \\textbf{FN} & \\textbf{Acc} & \\textbf{Prec} & \\textbf{Rec} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline",
-                "        Static & 303 & 138 & 1 & 14 & 96.71\\% & 99.67\\% & 95.58\\% & 95.83\\% & 97.58\\% \\\\ \\hline",
-                "        Hybrid & 312 & 129 & 10 & 5 & 96.71\\% & 96.89\\% & 98.42\\% & 93.64\\% & 97.65\\% \\\\ \\hline",
-                "        Lightweight & 307 & 105 & 45 & 10 & 88.22\\% & 87.22\\% & 96.85\\% & 92.29\\% & 91.78\\% \\\\ \\hline",
+                "        \\textbf{Detector} & \\textbf{TP} & \\textbf{TN} & \\textbf{FP} & \\textbf{FN} & \\textbf{AC} & \\textbf{PR} & \\textbf{RE} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline",
+                "        Static & 303 & 138 & 1 & 14 & 0.967 & 0.997 & 0.956 & 0.958 & 0.976 \\\\ \\hline",
+                "        Hybrid & 312 & 129 & 10 & 5 & 0.967 & 0.969 & 0.984 & 0.936 & 0.977 \\\\ \\hline",
+                "        Lightweight & 307 & 105 & 45 & 10 & 0.882 & 0.872 & 0.968 & 0.923 & 0.918 \\\\ \\hline",
                 "    \\end{tabularx}",
                 "    \\caption{Aggregated evaluation results per detector across the dataset.}",
                 "    \\label{tab:detector_comparison_results}",
@@ -58,54 +58,64 @@ class LatexTableTest {
                 "    \\begin{tabularx}{\\textwidth}{|Y|ccc|ccc|ccc|}",
                 "        \\hline",
                 "        & \\multicolumn{3}{c|}{\\textbf{Static}} & \\multicolumn{3}{c|}{\\textbf{Dynamic}} & \\multicolumn{3}{c|}{\\textbf{Light}} \\\\ \\hline",
-                "        \\textbf{Project ID} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline",
-                "        CS1 & 75.00\\% & 100.00\\% & 85.71\\% & 100.00\\% & 100.00\\% & 100.00\\% & 100.00\\% & 75.00\\% & N/A \\\\ \\hline",
-                "        CS2 & 100.00\\% & 100.00\\% & 100.00\\% & 50.00\\% & 100.00\\% & 66.67\\% & 50.00\\% & 100.00\\% & 50.00\\% \\\\ \\hline",
+                "        \\textbf{Project ID} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline",
+                "        CS1 & 0.750 & 1.000 & 0.857 & 1.000 & 1.000 & 1.000 & 1.000 & 0.750 & N/A \\\\ \\hline",
+                "        CS2 & 1.000 & 1.000 & 1.000 & 0.500 & 1.000 & 0.667 & 0.500 & 1.000 & 0.500 \\\\ \\hline",
                 "    \\end{tabularx}",
                 "    \\caption{Per-project evaluation results for each detector.}",
                 "    \\label{tab:detector_comparison_projects}",
                 "\\end{sidewaystable}") + "\n";
 
         assertEquals(expected, latexTable.detectorComparisonByProject(detectorLabels, List.of(cs1, cs2),
-                "Per-project evaluation results for each detector.", "tab:detector_comparison_projects", false));
+                "Per-project evaluation results for each detector.", "tab:detector_comparison_projects"));
     }
 
     @Test
-    void detectorComparisonByProject_appendsBaselineColumnGroup() {
+    void detectorRowsByProject_rendersCountsAndMetricsInOneRowPerDetector() {
         List<String> detectorLabels = List.of("Static", "Dynamic", "Light", "Vass");
 
+        // EvaluationResult takes (tp, fp, tn, fn, unknown); the table lists TP, FP, FN, TN.
         LatexTable.ProjectRow cs1 = new LatexTable.ProjectRow("CS1", List.of(
                 new EvaluationResult("CS1", 2, 0, 2, 0, 0),
                 new EvaluationResult("CS1", 2, 2, 0, 0, 0),
                 new EvaluationResult("CS1", 1, 1, 1, 1, 0),
                 new EvaluationResult("CS1", 3, 1, 0, 0, 0)));
+        LatexTable.ProjectRow cs2 = new LatexTable.ProjectRow("CS2", List.of(
+                new EvaluationResult("CS2", 0, 0, 4, 0, 1),
+                new EvaluationResult("CS2", 1, 0, 1, 0, 0),
+                new EvaluationResult("CS2", 2, 2, 0, 0, 0),
+                new EvaluationResult("CS2", 5, 1, 3, 2, 0)));
 
         String expected = String.join("\n",
-                "\\begin{sidewaystable}",
+                "\\begin{table}[htb]",
                 "    \\centering",
-                "    \\footnotesize",
-                "    \\setlength{\\tabcolsep}{4pt}",
-                "    \\begin{tabularx}{\\textwidth}{|Y|ccc|ccc|ccc|ccc|}",
+                "    \\begin{tabular}{|c|l|cccc|ccc|}",
                 "        \\hline",
-                "        & \\multicolumn{3}{c|}{\\textbf{Static}} & \\multicolumn{3}{c|}{\\textbf{Dynamic}} & \\multicolumn{3}{c|}{\\textbf{Light}} & \\multicolumn{3}{c|}{\\textbf{Vass}} \\\\ \\hline",
-                "        \\textbf{Project ID} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline",
-                "        CS1 & 100.00\\% & 100.00\\% & 100.00\\% & 50.00\\% & 100.00\\% & 66.67\\% & 50.00\\% & 100.00\\% & 50.00\\% & 75.00\\% & 100.00\\% & 85.71\\% \\\\ \\hline",
-                "    \\end{tabularx}",
+                "        \\textbf{Project ID} & \\textbf{Detector} & \\textbf{TP} & \\textbf{FP} & \\textbf{FN} & \\textbf{TN} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline",
+                "        CS1 & Static & 2 & 0 & 0 & 2 & 1.000 & 1.000 & 1.000 \\\\",
+                "         & Dynamic & 2 & 2 & 0 & 0 & 0.500 & 1.000 & 0.667 \\\\",
+                "         & Light & 1 & 1 & 1 & 1 & 0.500 & 1.000 & 0.500 \\\\",
+                "         & Vass & 3 & 1 & 0 & 0 & 0.750 & 1.000 & 0.857 \\\\ \\hline",
+                "        CS2 & Static & 0 & 0 & 0 & 4 & 1.000 & 0.750 & N/A \\\\",
+                "         & Dynamic & 1 & 0 & 0 & 1 & 1.000 & 1.000 & 1.000 \\\\",
+                "         & Light & 2 & 2 & 0 & 0 & 0.500 & 1.000 & 0.667 \\\\",
+                "         & Vass & 5 & 1 & 2 & 3 & 0.727 & 1.000 & 0.769 \\\\ \\hline",
+                "    \\end{tabular}",
                 "    \\caption{Baseline comparison caption.}",
                 "    \\label{tab:baseline}",
-                "\\end{sidewaystable}") + "\n";
+                "\\end{table}") + "\n";
 
-        assertEquals(expected, latexTable.detectorComparisonByProject(detectorLabels, List.of(cs1),
-                "Baseline comparison caption.", "tab:baseline", true));
+        assertEquals(expected, latexTable.detectorRowsByProject(detectorLabels, List.of(cs1, cs2),
+                "Baseline comparison caption.", "tab:baseline"));
     }
 
     @Test
-    void pct_formatsFractionAsTwoDecimalPercent() {
-        assertEquals("87.22\\%", LatexTable.pct(307.0 / 352.0));
+    void metric_formatsFractionWithThreeDecimals() {
+        assertEquals("0.872", LatexTable.metric(307.0 / 352.0));
     }
 
     @Test
-    void pct_rendersNaNAsNotApplicable() {
-        assertEquals("N/A", LatexTable.pct(Double.NaN));
+    void metric_rendersNaNAsNotApplicable() {
+        assertEquals("N/A", LatexTable.metric(Double.NaN));
     }
 }

@@ -90,7 +90,7 @@ public final class LatexTableMain {
 
         writeTable(latexTable.detectorComparisonByProject(projectDetectorLabels(), rows,
                         "Per-project evaluation results for each detector.",
-                        "tab:detector_comparison_projects", false),
+                        "tab:detector_comparison_projects"),
                 "detector-comparison-projects.tex");
     }
 
@@ -117,9 +117,9 @@ public final class LatexTableMain {
             rows.add(new LatexTable.ProjectRow(project[0], results));
         }
 
-        writeTable(latexTable.detectorComparisonByProject(detectorLabels, rows,
+        writeTable(latexTable.detectorRowsByProject(detectorLabels, rows,
                         "Per-project comparison of the detectors against the current state of the art.",
-                        "tab:detector_comparison_baseline", true),
+                        "tab:detector_comparison_baseline"),
                 "detector-comparison-baseline-vassallo.tex");
     }
 

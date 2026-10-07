@@ -19,7 +19,7 @@ public final class LatexTable {
         sb.append("    \\begin{tabularx}{\\textwidth}{|Y|c|c|c|c|c|c|c|c|c|}\n");
         sb.append("        \\hline\n");
         sb.append("        \\textbf{Detector} & \\textbf{TP} & \\textbf{TN} & \\textbf{FP} & \\textbf{FN}"
-                + " & \\textbf{Acc} & \\textbf{Prec} & \\textbf{Rec} & \\textbf{Cov} & \\textbf{F1} \\\\ \\hline\n");
+                + " & \\textbf{AC} & \\textbf{PR} & \\textbf{RE} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline\n");
         for (DetectorRow row : rows) {
             EvaluationResult r = row.result();
             sb.append("        ")
@@ -28,11 +28,11 @@ public final class LatexTable {
                     .append(r.tn()).append(" & ")
                     .append(r.fp()).append(" & ")
                     .append(r.fn()).append(" & ")
-                    .append(pct(r.accuracy())).append(" & ")
-                    .append(pct(r.precision())).append(" & ")
-                    .append(pct(r.recall())).append(" & ")
-                    .append(pct(r.coverage())).append(" & ")
-                    .append(pct(r.f1()))
+                    .append(metric(r.accuracy())).append(" & ")
+                    .append(metric(r.precision())).append(" & ")
+                    .append(metric(r.recall())).append(" & ")
+                    .append(metric(r.coverage())).append(" & ")
+                    .append(metric(r.f1()))
                     .append(" \\\\ \\hline\n");
         }
         sb.append("    \\end{tabularx}\n");
@@ -48,17 +48,12 @@ public final class LatexTable {
     }
 
     // Renders the per-project comparison table: one row per project, with accuracy, coverage
-    // and F1 grouped under each detector's header. When compact is set, the table is typeset in a
-    // smaller font with tighter column padding so wider tables still fit on an A4 landscape page.
+
     public String detectorComparisonByProject(List<String> detectorLabels, List<ProjectRow> rows,
-                                              String caption, String label, boolean compact) {
+                                              String caption, String label) {
         StringBuilder sb = new StringBuilder();
         sb.append("\\begin{sidewaystable}\n");
         sb.append("    \\centering\n");
-        if (compact) {
-            sb.append("    \\footnotesize\n");
-            sb.append("    \\setlength{\\tabcolsep}{4pt}\n");
-        }
         sb.append("    \\begin{tabularx}{\\textwidth}{|Y|");
         sb.append("ccc|".repeat(detectorLabels.size()));
         sb.append("}\n");
@@ -72,16 +67,16 @@ public final class LatexTable {
 
         sb.append("        \\textbf{Project ID}");
         for (int i = 0; i < detectorLabels.size(); i++) {
-            sb.append(" & \\textbf{Acc} & \\textbf{Cov} & \\textbf{F1}");
+            sb.append(" & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}}");
         }
         sb.append(" \\\\ \\hline\n");
 
         for (ProjectRow row : rows) {
             sb.append("        ").append(row.label());
             for (EvaluationResult r : row.results()) {
-                sb.append(" & ").append(pct(r.accuracy()))
-                        .append(" & ").append(pct(r.coverage()))
-                        .append(" & ").append(pct(r.f1()));
+                sb.append(" & ").append(metric(r.accuracy()))
+                        .append(" & ").append(metric(r.coverage()))
+                        .append(" & ").append(metric(r.f1()));
             }
             sb.append(" \\\\ \\hline\n");
         }
@@ -93,11 +88,47 @@ public final class LatexTable {
         return sb.toString();
     }
 
-    // Formats a metric fraction as a two-decimal percentage (e.g. 0.9671 -> "96.71\%").
+
+    public String detectorRowsByProject(List<String> detectorLabels, List<ProjectRow> rows,
+                                        String caption, String label) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("\\begin{table}[htb]\n");
+        sb.append("    \\centering\n");
+        sb.append("    \\begin{tabular}{|c|l|cccc|ccc|}\n");
+        sb.append("        \\hline\n");
+        sb.append("        \\textbf{Project ID} & \\textbf{Detector} & \\textbf{TP} & \\textbf{FP}"
+                + " & \\textbf{FN} & \\textbf{TN} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline\n");
+
+        for (ProjectRow row : rows) {
+            for (int i = 0; i < detectorLabels.size(); i++) {
+                EvaluationResult r = row.results().get(i);
+                boolean lastOfProject = i == detectorLabels.size() - 1;
+                sb.append("        ")
+                        .append(i == 0 ? row.label() : "").append(" & ")
+                        .append(detectorLabels.get(i)).append(" & ")
+                        .append(r.tp()).append(" & ")
+                        .append(r.fp()).append(" & ")
+                        .append(r.fn()).append(" & ")
+                        .append(r.tn()).append(" & ")
+                        .append(metric(r.accuracy())).append(" & ")
+                        .append(metric(r.coverage())).append(" & ")
+                        .append(metric(r.f1()))
+                        .append(lastOfProject ? " \\\\ \\hline\n" : " \\\\\n");
+            }
+        }
+
+        sb.append("    \\end{tabular}\n");
+        sb.append("    \\caption{").append(caption).append("}\n");
+        sb.append("    \\label{").append(label).append("}\n");
+        sb.append("\\end{table}\n");
+        return sb.toString();
+    }
+
+    // Formats a metric fraction in the range 0-1 with three decimals (e.g. 0.9671 -> "0.967").
     // An undefined metric (NaN) is rendered as "N/A".
-    static String pct(double value) {
+    static String metric(double value) {
         return Double.isNaN(value)
                 ? "N/A"
-                : String.format(Locale.ROOT, "%.2f\\%%", value * 100);
+                : String.format(Locale.ROOT, "%.3f", value);
     }
 }
