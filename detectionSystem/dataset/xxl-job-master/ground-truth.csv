@@ -11,7 +11,7 @@ xxl-job-master;pom.xml;org.apache.groovy:groovy;5.0.3;PINNED
 xxl-job-master;pom.xml;org.springframework:spring-context;7.0.2;PINNED
 xxl-job-master;pom.xml;org.mybatis.spring.boot:mybatis-spring-boot-starter;4.0.1;PINNED
 xxl-job-master;pom.xml;com.mysql:mysql-connector-j;9.5.0;PINNED
-xxl-job-master;pom.xml;com.xuxueli:xxl-job-core;3.4.1-SNAPSHOT;PINNED
+xxl-job-master;pom.xml;com.xuxueli:xxl-job-core;3.4.0-SNAPSHOT;PINNED
 xxl-job-master;pom.xml;com.xuxueli:xxl-sso-core;2.3.2;PINNED
 xxl-job-master;pom.xml;org.springframework.ai:spring-ai-starter-model-ollama;2.0.0-M1;PINNED
 xxl-job-master;pom.xml;io.github.imfangs:dify-java-client;1.2.3;PINNED
