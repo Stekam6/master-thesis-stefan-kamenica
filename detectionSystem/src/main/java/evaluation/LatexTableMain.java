@@ -18,12 +18,6 @@ public final class LatexTableMain {
             new String[]{"full", "Hybrid"},
             new String[]{"light", "Lightweight"});
 
-    // Detector type
-    private static final List<String[]> PROJECT_DETECTORS = List.of(
-            new String[]{"static", "Static"},
-            new String[]{"full", "Dynamic"},
-            new String[]{"light", "Light"});
-
     // Project ID → project name
     private static final List<String[]> PROJECTS = List.of(
             new String[]{"CS1", "pdftk-master"},
@@ -123,9 +117,9 @@ public final class LatexTableMain {
                 "detector-comparison-baseline-vassallo.tex");
     }
 
-    private static List<String> projectDetectorLabels() {
+    static List<String> projectDetectorLabels() {
         List<String> labels = new ArrayList<>();
-        for (String[] detector : PROJECT_DETECTORS) {
+        for (String[] detector : DETECTORS) {
             labels.add(detector[1]);
         }
         return labels;
@@ -133,7 +127,7 @@ public final class LatexTableMain {
 
     private static Map<String, Map<String, EvaluationResult>> loadProjectDetectorResults() throws IOException {
         Map<String, Map<String, EvaluationResult>> resultsByType = new LinkedHashMap<>();
-        for (String[] detector : PROJECT_DETECTORS) {
+        for (String[] detector : DETECTORS) {
             Path csv = RESULTS_DIR.resolve("evaluation-results-" + detector[0] + ".csv");
             resultsByType.put(detector[0], readAllRows(csv));
         }
@@ -143,7 +137,7 @@ public final class LatexTableMain {
     private static List<EvaluationResult> projectResults(
             Map<String, Map<String, EvaluationResult>> resultsByType, String projectName) {
         List<EvaluationResult> results = new ArrayList<>();
-        for (String[] detector : PROJECT_DETECTORS) {
+        for (String[] detector : DETECTORS) {
             EvaluationResult result = resultsByType.get(detector[0]).get(projectName);
             if (result == null) {
                 throw new IllegalStateException("No row for project '" + projectName
