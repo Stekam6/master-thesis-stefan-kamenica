@@ -1,0 +1,5 @@
+project;TP;FP;TN;FN;UNKNOWN;precision;recall;f1;accuracy;coverage
+gpt_academic-master;27;0;18;5;1;1.0;0.84375;0.9152542372881356;0.9;0.98
+pdftk-master;0;0;4;0;1;;;;1.0;0.75
+public-apis-master;0;0;5;0;0;;;;1.0;1.0
+TOTAL;27;0;27;5;2;1.0;0.84375;0.9152542372881356;0.9152542372881356;0.9661016949152542
