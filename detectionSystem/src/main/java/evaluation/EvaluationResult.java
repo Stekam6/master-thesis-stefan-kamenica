@@ -8,7 +8,8 @@ public record EvaluationResult(String project,
                                int fp,
                                int tn,
                                int fn,
-                               int unknown) {
+                               int unknown,
+                               int groundTruthCount) {
 
     public double precision() {
         int denom = tp + fp;
@@ -35,13 +36,14 @@ public record EvaluationResult(String project,
     }
 
     // Coverage = fraction of ground-truth dependencies for which the detector produced a
-    // definitive FUZZY/PINNED classification.
+    // definitive FUZZY/PINNED classification. Detector results without a ground-truth
+    // counterpart are part of the confusion matrix but not of the ground truth, so the
+    // denominator is the number of ground-truth dependencies rather than tp + fp + tn + fn.
     public double coverage() {
-        int totalGt = tp + fp + tn + fn;
-        if (totalGt == 0) {
+        if (groundTruthCount == 0) {
             return Double.NaN;
         }
-        int classifiedGt = totalGt - unknown;
-        return (double) classifiedGt / totalGt;
+        int classifiedGt = groundTruthCount - unknown;
+        return (double) classifiedGt / groundTruthCount;
     }
 }

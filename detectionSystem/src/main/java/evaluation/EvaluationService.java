@@ -68,21 +68,22 @@ public class EvaluationService {
             }
         }
 
-        return new EvaluationResult(project, tp, fp, tn, fn, unknown);
+        return new EvaluationResult(project, tp, fp, tn, fn, unknown, groundTruth.size());
     }
 
 
      //Sums up all per-project results into a single TOTAL result.
      //Metrics are recomputed from the summed counts
     public EvaluationResult aggregate(List<EvaluationResult> perProject) {
-        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0;
+        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0, groundTruthCount = 0;
         for (EvaluationResult r : perProject) {
             tp += r.tp();
             fp += r.fp();
             tn += r.tn();
             fn += r.fn();
             unknown += r.unknown();
+            groundTruthCount += r.groundTruthCount();
         }
-        return new EvaluationResult("TOTAL", tp, fp, tn, fn, unknown);
+        return new EvaluationResult("TOTAL", tp, fp, tn, fn, unknown, groundTruthCount);
     }
 }

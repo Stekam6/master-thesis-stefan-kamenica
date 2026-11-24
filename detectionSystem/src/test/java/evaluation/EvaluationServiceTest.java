@@ -94,7 +94,7 @@ class EvaluationServiceTest {
     @Test
     void metrics_numericCheck() {
         // TP=3, FP=1, FN=1 -> P=0.75, R=0.75, F1=0.75
-        var r = new EvaluationResult("p", 3, 1, 0, 1, 0);
+        var r = new EvaluationResult("p", 3, 1, 0, 1, 0, 5);
         assertEquals(0.75, r.precision(), 1e-9);
         assertEquals(0.75, r.recall(), 1e-9);
         assertEquals(0.75, r.f1(), 1e-9);
@@ -103,7 +103,7 @@ class EvaluationServiceTest {
     @Test
     void metrics_divisionByZero_returnsNaN_forUndefinedMetrics() {
         // No samples at all: precision/recall/f1/accuracy/coverage are all undefined (N/A).
-        var r = new EvaluationResult("p", 0, 0, 0, 0, 0);
+        var r = new EvaluationResult("p", 0, 0, 0, 0, 0, 0);
         assertTrue(Double.isNaN(r.precision()));
         assertTrue(Double.isNaN(r.recall()));
         assertTrue(Double.isNaN(r.f1()));
@@ -113,7 +113,7 @@ class EvaluationServiceTest {
 
     @Test
     void allPinnedCorrect_accuracyIsOne_precisionRecallF1AreNaN() {
-        var r = new EvaluationResult("p", 0, 0, 6, 0, 0);
+        var r = new EvaluationResult("p", 0, 0, 6, 0, 0, 6);
         assertEquals(1.0, r.accuracy(), 1e-9);
         assertTrue(Double.isNaN(r.precision()));
         assertTrue(Double.isNaN(r.recall()));
@@ -122,7 +122,7 @@ class EvaluationServiceTest {
 
     @Test
     void allPinnedSomeMisclassifiedAsFuzzy_precisionIsZero_recallAndF1AreNaN() {
-        var r = new EvaluationResult("p", 0, 2, 4, 0, 0);
+        var r = new EvaluationResult("p", 0, 2, 4, 0, 0, 6);
         assertEquals(0.0, r.precision(), 1e-9);
         assertTrue(Double.isNaN(r.recall()));
         assertTrue(Double.isNaN(r.f1()));
@@ -131,22 +131,42 @@ class EvaluationServiceTest {
 
     @Test
     void accuracy_numericCheck() {
-        var r = new EvaluationResult("p", 3, 1, 4, 2, 0);
+        var r = new EvaluationResult("p", 3, 1, 4, 2, 0, 10);
         assertEquals(0.7, r.accuracy(), 1e-9);
     }
 
     @Test
     void coverage_isDefinitiveFractionOfGroundTruth() {
-        // totalGt = tp + fp + tn + fn = 4; unknown = 1 (subset of fn+tn)
-        // coverage = (totalGt - unknown) / totalGt = 3 / 4 = 0.75
-        var r = new EvaluationResult("p", 2, 1, 1, 0, 1);
+        // groundTruthCount = 4; unknown = 1 (subset of fn+tn)
+        // coverage = (groundTruthCount - unknown) / groundTruthCount = 3 / 4 = 0.75
+        var r = new EvaluationResult("p", 2, 1, 1, 0, 1, 4);
         assertEquals(0.75, r.coverage(), 1e-9);
     }
 
     @Test
+    void coverage_excludesDetectorResultsWithoutGroundTruthCounterpart() {
+        // GT: g:a (detected FUZZY -> TP), g:b (not reported -> TN, unknown)
+        // detector-only results g:x and g:y (FUZZY) -> 2 FP, but they are not ground-truth entries
+        // coverage = (groundTruth - unknown) / groundTruth = (2 - 1) / 2 = 0.5
+        var r = service.evaluate("p",
+                List.of(
+                        e("m", "pom.xml", "g:a", Classification.FUZZY),
+                        e("m", "pom.xml", "g:b", Classification.PINNED)),
+                List.of(
+                        e("m", "pom.xml", "g:a", Classification.FUZZY),
+                        e("m", "pom.xml", "g:x", Classification.FUZZY),
+                        e("m", "pom.xml", "g:y", Classification.FUZZY)));
+        assertEquals(1, r.tp());
+        assertEquals(2, r.fp());
+        assertEquals(1, r.tn());
+        assertEquals(1, r.unknown());
+        assertEquals(0.5, r.coverage(), 1e-9);
+    }
+
+    @Test
     void aggregate_sumsCountsAcrossProjects() {
-        var a = new EvaluationResult("a", 1, 2, 3, 4, 5);
-        var b = new EvaluationResult("b", 10, 20, 30, 40, 50);
+        var a = new EvaluationResult("a", 1, 2, 3, 4, 5, 10);
+        var b = new EvaluationResult("b", 10, 20, 30, 40, 50, 100);
         var total = service.aggregate(List.of(a, b));
         assertEquals("TOTAL", total.project());
         assertEquals(11, total.tp());
@@ -154,5 +174,6 @@ class EvaluationServiceTest {
         assertEquals(33, total.tn());
         assertEquals(44, total.fn());
         assertEquals(55, total.unknown());
+        assertEquals(110, total.groundTruthCount());
     }
 }

@@ -175,6 +175,7 @@ public final class LatexTableMain {
         int tnIdx = requireColumn(header, "TN", csv);
         int fnIdx = requireColumn(header, "FN", csv);
         int unknownIdx = requireColumn(header, "UNKNOWN", csv);
+        int groundTruthIdx = requireColumn(header, "GROUND_TRUTH", csv);
 
         Map<String, EvaluationResult> rows = new LinkedHashMap<>();
         for (int i = 1; i < lines.size(); i++) {
@@ -189,7 +190,8 @@ public final class LatexTableMain {
                     Integer.parseInt(cols[fpIdx].trim()),
                     Integer.parseInt(cols[tnIdx].trim()),
                     Integer.parseInt(cols[fnIdx].trim()),
-                    Integer.parseInt(cols[unknownIdx].trim())));
+                    Integer.parseInt(cols[unknownIdx].trim()),
+                    Integer.parseInt(cols[groundTruthIdx].trim())));
         }
         return rows;
     }
