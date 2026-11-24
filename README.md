@@ -6,7 +6,7 @@ The detectionSystem/ module is the implementation of the detection system, it bu
 |---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Static detector | `staticDetection.Main` | Parses the build or CI files of each test project and classifies every declared dependency as `pinned`, `fuzzy` or `unknown`.                                                                                                                                                  |
 | Dynamic detector | `dynamicDetection.DetectorLauncher` (with `--mode=full` or `--mode=light`) | Checks the declared dependencies against the SBOM produced by Syft in a real CI/CD pipeline run. Two approaches: `full` (Hybrid, also consults the parsers of static detector) and `light` (text-only, no static fallback).                                                    |
-| Evaluation | `evaluation.EvaluationMain` | Calls only the Evaluation process. Compares detector output against per-project `ground-truth.csv` files and reports `TP / FP / TN / FN / UNKNOWN`, plus precision, recall, F1, accuracy and coverage. Runs also automatically after each detector, but can be run on its own. |
+| Evaluation | `evaluation.EvaluationMain` | Calls only the Evaluation process. Compares detector output against per-project `ground-truth.csv` files and reports `TP / FP / TN / FN / UNKNOWN / GROUND_TRUTH`, plus precision, recall, F1, accuracy and coverage. Runs also automatically after each detector, but can be run on its own. |
 
 ## How to Run (Docker - recommended)
 
