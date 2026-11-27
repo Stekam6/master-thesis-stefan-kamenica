@@ -42,7 +42,7 @@ https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/isleward <br>
 Commit hash from which the sbom was created: 1c0c41a6dc8692ba8e2bba612fce52c9ba5039e9
 
 <b>Changes applied to the pipeline: </b>
-* Deleted `only` tags from lint-client and lint-server jobs.
+* Deleted the `only: merge_requests, master` constraints from the lint-client and lint-server jobs.
 * Added artifact paths: src/client/node_modules/ and src/client/package-lock.json to the `lint-client` job, and src/server/node_modules/ and src/server/package-lock.json to the `lint-server` job.
 * Commented out `audit` job, as it is not relevant for this thesis and causes the pipeline to fail.
 * Added generating-sbom job. (Specification: needed `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true` to target and retrieve all devDependencies used)
@@ -99,9 +99,9 @@ Commit hash from which the sbom was created: 78dd9476a2dbf86d701b903fcdb2b0cec00
 * Renamed the relevant workflow file to `g-helper-release.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
 and the `Run workflow` button triggers the real pipeline in the project branch.
 * Changed "on release" to "on push" [g-helper]
-* Commented out unnecessary jobs, as they are not relevant for this thesis
-* Changed PublishSingleFile to false in the `publish` job, otherwise all dependencies are bundled into a single executable making them invisible to Syft.
-* Tweaked the upload job to `Upload publish output` to upload compiled application output (including all built dependencies) as an artifact.
+* Commented out the signing, ZIP, release upload and attestation steps in the `release` job, as they are not relevant for this thesis
+* Changed PublishSingleFile to false in the `publish` step, otherwise all dependencies are bundled into a single executable making them invisible to Syft.
+* Renamed the upload step `Upload unsigned EXE` to `Upload publish output` and changed it to upload the complete publish directory instead of only `GHelper.exe`, i.e. the compiled application output (including all built dependencies) as an artifact.
 * Added `generating-sbom` job
 
 
@@ -114,9 +114,9 @@ Commit hash from which the sbom was created: c86d310806e9986c95862f2a9d20214c850
 * Renamed the workflow file to `unitask-build-debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
 and the `Run workflow` button triggers the real pipeline in the project branch.
 * Added workflow_dispatch to trigger the pipeline manually, changed on: push: to the according branch
-* Added a step `Stage Nuget Cache for Sbom scan` in the build-dotnet job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
-* Added `Upload publish output` job
-* Commented out the test step in the `dotnet` job and the whole `build-unity` job, as it throws errors and is not relevant for this thesis
+* Added a step `Stage NuGet cache for SBOM scan` in the build-dotnet job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
+* Added `Upload publish output` step
+* Commented out the test step in the `build-dotnet` job and the whole `build-unity` job, as it throws errors and is not relevant for this thesis
 * Added `generating-sbom` job
   
 _relevant workflow file: unitask-build-debug.yaml_
@@ -127,9 +127,9 @@ Commit hash from which the sbom was created: 39b714456f8497e1bf03c05ec9e2e3ade49
 <b>Changes applied to the pipeline: </b>
 * Renamed the workflow file to `AutoMapper-ci.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
-* Added a step `Stage Nuget Cache for Sbom scan` in the build job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
-* Added `Upload publish output` job
-* Commented out `Report Test Results` and `build-windows` jobs, as they are not relevant for this thesis and caused the pipeline to fail.
+* Added a step `Stage NuGet cache for SBOM scan` in the build job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
+* Added `Upload publish output` step
+* Commented out the `Report Test Results` step and the `build-windows` job, as they are not relevant for this thesis and caused the pipeline to fail.
 * Added `generating-sbom` job
 
 _relevant workflow file: AutoMapper-ci.yml_
@@ -142,7 +142,7 @@ Commit hash from which the sbom was created: 647eb3ed2525c04adf1a20e955506709168
 * Renamed the workflow file `conda-pack-windows.yml` to `gpt-academic-conda-pack-windows.yml` (workflow name: `gpt-academic-Create Conda Environment Package`) to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
 * Changed conda pack command in `Pack conda environment` to conda-pack, as conda pack threw an error
-* Commented out Remove-Item and Copy-Item from `create workspace zip`
+* Changed the `Create workspace zip` step so that the workspace only contains `gpt.tar.gz`: removed the command that copied the whole repository into the workspace and commented out Remove-Item
 * Added `generating-sbom` job, which unpacks the packed Conda environment (`gpt.tar.gz`) from the build job in the step `Unpack conda environment`, so that Syft can detect the installed Python packages.
 
 _relevant workflow file: gpt-academic-conda-pack-windows.yml_
@@ -155,9 +155,10 @@ Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a9219116
 * Renamed the workflow file to `xxl-job-maven.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
 * Added workflow dispatch step to trigger the pipeline manually.
-* Tweaked `Build with Maven` job to perform a full dependency resolution and local installation while skipping tests and GPG signing. This ensures that all project dependencies are downloaded and available for SBOM generation.
-* Added `collect deps into one folder` jobs which consolidates all resolved dependencies into a single directory.
-* Added `upload dependencies artifacts` job
+* Tweaked `Build with Maven` step (`mvn -B install -DskipTests -Dgpg.skip=true`) to perform a full dependency resolution and local installation while skipping tests and GPG signing. This ensures that all project dependencies are downloaded and available for SBOM generation.
+* Added `Export resolved dependencies` step, which exports the resolved dependency JARs of each module using `mvn -B dependency:copy-dependencies`.
+* Added `Collect deps into one folder` step, which consolidates all resolved dependencies into a single directory.
+* Added `Upload dependencies artifact` step
 * Added `generating-sbom` job
 
 _relevant workflow file: xxl-job-maven.yml_
@@ -169,9 +170,9 @@ Commit hash from which the sbom was created: c3f80cc6534ab959f15b08912280bca3f4d
 
 * Renamed the workflow file `test_of_push_and_pull.yml` to `public-apis-test_of_push_and_pull.yml` (workflow name: `public-apis-Tests of push & pull`) to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
-* Modified `Install dependencies` job to install the Python dependencies into a local virtual environment (venv) instead of the runner's global Python environment. By doing so, all installed packages are stored inside the project directory and can be reliably included in the sbom-output file.
+* Modified `Install dependencies` step to install the Python dependencies into a local virtual environment (venv) instead of the runner's global Python environment. By doing so, all installed packages are stored inside the project directory and can be reliably included in the sbom-output file.
 * Commented out unnecessary steps, as they are not relevant for this thesis and cause the pipeline to fail.
-* Added upload artifact step to upload the sbom-output.json file.
+* Added upload artifact step to the `tests` job to upload the virtual environment (`venv`) as an artifact.
 * Added workflow dispatch step to trigger the pipeline manually.
 * Added `generating-sbom` job
 
