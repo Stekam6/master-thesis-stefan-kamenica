@@ -87,7 +87,7 @@ Commit hash from which the sbom was created: f51a9e8206cfb767c3d967720597ae0ad30
 
 Relevant dependency files:
 Only the build job is required because it is the single job that runs yarn install --immutable and exposes the resulting Node/Yarn-PnP state (yarn.lock, .pnp.cjs, .yarn/cache/, .yarnrc.yml) as artifacts, 
-which covers all package.json workspaces in the repository. The only build-file type relevant to this project given the detector's supported BuildFileType set. 
+which covers all package.json workspaces in the repository. `package.json` is the only build-file type relevant to this project given the detector's supported BuildFileType set. 
 All other jobs either install the same Node dependencies (lint, test-rust, test-node) or belong to unsupported ecosystems (Rust, Ruby, PHP, Kotlin/KTS) and therefore contribute nothing additional that the detector could analyze.
 
 _relevant jobs: build_
@@ -96,7 +96,7 @@ https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/g-helper <br>
 Commit hash from which the sbom was created: 78dd9476a2dbf86d701b903fcdb2b0cec00f6710
 
 <b>Changes applied to the pipeline: </b>
-* Renamed the relevant workflow file to `g-helper-release.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the relevant workflow file `release.yml` to `g-helper-release.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
 and the `Run workflow` button triggers the real pipeline in the project branch.
 * Changed "on release" to "on push" [g-helper]
 * Commented out the signing, ZIP, release upload and attestation steps in the `release` job, as they are not relevant for this thesis
@@ -111,9 +111,9 @@ https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/UniTask <br>
 Commit hash from which the sbom was created: c86d310806e9986c95862f2a9d20214c8501af18
 
 <b>Changes applied to the pipeline: </b>
-* Renamed the workflow file to `unitask-build-debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the workflow file `build-debug.yaml` to `unitask-build-debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
 and the `Run workflow` button triggers the real pipeline in the project branch.
-* Added workflow_dispatch to trigger the pipeline manually, changed on: push: to the according branch
+* Added workflow_dispatch to trigger the pipeline manually, changed on: push: to the `UniTask` branch
 * Added a step `Stage NuGet cache for SBOM scan` in the build-dotnet job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
 * Added `Upload publish output` step
 * Commented out the test step in the `build-dotnet` job and the whole `build-unity` job, as it throws errors and is not relevant for this thesis
@@ -125,7 +125,7 @@ https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/AutoMapper <br>
 Commit hash from which the sbom was created: 39b714456f8497e1bf03c05ec9e2e3ade49c744f
 
 <b>Changes applied to the pipeline: </b>
-* Renamed the workflow file to `AutoMapper-ci.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the workflow file `ci.yml` to `AutoMapper-ci.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
 * Added a step `Stage NuGet cache for SBOM scan` in the build job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
 * Added `Upload publish output` step
@@ -152,9 +152,9 @@ Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a9219116
 
 <b>Changes applied to the pipeline: </b>
 
-* Renamed the workflow file to `xxl-job-maven.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the workflow file `maven.yml` to `xxl-job-maven.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
-* Added workflow dispatch step to trigger the pipeline manually.
+* Added the `workflow_dispatch` trigger to run the pipeline manually.
 * Tweaked `Build with Maven` step (`mvn -B install -DskipTests -Dgpg.skip=true`) to perform a full dependency resolution and local installation while skipping tests and GPG signing. This ensures that all project dependencies are downloaded and available for SBOM generation.
 * Added `Export resolved dependencies` step, which exports the resolved dependency JARs of each module using `mvn -B dependency:copy-dependencies`.
 * Added `Collect deps into one folder` step, which consolidates all resolved dependencies into a single directory.
@@ -162,7 +162,7 @@ Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a9219116
 * Added `generating-sbom` job
 
 _relevant workflow file: xxl-job-maven.yml_
-### **Project ID:CS11**
+### **Project ID: CS11**
 https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/public-apis <br>
 Commit hash from which the sbom was created: c3f80cc6534ab959f15b08912280bca3f4d0eb63
 
@@ -173,7 +173,7 @@ Commit hash from which the sbom was created: c3f80cc6534ab959f15b08912280bca3f4d
 * Modified `Install dependencies` step to install the Python dependencies into a local virtual environment (venv) instead of the runner's global Python environment. By doing so, all installed packages are stored inside the project directory and can be reliably included in the sbom-output file.
 * Commented out unnecessary steps, as they are not relevant for this thesis and cause the pipeline to fail.
 * Added upload artifact step to the `tests` job to upload the virtual environment (`venv`) as an artifact.
-* Added workflow dispatch step to trigger the pipeline manually.
+* Added the `workflow_dispatch` trigger to run the pipeline manually.
 * Added `generating-sbom` job
 
 
