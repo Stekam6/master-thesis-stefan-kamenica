@@ -15,7 +15,7 @@ Commit hash from which the sbom was created: 38fbcbe41b82b39e791f56a8b0744a55a43
 * Created a new job `generating-sbom` which creates the sbom-output.json file.
 
 These jobs build the project using Gradle and execute the commands:
-Installs dependencies defined in `build.gradle` and `pom.xml` and perform the main build process of the project.
+Installs dependencies defined in `build.gradle` and `pom.xml` and performs the main build process of the project.
 
 _Relevant jobs: gradle_
 
@@ -25,7 +25,7 @@ https://gitlab.com/Stekam6/dataset-stefan-kamenica/-/tree/fmd-server <br>
 Commit hash from which the sbom was created: 695c362a7a3dda4bb44a6ae06ec5d476a580ca9a
 
 <b>Changes applied to the pipeline: </b>
-* Added `-web/node_modules/` and `web/pnpm-lock.yaml` to the artifacts of the web:build job.
+* Added `web/node_modules/` and `web/pnpm-lock.yaml` to the artifacts of the web:build job.
 * Commented out `sonarcloud-check` and `docker-rebuild` jobs, as they are not relevant for this thesis and cause the pipeline to fail.
 * Added generating-sbom job.
 
@@ -43,9 +43,9 @@ Commit hash from which the sbom was created: 1c0c41a6dc8692ba8e2bba612fce52c9ba5
 
 <b>Changes applied to the pipeline: </b>
 * Deleted `only` tags from lint-client and lint-server jobs.
-* Added artifact paths: src/client/node_modules/ and src/client/package.lock.json to the `lint-client` and `lint-server jobs`.
+* Added artifact paths: src/client/node_modules/ and src/client/package-lock.json to the `lint-client` job, and src/server/node_modules/ and src/server/package-lock.json to the `lint-server` job.
 * Commented out `audit` job, as it is not relevant for this thesis and causes the pipeline to fail.
-* Added generating-sbom job. (Specification: needed `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true` to target and retrieve all devdependencies used)
+* Added generating-sbom job. (Specification: needed `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true` to target and retrieve all devDependencies used)
 
 The repository contains multiple `package.json` files installed in the `lint-client` and `lint-server` jobs.
 
@@ -58,7 +58,7 @@ Commit hash from which the sbom was created: bd42a2cc11c640c343323b73b9c74db2cdb
 * Commented out 'only: refs:' from the .yml file to get all jobs running in one branch
 * Changed image: openjdk:17-jdk-buster to eclipse-temurin:17
 * Commented out `assembleNormalRelease` and `assemblePlayRelease` jobs due to missing signing credentials
-* Added build artifacts paths: -app/build/ and -.gradle-cache/ to `assembleDevDebug` job to allow for dependency analysis
+* Added build artifacts paths: app/build/ and .gradle-cache/ to `assembleDevDebug` job to allow for dependency analysis
 * Added cp -r ~/.gradle .gradle-cache to `assembleDevDebug` job script
 * Added generating-sbom job
 
@@ -82,7 +82,7 @@ Commit hash from which the sbom was created: f51a9e8206cfb767c3d967720597ae0ad30
     - yarn.lock 
     - .pnp.cjs
 * Commented out all jobs except build due to performance reasons, as the other jobs are not relevant for this thesis, the explanation is below.
-* Added generating-sbom job
+* Added generating-sbom job. (Specification: needed `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true` to target and retrieve all devDependencies used)
 
 
 Relevant dependency files:
@@ -98,10 +98,10 @@ Commit hash from which the sbom was created: 78dd9476a2dbf86d701b903fcdb2b0cec00
 <b>Changes applied to the pipeline: </b>
 * Renamed the relevant workflow file to `g-helper-release.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
 and the `Run workflow` button triggers the real pipeline in the project branch.
-* Changed "on release" to "on push" [main]
+* Changed "on release" to "on push" [g-helper]
 * Commented out unnecessary jobs, as they are not relevant for this thesis
-* Changed PublishSingleFile to false in the `publish` job, otherwise all dependencies are bundled into a single executable making them insvisible to Syft.
-* Tweaked the upload job to `Upload publish output` to upload complied application output (including all built dependencies) as an artifact.
+* Changed PublishSingleFile to false in the `publish` job, otherwise all dependencies are bundled into a single executable making them invisible to Syft.
+* Tweaked the upload job to `Upload publish output` to upload compiled application output (including all built dependencies) as an artifact.
 * Added `generating-sbom` job
 
 
@@ -111,7 +111,7 @@ https://github.com/Stekam6/Dataset-Stefan-Kamenica/tree/UniTask <br>
 Commit hash from which the sbom was created: c86d310806e9986c95862f2a9d20214c8501af18
 
 <b>Changes applied to the pipeline: </b>
-* Renamed the workflow file to `UniTask-Build-Debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the workflow file to `unitask-build-debug.yaml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
 and the `Run workflow` button triggers the real pipeline in the project branch.
 * Added workflow_dispatch to trigger the pipeline manually, changed on: push: to the according branch
 * Added a step `Stage Nuget Cache for Sbom scan` in the build-dotnet job that copies ~/.nuget/packages into the uploaded publish artifact, otherwise Syft would not be able to find any installed NuGet version.
@@ -139,12 +139,11 @@ Commit hash from which the sbom was created: 647eb3ed2525c04adf1a20e955506709168
 
 <b>Changes applied to the pipeline: </b>
 
-relevant workflow file: .github/workflows/conda-pack-windows.yml
-* Renamed the workflow file to `gpt-academic-Create Conda Environment Package` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the workflow file `conda-pack-windows.yml` to `gpt-academic-conda-pack-windows.yml` (workflow name: `gpt-academic-Create Conda Environment Package`) to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
 * Changed conda pack command in `Pack conda environment` to conda-pack, as conda pack threw an error
 * Commented out Remove-Item and Copy-Item from `create workspace zip`
-* Added `generating-sbom` job
+* Added `generating-sbom` job, which unpacks the packed Conda environment (`gpt.tar.gz`) from the build job in the step `Unpack conda environment`, so that Syft can detect the installed Python packages.
 
 _relevant workflow file: gpt-academic-conda-pack-windows.yml_
 ### **Project ID: CS10**
@@ -156,7 +155,7 @@ Commit hash from which the sbom was created: 9a350543fee89bf21124f95e076a9219116
 * Renamed the workflow file to `xxl-job-maven.yml` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
 * Added workflow dispatch step to trigger the pipeline manually.
-* Tweaked `Build with Maven` job to perform a full dependency resolution and local installation while skipping tests and GPG signign. This ensures that all project dependencies are downloaded. and available for SBOM generation.
+* Tweaked `Build with Maven` job to perform a full dependency resolution and local installation while skipping tests and GPG signing. This ensures that all project dependencies are downloaded and available for SBOM generation.
 * Added `collect deps into one folder` jobs which consolidates all resolved dependencies into a single directory.
 * Added `upload dependencies artifacts` job
 * Added `generating-sbom` job
@@ -168,13 +167,13 @@ Commit hash from which the sbom was created: c3f80cc6534ab959f15b08912280bca3f4d
 
 <b>Changes applied to the pipeline: </b>
 
-* Renamed the workflow file to `public-apis-Tests of push & pull` to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
+* Renamed the workflow file `test_of_push_and_pull.yml` to `public-apis-test_of_push_and_pull.yml` (workflow name: `public-apis-Tests of push & pull`) to match the exact filename of the stub in the `main` branch, so that GitHub recognizes them as the same workflow
   and the `Run workflow` button triggers the real pipeline in the project branch.
-* Modified `Install dependencies` job to install the Python dependencies into a local virtual environment (venv) instead of the runner´s global Pyhton environment. By doing so, all installed packages are stored in inside the project directory and can be reliably included in the sbom-output file.
+* Modified `Install dependencies` job to install the Python dependencies into a local virtual environment (venv) instead of the runner's global Python environment. By doing so, all installed packages are stored inside the project directory and can be reliably included in the sbom-output file.
 * Commented out unnecessary steps, as they are not relevant for this thesis and cause the pipeline to fail.
 * Added upload artifact step to upload the sbom-output.json file.
 * Added workflow dispatch step to trigger the pipeline manually.
 * Added `generating-sbom` job
 
 
-_relevant workflow file: public-apis-test_of_validate_package.yml_
+_relevant workflow file: public-apis-test_of_push_and_pull.yml_
