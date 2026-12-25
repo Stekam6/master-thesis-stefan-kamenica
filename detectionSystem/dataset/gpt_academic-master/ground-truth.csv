@@ -1,14 +1,14 @@
 projectFolder;sourceFile;dependency;Version;Classification
 gpt_academic-master;requirements.txt;https://public.agent-matrix.com/publish/gradio-3.32.15-py3-none-any.whl;3.32.15;PINNED
-gpt_academic-master;requirements.txt;fastapi;==0.110;FUZZY
-gpt_academic-master;requirements.txt;gradio-client;==0.8;FUZZY
+gpt_academic-master;requirements.txt;fastapi;==0.110;PINNED
+gpt_academic-master;requirements.txt;gradio-client;==0.8;PINNED
 gpt_academic-master;requirements.txt;pypdf2;==2.12.1;PINNED
 gpt_academic-master;requirements.txt;httpx;<=0.25.2;FUZZY
 gpt_academic-master;requirements.txt;zhipuai;==2.0.1;PINNED
 gpt_academic-master;requirements.txt;tiktoken;>=0.3.3;FUZZY
 gpt_academic-master;requirements.txt;requests[socks];—;FUZZY
 gpt_academic-master;requirements.txt;pydantic;==2.9.2;PINNED
-gpt_academic-master;requirements.txt;protobuf;==3.20;FUZZY
+gpt_academic-master;requirements.txt;protobuf;==3.20;PINNED
 gpt_academic-master;requirements.txt;transformers;>=4.27.1,<4.42;FUZZY
 gpt_academic-master;requirements.txt;scipdf_parser;>=0.52;FUZZY
 gpt_academic-master;requirements.txt;spacy;==3.7.4;PINNED
