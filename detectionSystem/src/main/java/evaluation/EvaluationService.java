@@ -16,7 +16,7 @@ public class EvaluationService {
             detectorByKey.put(e.key(), e.classification());
         }
 
-        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0;
+        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0, unknownPinned = 0;
         Set<String> seenGtKeys = new HashSet<>();
 
         for (Entry gt : groundTruth) {
@@ -32,11 +32,13 @@ public class EvaluationService {
                 // GT == PINNED --> TN (no fuzzy claim made, and none was expected)
                 // The `unknown` counter is additionally incremented purely for diagnostic
                 // purposes (coverage metric) and is a subset of fn + tn.
+                // The `unknownPinned` counter is the PINNED part of `unknown` (strict accuracy metric).
                 unknown++;
                 if (gtClass == Classification.FUZZY) {
                     fn++;
                 } else { // PINNED
                     tn++;
+                    unknownPinned++;
                 }
                 continue;
             }
@@ -68,22 +70,38 @@ public class EvaluationService {
             }
         }
 
-        return new EvaluationResult(project, tp, fp, tn, fn, unknown, groundTruth.size());
+        return new EvaluationResult(project, tp, fp, tn, fn, unknown, unknownPinned, groundTruth.size());
+    }
+
+    // Evaluates only the ground-truth dependencies: detector results without a ground-truth
+    // counterpart are left out instead of being counted as FP / FN.
+    public EvaluationResult evaluateGroundTruthOnly(String project,
+                                                    List<Entry> groundTruth,
+                                                    List<Entry> detectorResults) {
+        Set<String> gtKeys = new HashSet<>();
+        for (Entry gt : groundTruth) {
+            gtKeys.add(gt.key());
+        }
+        List<Entry> matchedResults = detectorResults.stream()
+                .filter(det -> gtKeys.contains(det.key()))
+                .toList();
+        return evaluate(project, groundTruth, matchedResults);
     }
 
 
      //Sums up all per-project results into a single TOTAL result.
      //Metrics are recomputed from the summed counts
     public EvaluationResult aggregate(List<EvaluationResult> perProject) {
-        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0, groundTruthCount = 0;
+        int tp = 0, fp = 0, tn = 0, fn = 0, unknown = 0, unknownPinned = 0, groundTruthCount = 0;
         for (EvaluationResult r : perProject) {
             tp += r.tp();
             fp += r.fp();
             tn += r.tn();
             fn += r.fn();
             unknown += r.unknown();
+            unknownPinned += r.unknownPinned();
             groundTruthCount += r.groundTruthCount();
         }
-        return new EvaluationResult("TOTAL", tp, fp, tn, fn, unknown, groundTruthCount);
+        return new EvaluationResult("TOTAL", tp, fp, tn, fn, unknown, unknownPinned, groundTruthCount);
     }
 }

@@ -67,11 +67,13 @@ public final class EvaluationMain {
 
         EvaluationService service = new EvaluationService();
         List<EvaluationResult> perProject = new ArrayList<>();
+        List<EvaluationResult> perProjectGroundTruthOnly = new ArrayList<>();
         for (Map.Entry<String, List<Entry>> e : gtByProject.entrySet()) {
             String project = e.getKey();
             List<Entry> gt = e.getValue();
             List<Entry> det = detectorByProject.getOrDefault(project, List.of());
             perProject.add(service.evaluate(project, gt, det));
+            perProjectGroundTruthOnly.add(service.evaluateGroundTruthOnly(project, gt, det));
         }
 
         EvaluationResult total = service.aggregate(perProject);
@@ -85,6 +87,15 @@ public final class EvaluationMain {
         writeCsv(csvOut, all);
         writeXlsx(xlsxOut, detectorType, all);
         System.out.println("[evaluation] wrote " + csvOut + " and " + xlsxOut);
+
+        // Same evaluation restricted to the ground-truth dependencies (detector results without a
+        // ground-truth counterpart left out), written separately for traceability.
+        List<EvaluationResult> allGroundTruthOnly = new ArrayList<>(perProjectGroundTruthOnly);
+        allGroundTruthOnly.add(service.aggregate(perProjectGroundTruthOnly));
+        Path groundTruthOnlyCsvOut = RESULTS_DIR.resolve(
+                "evaluation-results-" + detectorType + "-ground-truth-only.csv");
+        writeCsv(groundTruthOnlyCsvOut, allGroundTruthOnly);
+        System.out.println("[evaluation] wrote " + groundTruthOnlyCsvOut);
 
         return all;
     }
@@ -109,9 +120,11 @@ public final class EvaluationMain {
                 "  Classified: %d (TP=%d, FP=%d, TN=%d, FN=%d)%n",
                 classified, r.tp(), r.fp(), r.tn(), r.fn());
         System.out.printf(Locale.ROOT, "  Unknown:    %d%n", r.unknown());
+        System.out.printf(Locale.ROOT, "  Unknown pinned: %d%n", r.unknownPinned());
         System.out.printf(Locale.ROOT, "  Ground truth: %d%n", r.groundTruthCount());
         System.out.printf(Locale.ROOT, "  Coverage:   %s%n", fmtMetric(r.coverage()));
         System.out.printf(Locale.ROOT, "  Accuracy:   %s%n", fmtMetric(r.accuracy()));
+        System.out.printf(Locale.ROOT, "  Strict accuracy: %s%n", fmtMetric(r.strictAccuracy()));
         System.out.printf(Locale.ROOT, "  Precision:  %s%n", fmtMetric(r.precision()));
         System.out.printf(Locale.ROOT, "  Recall:     %s%n", fmtMetric(r.recall()));
         System.out.printf(Locale.ROOT, "  F1-score:   %s%n", fmtMetric(r.f1()));
@@ -140,16 +153,16 @@ public final class EvaluationMain {
 
     private static void writeCsv(Path file, List<EvaluationResult> all) throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(file)) {
-            w.write("project;TP;FP;TN;FN;UNKNOWN;GROUND_TRUTH;precision;recall;f1;accuracy;coverage");
+            w.write("project;TP;FP;TN;FN;UNKNOWN;UNKNOWN_PINNED;GROUND_TRUTH;precision;recall;f1;accuracy;strict_accuracy;coverage");
             w.newLine();
             for (EvaluationResult results : all) {
                 w.write(String.format(Locale.ROOT,
-                        "%s;%d;%d;%d;%d;%d;%d;%s;%s;%s;%s;%s",
+                        "%s;%d;%d;%d;%d;%d;%d;%d;%s;%s;%s;%s;%s;%s",
                         results.project(), results.tp(), results.fp(), results.tn(), results.fn(), results.unknown(),
-                        results.groundTruthCount(),
+                        results.unknownPinned(), results.groundTruthCount(),
                         fmtMetricCsv(results.precision()), fmtMetricCsv(results.recall()),
                         fmtMetricCsv(results.f1()), fmtMetricCsv(results.accuracy()),
-                        fmtMetricCsv(results.coverage())));
+                        fmtMetricCsv(results.strictAccuracy()), fmtMetricCsv(results.coverage())));
                 w.newLine();
             }
         }
@@ -160,8 +173,8 @@ public final class EvaluationMain {
         try (Workbook wb = new XSSFWorkbook();
              FileOutputStream out = new FileOutputStream(file.toFile())) {
             Sheet sheet = wb.createSheet("evaluation-" + detectorType);
-            String[] headers = {"project", "TP", "FP", "TN", "FN", "UNKNOWN", "GROUND_TRUTH",
-                    "precision", "recall", "f1", "accuracy", "coverage"};
+            String[] headers = {"project", "TP", "FP", "TN", "FN", "UNKNOWN", "UNKNOWN_PINNED", "GROUND_TRUTH",
+                    "precision", "recall", "f1", "accuracy", "strict_accuracy", "coverage"};
             Row header = sheet.createRow(0);
             for (int i = 0; i < headers.length; i++) {
                 header.createCell(i).setCellValue(headers[i]);
@@ -175,12 +188,14 @@ public final class EvaluationMain {
                 row.createCell(3).setCellValue(result.tn());
                 row.createCell(4).setCellValue(result.fn());
                 row.createCell(5).setCellValue(result.unknown());
-                row.createCell(6).setCellValue(result.groundTruthCount());
-                writeMetricCell(row.createCell(7), result.precision());
-                writeMetricCell(row.createCell(8), result.recall());
-                writeMetricCell(row.createCell(9), result.f1());
-                writeMetricCell(row.createCell(10), result.accuracy());
-                writeMetricCell(row.createCell(11), result.coverage());
+                row.createCell(6).setCellValue(result.unknownPinned());
+                row.createCell(7).setCellValue(result.groundTruthCount());
+                writeMetricCell(row.createCell(8), result.precision());
+                writeMetricCell(row.createCell(9), result.recall());
+                writeMetricCell(row.createCell(10), result.f1());
+                writeMetricCell(row.createCell(11), result.accuracy());
+                writeMetricCell(row.createCell(12), result.strictAccuracy());
+                writeMetricCell(row.createCell(13), result.coverage());
             }
             for (int i = 0; i < headers.length; i++) {
                 sheet.autoSizeColumn(i);

@@ -16,10 +16,10 @@ public final class LatexTable {
         StringBuilder sb = new StringBuilder();
         sb.append("\\begin{table}[htb]\n");
         sb.append("    \\centering\n");
-        sb.append("    \\begin{tabularx}{\\textwidth}{|Y|c|c|c|c|c|c|c|c|c|}\n");
+        sb.append("    \\begin{tabularx}{\\textwidth}{|Y|c|c|c|c|c|c|c|c|c|c|}\n");
         sb.append("        \\hline\n");
         sb.append("        \\textbf{Detector} & \\textbf{TP} & \\textbf{TN} & \\textbf{FP} & \\textbf{FN}"
-                + " & \\textbf{AC} & \\textbf{PR} & \\textbf{RE} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline\n");
+                + " & \\textbf{AC} & \\textbf{SAC} & \\textbf{PR} & \\textbf{RE} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline\n");
         for (DetectorRow row : rows) {
             EvaluationResult r = row.result();
             sb.append("        ")
@@ -29,6 +29,7 @@ public final class LatexTable {
                     .append(r.fp()).append(" & ")
                     .append(r.fn()).append(" & ")
                     .append(metric(r.accuracy())).append(" & ")
+                    .append(metric(r.strictAccuracy())).append(" & ")
                     .append(metric(r.precision())).append(" & ")
                     .append(metric(r.recall())).append(" & ")
                     .append(metric(r.coverage())).append(" & ")

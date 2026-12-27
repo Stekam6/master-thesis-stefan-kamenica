@@ -156,4 +156,4 @@ pdftk-master;pom.xml;junit:junit;4.12;pinned
 ## Automatic Evaluation
 
 When a detector finishes, it automatically runs the evaluation against all available `ground-truth.csv` files and writes a per-detector report.
-For every project that has a `ground-truth.csv`, the report lists `TP / FP / TN / FN / UNKNOWN`, plus `precision`, `recall`, `f1` and `coverage`. A `TOTAL` row aggregates all projects.
+For every project that has a `ground-truth.csv`, the report lists `TP / FP / TN / FN / UNKNOWN / UNKNOWN_PINNED / GROUND_TRUTH`, plus `precision`, `recall`, `f1`, `accuracy`, `strict_accuracy` and `coverage`. A `TOTAL` row aggregates all projects. A second report, `evaluation-results-<type>-ground-truth-only.csv`, contains the same columns but evaluates only the ground-truth dependencies, i.e. detector results without a ground-truth counterpart are left out.

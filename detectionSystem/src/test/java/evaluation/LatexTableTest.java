@@ -12,10 +12,10 @@ class LatexTableTest {
 
     @Test
     void detectorComparison_rendersAggregatedResultsForThreeDetectors() {
-        // Aggregated TOTAL confusion-matrix counts (tp, fp, tn, fn, unknown, groundTruthCount) per detector.
-        EvaluationResult staticResult = new EvaluationResult("TOTAL", 303, 1, 138, 14, 19, 456);
-        EvaluationResult hybridResult = new EvaluationResult("TOTAL", 312, 10, 129, 5, 29, 456);
-        EvaluationResult lightResult = new EvaluationResult("TOTAL", 307, 45, 105, 10, 36, 456);
+        // Aggregated TOTAL confusion-matrix counts (tp, fp, tn, fn, unknown, unknownPinned, groundTruthCount) per detector.
+        EvaluationResult staticResult = new EvaluationResult("TOTAL", 303, 1, 138, 14, 19, 5, 456);
+        EvaluationResult hybridResult = new EvaluationResult("TOTAL", 312, 10, 129, 5, 29, 27, 456);
+        EvaluationResult lightResult = new EvaluationResult("TOTAL", 307, 45, 105, 10, 36, 29, 456);
 
         List<LatexTable.DetectorRow> rows = List.of(
                 new LatexTable.DetectorRow("Static", staticResult),
@@ -25,12 +25,12 @@ class LatexTableTest {
         String expected = String.join("\n",
                 "\\begin{table}[htb]",
                 "    \\centering",
-                "    \\begin{tabularx}{\\textwidth}{|Y|c|c|c|c|c|c|c|c|c|}",
+                "    \\begin{tabularx}{\\textwidth}{|Y|c|c|c|c|c|c|c|c|c|c|}",
                 "        \\hline",
-                "        \\textbf{Detector} & \\textbf{TP} & \\textbf{TN} & \\textbf{FP} & \\textbf{FN} & \\textbf{AC} & \\textbf{PR} & \\textbf{RE} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline",
-                "        Static & 303 & 138 & 1 & 14 & 0.967 & 0.997 & 0.956 & 0.958 & 0.976 \\\\ \\hline",
-                "        Hybrid & 312 & 129 & 10 & 5 & 0.967 & 0.969 & 0.984 & 0.936 & 0.977 \\\\ \\hline",
-                "        Lightweight & 307 & 105 & 45 & 10 & 0.882 & 0.872 & 0.968 & 0.921 & 0.918 \\\\ \\hline",
+                "        \\textbf{Detector} & \\textbf{TP} & \\textbf{TN} & \\textbf{FP} & \\textbf{FN} & \\textbf{AC} & \\textbf{SAC} & \\textbf{PR} & \\textbf{RE} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline",
+                "        Static & 303 & 138 & 1 & 14 & 0.967 & 0.956 & 0.997 & 0.956 & 0.958 & 0.976 \\\\ \\hline",
+                "        Hybrid & 312 & 129 & 10 & 5 & 0.967 & 0.908 & 0.969 & 0.984 & 0.936 & 0.977 \\\\ \\hline",
+                "        Lightweight & 307 & 105 & 45 & 10 & 0.882 & 0.820 & 0.872 & 0.968 & 0.921 & 0.918 \\\\ \\hline",
                 "    \\end{tabularx}",
                 "    \\caption{Aggregated evaluation results per detector across the dataset.}",
                 "    \\label{tab:detector_comparison_results}",
@@ -44,13 +44,13 @@ class LatexTableTest {
         List<String> detectorLabels = List.of("Static", "Dynamic", "Light");
 
         LatexTable.ProjectRow cs1 = new LatexTable.ProjectRow("CS1", List.of(
-                new EvaluationResult("CS1", 3, 1, 0, 0, 0, 4),
-                new EvaluationResult("CS1", 1, 0, 1, 0, 0, 2),
-                new EvaluationResult("CS1", 0, 0, 4, 0, 1, 4)));
+                new EvaluationResult("CS1", 3, 1, 0, 0, 0, 0, 4),
+                new EvaluationResult("CS1", 1, 0, 1, 0, 0, 0, 2),
+                new EvaluationResult("CS1", 0, 0, 4, 0, 1, 1, 4)));
         LatexTable.ProjectRow cs2 = new LatexTable.ProjectRow("CS2", List.of(
-                new EvaluationResult("CS2", 2, 0, 2, 0, 0, 4),
-                new EvaluationResult("CS2", 2, 2, 0, 0, 0, 4),
-                new EvaluationResult("CS2", 1, 1, 1, 1, 0, 4)));
+                new EvaluationResult("CS2", 2, 0, 2, 0, 0, 0, 4),
+                new EvaluationResult("CS2", 2, 2, 0, 0, 0, 0, 4),
+                new EvaluationResult("CS2", 1, 1, 1, 1, 0, 0, 4)));
 
         String expected = String.join("\n",
                 "\\begin{sidewaystable}",
@@ -74,17 +74,17 @@ class LatexTableTest {
     void detectorRowsByProject_rendersCountsAndMetricsInOneRowPerDetector() {
         List<String> detectorLabels = List.of("Static", "Dynamic", "Light", "Vass");
 
-        // EvaluationResult takes (tp, fp, tn, fn, unknown, groundTruthCount); the table lists TP, FP, FN, TN.
+        // EvaluationResult takes (tp, fp, tn, fn, unknown, unknownPinned, groundTruthCount); the table lists TP, FP, FN, TN.
         LatexTable.ProjectRow cs1 = new LatexTable.ProjectRow("CS1", List.of(
-                new EvaluationResult("CS1", 2, 0, 2, 0, 0, 4),
-                new EvaluationResult("CS1", 2, 2, 0, 0, 0, 4),
-                new EvaluationResult("CS1", 1, 1, 1, 1, 0, 4),
-                new EvaluationResult("CS1", 3, 1, 0, 0, 0, 4)));
+                new EvaluationResult("CS1", 2, 0, 2, 0, 0, 0, 4),
+                new EvaluationResult("CS1", 2, 2, 0, 0, 0, 0, 4),
+                new EvaluationResult("CS1", 1, 1, 1, 1, 0, 0, 4),
+                new EvaluationResult("CS1", 3, 1, 0, 0, 0, 0, 4)));
         LatexTable.ProjectRow cs2 = new LatexTable.ProjectRow("CS2", List.of(
-                new EvaluationResult("CS2", 0, 0, 4, 0, 1, 4),
-                new EvaluationResult("CS2", 1, 0, 1, 0, 0, 2),
-                new EvaluationResult("CS2", 2, 2, 0, 0, 0, 4),
-                new EvaluationResult("CS2", 5, 1, 3, 2, 0, 11)));
+                new EvaluationResult("CS2", 0, 0, 4, 0, 1, 1, 4),
+                new EvaluationResult("CS2", 1, 0, 1, 0, 0, 0, 2),
+                new EvaluationResult("CS2", 2, 2, 0, 0, 0, 0, 4),
+                new EvaluationResult("CS2", 5, 1, 3, 2, 0, 0, 11)));
 
         String expected = String.join("\n",
                 "\\begin{table}[htb]",

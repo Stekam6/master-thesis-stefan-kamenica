@@ -6,7 +6,7 @@ The detectionSystem/ module is the implementation of the detection system, it bu
 |---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Static detector | `staticDetection.Main` | Parses the build or CI files of each test project and classifies every declared dependency as `pinned`, `fuzzy` or `unknown`.                                                                                                                                                  |
 | Dynamic detector | `dynamicDetection.DetectorLauncher` (with `--mode=full` or `--mode=light`) | Checks the declared dependencies against the SBOM produced by Syft in a real CI/CD pipeline run. Two approaches: `full` (Hybrid, also consults the parsers of static detector) and `light` (text-only, no static fallback).                                                    |
-| Evaluation | `evaluation.EvaluationMain` | Calls only the Evaluation process. Compares detector output against per-project `ground-truth.csv` files and reports `TP / FP / TN / FN / UNKNOWN / GROUND_TRUTH`, plus precision, recall, F1, accuracy and coverage. Runs also automatically after each detector, but can be run on its own. |
+| Evaluation | `evaluation.EvaluationMain` | Calls only the Evaluation process. Compares detector output against per-project `ground-truth.csv` files and reports `TP / FP / TN / FN / UNKNOWN / UNKNOWN_PINNED / GROUND_TRUTH`, plus precision, recall, F1, accuracy, strict accuracy and coverage. A second report restricted to the ground-truth dependencies (detector results without a ground-truth counterpart left out) is written as `evaluation-results-<type>-ground-truth-only.csv`. Runs also automatically after each detector, but can be run on its own. |
 
 ## How to Run (Docker - recommended)
 
@@ -69,10 +69,10 @@ After a run, the bind-mounted host folders contain the following artefacts:
 
 | Service | Files written under `results/` |
 |---|---|
-| `static-detector` | `static-detection-results.{xlsx,csv}`, `evaluation-results-static.{xlsx,csv}` |
-| `dynamic-detector --mode=full` | `dynamic-detection-results.{xlsx,csv}`, `evaluation-results-full.{xlsx,csv}` |
-| `dynamic-detector --mode=light` | `light-dynamic-detection-results.{xlsx,csv}`, `evaluation-results-light.{xlsx,csv}` |
-| `evaluation <type>` | `evaluation-results-<type>.{xlsx,csv}` (re-reads the matching detector CSV) |
+| `static-detector` | `static-detection-results.{xlsx,csv}`, `evaluation-results-static.{xlsx,csv}`, `evaluation-results-static-ground-truth-only.csv` |
+| `dynamic-detector --mode=full` | `dynamic-detection-results.{xlsx,csv}`, `evaluation-results-full.{xlsx,csv}`, `evaluation-results-full-ground-truth-only.csv` |
+| `dynamic-detector --mode=light` | `light-dynamic-detection-results.{xlsx,csv}`, `evaluation-results-light.{xlsx,csv}`, `evaluation-results-light-ground-truth-only.csv` |
+| `evaluation <type>` | `evaluation-results-<type>.{xlsx,csv}`, `evaluation-results-<type>-ground-truth-only.csv` (re-reads the matching detector CSV) |
 
 The classification cache shared by all static-detector runs lives in
 `cache/dependency-classification-cache.json` and is read & written depending
@@ -172,7 +172,7 @@ The launcher dispatches to either the Hybrid runner or the Light runner. Per def
 
 | CLI argument | Env var | Values | Default | Effect                                                                                                                                                                                                    |
 |---|---|---|---|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `args[0]` | — | `static`, `full`, `light` | `static` | Which detector's CSV to re-evaluate, per default the static is called. Reads the corresponding `*-detection-results.csv` from `RESULTS_DIR` and writes `evaluation-results-<type>.{csv,xlsx}` next to it. |
+| `args[0]` | — | `static`, `full`, `light` | `static` | Which detector's CSV to re-evaluate, per default the static is called. Reads the corresponding `*-detection-results.csv` from `RESULTS_DIR` and writes `evaluation-results-<type>.{csv,xlsx}` and `evaluation-results-<type>-ground-truth-only.csv` next to it. |
 
 Standalone use requires that the matching `*-detection-results.csv` already
 exists in `RESULTS_DIR`. Otherwise the run prints a notice and exits without

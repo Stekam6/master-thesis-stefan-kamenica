@@ -69,7 +69,7 @@ public final class LatexTableMain {
             String type = detector[0];
             String label = detector[1];
             Path csv = RESULTS_DIR.resolve("evaluation-results-" + type + ".csv");
-            rows.add(new LatexTable.DetectorRow(label, readAllRows(csv).get("TOTAL")));
+            rows.add(new LatexTable.DetectorRow(label, readAllRows(csv, true).get("TOTAL")));
         }
         writeTable(latexTable.detectorComparison(rows), "detector-comparison-metrics.tex");
     }
@@ -94,7 +94,7 @@ public final class LatexTableMain {
                     + ") — skipping baseline comparison table.");
             return;
         }
-        Map<String, EvaluationResult> baseline = readAllRows(BASELINE_METRICS);
+        Map<String, EvaluationResult> baseline = readAllRows(BASELINE_METRICS, false);
         Map<String, Map<String, EvaluationResult>> resultsByType = loadProjectDetectorResults();
 
         List<String> detectorLabels = projectDetectorLabels();
@@ -129,7 +129,7 @@ public final class LatexTableMain {
         Map<String, Map<String, EvaluationResult>> resultsByType = new LinkedHashMap<>();
         for (String[] detector : DETECTORS) {
             Path csv = RESULTS_DIR.resolve("evaluation-results-" + detector[0] + ".csv");
-            resultsByType.put(detector[0], readAllRows(csv));
+            resultsByType.put(detector[0], readAllRows(csv, true));
         }
         return resultsByType;
     }
@@ -158,8 +158,10 @@ public final class LatexTableMain {
 
     // Reads an evaluation-results CSV into a map from project name (including "TOTAL") to its
     // reconstructed confusion-matrix counts. Metrics are recomputed from these counts, identical
-    // to the detector's own output.
-    private static Map<String, EvaluationResult> readAllRows(Path csv) throws IOException {
+    // to the detector's own output. The baseline evaluation has no UNKNOWN_PINNED column, because
+    // strict accuracy is reported for the detectors only; for its rows (withUnknownPinned = false)
+    // unknownPinned is set to 0 and strict accuracy must not be read from them.
+    private static Map<String, EvaluationResult> readAllRows(Path csv, boolean withUnknownPinned) throws IOException {
         if (!Files.isRegularFile(csv)) {
             throw new IllegalStateException("Evaluation results not found: " + csv.toAbsolutePath()
                     + " — run the detector (or its evaluation) first.");
@@ -175,6 +177,7 @@ public final class LatexTableMain {
         int tnIdx = requireColumn(header, "TN", csv);
         int fnIdx = requireColumn(header, "FN", csv);
         int unknownIdx = requireColumn(header, "UNKNOWN", csv);
+        int unknownPinnedIdx = withUnknownPinned ? requireColumn(header, "UNKNOWN_PINNED", csv) : -1;
         int groundTruthIdx = requireColumn(header, "GROUND_TRUTH", csv);
 
         Map<String, EvaluationResult> rows = new LinkedHashMap<>();
@@ -191,6 +194,7 @@ public final class LatexTableMain {
                     Integer.parseInt(cols[tnIdx].trim()),
                     Integer.parseInt(cols[fnIdx].trim()),
                     Integer.parseInt(cols[unknownIdx].trim()),
+                    withUnknownPinned ? Integer.parseInt(cols[unknownPinnedIdx].trim()) : 0,
                     Integer.parseInt(cols[groundTruthIdx].trim())));
         }
         return rows;
