@@ -61,6 +61,9 @@ class LatexTableTest {
                 "        \\textbf{Project ID} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} & \\textbf{AC} & \\textbf{CO} & \\textbf{F\\textsubscript{1}} \\\\ \\hline",
                 "        CS1 & 0.750 & 1.000 & 0.857 & 1.000 & 1.000 & 1.000 & 1.000 & 0.750 & N/A \\\\ \\hline",
                 "        CS2 & 1.000 & 1.000 & 1.000 & 0.500 & 1.000 & 0.667 & 0.500 & 1.000 & 0.500 \\\\ \\hline",
+                "        \\hline",
+                // Median over the project rows per column; the N/A F1 of Light in CS1 is excluded.
+                "        \\textbf{Median} & 0.875 & 1.000 & 0.929 & 0.750 & 1.000 & 0.833 & 0.750 & 0.875 & 0.500 \\\\ \\hline",
                 "    \\end{tabularx}",
                 "    \\caption{Per-project evaluation results for each detector.}",
                 "    \\label{tab:detector_comparison_projects}",
@@ -117,5 +120,25 @@ class LatexTableTest {
     @Test
     void metric_rendersNaNAsNotApplicable() {
         assertEquals("N/A", LatexTable.metric(Double.NaN));
+    }
+
+    @Test
+    void median_ofOddNumberOfValues_isTheMiddleValue() {
+        assertEquals(0.875, LatexTable.median(List.of(1.0, 0.326, 0.875, 0.625, 0.979)));
+    }
+
+    @Test
+    void median_ofEvenNumberOfValues_isTheMeanOfTheTwoMiddleValues() {
+        assertEquals(0.75, LatexTable.median(List.of(1.0, 0.5, 0.7, 0.8)));
+    }
+
+    @Test
+    void median_excludesUndefinedValues() {
+        assertEquals(0.9, LatexTable.median(List.of(Double.NaN, 0.9, 1.0, Double.NaN, 0.8)));
+    }
+
+    @Test
+    void median_withoutDefinedValues_isUndefined() {
+        assertEquals(Double.NaN, LatexTable.median(List.of(Double.NaN, Double.NaN)));
     }
 }

@@ -1,5 +1,6 @@
 package evaluation;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -49,7 +50,7 @@ public final class LatexTable {
     }
 
     // Renders the per-project comparison table: one row per project, with accuracy, coverage
-
+    // and F1 per detector, followed by a median row over all projects.
     public String detectorComparisonByProject(List<String> detectorLabels, List<ProjectRow> rows,
                                               String caption, String label) {
         StringBuilder sb = new StringBuilder();
@@ -81,6 +82,26 @@ public final class LatexTable {
             }
             sb.append(" \\\\ \\hline\n");
         }
+
+        // Median of each column over the projects; undefined (N/A) values are excluded, so that
+        // every project counts equally regardless of its number of dependencies.
+        sb.append("        \\hline\n");
+        sb.append("        \\textbf{Median}");
+        for (int i = 0; i < detectorLabels.size(); i++) {
+            List<Double> accuracies = new ArrayList<>();
+            List<Double> coverages = new ArrayList<>();
+            List<Double> f1Scores = new ArrayList<>();
+            for (ProjectRow row : rows) {
+                EvaluationResult r = row.results().get(i);
+                accuracies.add(r.accuracy());
+                coverages.add(r.coverage());
+                f1Scores.add(r.f1());
+            }
+            sb.append(" & ").append(metric(median(accuracies)))
+                    .append(" & ").append(metric(median(coverages)))
+                    .append(" & ").append(metric(median(f1Scores)));
+        }
+        sb.append(" \\\\ \\hline\n");
 
         sb.append("    \\end{tabularx}\n");
         sb.append("    \\caption{").append(caption).append("}\n");
@@ -123,6 +144,19 @@ public final class LatexTable {
         sb.append("    \\label{").append(label).append("}\n");
         sb.append("\\end{table}\n");
         return sb.toString();
+    }
+
+    // Median of the defined values; undefined (NaN) values are excluded. For an even number of
+    // values it is the mean of the two middle values. Without any defined value it is NaN.
+    static double median(List<Double> values) {
+        List<Double> defined = values.stream().filter(v -> !Double.isNaN(v)).sorted().toList();
+        if (defined.isEmpty()) {
+            return Double.NaN;
+        }
+        int middle = defined.size() / 2;
+        return defined.size() % 2 == 1
+                ? defined.get(middle)
+                : (defined.get(middle - 1) + defined.get(middle)) / 2;
     }
 
     // Formats a metric fraction in the range 0-1 with three decimals (e.g. 0.9671 -> "0.967").
