@@ -222,3 +222,22 @@ For a clean run:
 
 ---
 
+## LaTeX tables
+
+`evaluation.LatexTableMain` generates the result tables of the thesis from the evaluation CSVs in `results/` and writes them to `formatted table/`. It is not part of the Docker services; run it from `detectionSystem/` after building the Fat-JAR (see Step 1 above):
+
+```powershell
+java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.LatexTableMain
+```
+
+| File | Thesis table |
+|---|---|
+| `detector-comparison-metrics.tex` | Table 6.4: aggregated metrics per detector |
+| `detector-comparison-projects.tex` | Table 6.5: per-project metrics per detector, including the median row |
+| `detector-comparison-baseline-vassallo.tex` | Table 6.6: comparison with the tool of Vassallo et al. |
+
+The baseline table additionally reads `formatted table/evaluation_metrics.csv`, which contains the evaluation results of the tool of Vassallo et al. produced in the baseline repository (https://github.com/Stekam6/stefan-kamenica-baseline-comparison).
+
+Note: The generator evaluates the detectors on all ground-truth entries of each project. In the thesis, the comparison for CS1 (pdftk-master) is restricted to the four declarations in `pom.xml`, since the tool of Vassallo et al. does not support `build.gradle`. Without the two `build.gradle` declarations, all three detectors achieve TP 0, FP 0, FN 0, TN 4 on CS1.
+
+---
