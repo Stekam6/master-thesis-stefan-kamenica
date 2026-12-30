@@ -238,6 +238,6 @@ java -cp target\detectionSystem-1.0-SNAPSHOT-all.jar evaluation.LatexTableMain
 
 The baseline table additionally reads `formatted table/evaluation_metrics.csv`, which contains the evaluation results of the tool of Vassallo et al. produced in the baseline repository (https://github.com/Stekam6/stefan-kamenica-baseline-comparison).
 
-Note: The generator evaluates the detectors on all ground-truth entries of each project. In the thesis, the comparison for CS1 (pdftk-master) is restricted to the four declarations in `pom.xml`, since the tool of Vassallo et al. does not support `build.gradle`. Without the two `build.gradle` declarations, all three detectors achieve TP 0, FP 0, FN 0, TN 4 on CS1.
+Note: The generator evaluates the detectors on all ground-truth entries of each project. In the thesis, the baseline comparison for CS1 (pdftk-master) is restricted to the four declarations in `pom.xml`, since the tool of Vassallo et al. does not support `build.gradle`. Without the two `build.gradle` declarations, all three detectors achieve TP 0, FP 0, FN 0, TN 4 on CS1.
 
 ---
